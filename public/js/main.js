@@ -226,7 +226,7 @@
    * ------------------------------------------------------------------ */
   var form = doc.getElementById('contact-form');
   if (form) {
-    var status = doc.getElementById('form-status');
+    var status = doc.getElementById('form-status'), formLoaded = Date.now();
     var submit = $('button[type="submit"]', form);
     var rules = {
       name: function (v) { return v.trim().length >= 2 ? '' : 'Please enter your name.'; },
@@ -251,18 +251,36 @@
       var payload = {
         name: form.elements.name.value.trim(), email: form.elements.email.value.trim(),
         phone: form.elements.phone.value.trim(), projectType: form.elements.projectType.value,
-        message: form.elements.message.value.trim(), website: form.elements.website.value
+        message: form.elements.message.value.trim(), website: form.elements.website.value,
+        ms: Date.now() - formLoaded
+      };
+      var endpoint = (form.getAttribute('data-api') || '') + '/api/contact';
+      var showMail = function (lead) {
+        // No backend reachable (for example the static GitHub Pages copy): hand the message to the visitor's mail app.
+        var to = form.getAttribute('data-mailto') || '';
+        var href = 'mailto:' + to + '?subject=' + encodeURIComponent('Website enquiry: ' + (payload.projectType || 'General')) +
+          '&body=' + encodeURIComponent(payload.message + '\n\n' + payload.name + (payload.phone ? '\n' + payload.phone : '') + '\n' + payload.email);
+        status.className = 'form-status bad'; status.textContent = lead + ' ';
+        var a = doc.createElement('a'); a.href = href; a.textContent = 'Send it from your email app instead';
+        status.appendChild(a);
       };
       submit.disabled = true;
       var label = $('span', submit), original = label.textContent;
       label.textContent = 'Sending';
-      fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; }); })
+      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { return { status: r.status, ok: r.ok, body: j }; }); })
         .then(function (res) {
-          if (res.ok) { status.className = 'form-status ok'; status.textContent = 'Thank you. Your message has been sent and we will get back to you shortly.'; form.reset(); }
-          else { status.className = 'form-status bad'; status.textContent = (res.body && res.body.error) || 'Sorry, something went wrong. Please try again or contact us by phone or email.'; }
+          if (res.ok && res.body && res.body.ok) {
+            status.className = 'form-status ok';
+            status.textContent = res.body.delivered === false
+              ? 'Thank you. Your message has been received and we will get back to you shortly.'
+              : 'Thank you. Your message has been sent and we will get back to you shortly.';
+            form.reset();
+          } else if (res.body && res.body.error && res.status !== 404 && res.status !== 405) {
+            status.className = 'form-status bad'; status.textContent = res.body.error;
+          } else { showMail('The contact service is not available on this site.'); }
         })
-        .catch(function () { status.className = 'form-status bad'; status.textContent = 'We could not reach the server. Please try again or contact us by phone or email.'; })
+        .catch(function () { showMail('We could not reach the server.'); })
         .then(function () { submit.disabled = false; label.textContent = original; });
     });
   }

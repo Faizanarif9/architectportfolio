@@ -1,10 +1,10 @@
 {
   "name": "rkaaystudio-website",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "version": "1.1.0",
+  "description": "RKAAYStudio architecture portfolio: static site generator, Three.js motion and an Express contact backend",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test \"test/*.test.js\"",
     "build": "npm run build:gl && node build.js",
     "start": "node server.js",
     "dev": "npm run build && node server.js",
@@ -12,8 +12,9 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "UNLICENSED",
   "dependencies": {
+    "compression": "^1.8.2",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
@@ -30,5 +31,8 @@
     "@fontsource/inter": "^5.3.1",
     "esbuild": "^0.28.2"
   },
-  "private": "true"
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
 }

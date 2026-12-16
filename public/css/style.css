@@ -1125,3 +1125,4 @@ body { font-size: 15.5px; line-height: 1.75; }
 .pl-bar { position: absolute; left: var(--pad); right: var(--pad); bottom: calc(var(--pad) - 14px); height: 1px; background: rgba(0,0,0,.12); }
 .pl-bar i { display: block; height: 100%; background: var(--ink); transform-origin: 0 50%; }
 @media (max-width: 700px) { .pl-meta.pl-m2, .pl-meta.pl-m1 { display: none; } .pl-m3 { left: calc(var(--pad) + 34px); right: auto; bottom: calc(var(--pad) + 62px); } .pl-word { font-size: 40px; } .pl-count { font-size: 44px; } }
+.form-status a { text-decoration: underline; text-underline-offset: 3px; }

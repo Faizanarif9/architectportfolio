@@ -500,7 +500,7 @@ function contact() {
   const body = `
 ${pjHead('CON', 'TACT', 'Get in touch', 'Tell us about your site, your brief and your timeline. We reply to every enquiry.', 'Guwahati, Assam')}
 <section class="container"><div class="contact-grid">
-  <form class="contact-form reveal" id="contact-form" novalidate>
+  <form class="contact-form reveal" id="contact-form" data-api="${esc(process.env.API_BASE_URL ? process.env.API_BASE_URL.replace(/\/$/, '') : '')}" data-mailto="${esc(site.email)}" novalidate>
     <div class="two">
       <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required><p class="err" role="alert"></p></div>
       <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required><p class="err" role="alert"></p></div>
