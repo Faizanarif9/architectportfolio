@@ -179,6 +179,12 @@ function servicesRows(base) {
     return `<li class="row reveal" data-preview="${smallest(base, im[0], im[1])}"><span class="row__n">${pad2(i + 1)}</span><h3 class="row__t">${esc(s.title)}</h3><div class="row__d"><p>${esc(s.text)}</p></div></li>`;
   }).join('');
 }
+function pjHead(a, b, left, mid, right) {
+  return `<section class="pj-head"><div class="container">
+  <h1 class="pj-title" aria-label="${esc(a + b)}"><span class="reveal" aria-hidden="true">${a}</span><i class="pj-dash reveal" aria-hidden="true"></i><span class="reveal" data-delay=".1" aria-hidden="true">${b}</span></h1>
+  <div class="pj-capt reveal" data-delay=".2"><p>${left}</p><p class="pj-capt__c">${mid}</p><p>${right}</p></div>
+</div></section>`;
+}
 function headBlock(base, eyebrow, h1, lede) {
   return `<section class="page-head"><div class="container">
   <p class="eyebrow reveal">${eyebrow}</p>
@@ -205,6 +211,17 @@ const ICONS = [
 const TILE_NAMES = ['Architectural design', 'Urban planning', '3D modelling', 'Working drawings', 'Tensile structures', 'Climate-responsive'];
 function tile(i, extra) {
   return `<li class="tile${i === 0 ? ' tile--ink' : ''} reveal${extra || ''}"><svg class="tile__i" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[i]}</svg><span class="tile__n">${pad2(i + 1)}</span><h3 class="tile__t">${TILE_NAMES[i]}</h3><p class="tile__d">${esc(site.services[i].text)}</p></li>`;
+}
+
+function pjCats() { return [['all', `All (${pad2(projects.length)})`]].concat([...new Map(projects.map((p) => [p.category, p.categoryLabel]))]); }
+function pjThumbs(base) {
+  return projects.map((p) => `<a class="pj-thumb reveal" href="${base}projects/${p.slug}.html" data-tr="${esc(p.title)}" data-cursor="View" data-row data-category="${p.category}" data-years="${p.years.join(',')}"><span class="pj-thumb__img">${img(base, p.slug, heroOf(p), { alt: '', sizes: '(min-width: 900px) 14vw, 30vw' })}</span><span class="pj-thumb__t">${esc(p.title)}</span></a>`).join('');
+}
+function pjItems(base, list) {
+  return list.map((p, i) => `<article class="pj-item reveal" data-card data-slot="${i % 3}" data-category="${p.category}" data-years="${p.years.join(',')}">
+    <a class="pj-item__img" href="${base}projects/${p.slug}.html" data-tr="${esc(p.title)}" data-cursor="View" aria-label="${esc(p.title)}">${img(base, p.slug, heroOf(p), { alt: heroAlt(p), sizes: '(min-width: 900px) 62vw, 100vw' })}</a>
+    <div class="pj-item__meta"><div><h3><a href="${base}projects/${p.slug}.html" data-tr="${esc(p.title)}">${esc(p.title)}</a></h3><p>${esc(p.location)}</p><p>${esc(p.categoryLabel)}</p></div><span class="pj-item__yr">${p.number} &nbsp;/&nbsp; ${esc(p.year)}</span></div>
+  </article>`).join('');
 }
 
 function home() {
@@ -247,79 +264,48 @@ function home() {
   </div>
 </section>
 
-<div class="slides" data-slides>
-  <aside class="rail-side" aria-label="Studio">
-    <a class="rail-side__logo" href="index.html" aria-label="${esc(site.name)}, home">${markSvg('', 'solid')}</a>
-    <button type="button" class="rail-side__menu" data-rail-menu aria-label="Open menu"><i></i><i></i><i></i></button>
-    <p class="rail-side__n" aria-hidden="true"><b data-rail-n>00</b><span>/ 05</span></p>
-    <p class="rail-side__est" aria-hidden="true">Guwahati &middot; Assam</p>
-  </aside>
+<section class="pj-head pj-head--home"><div class="container">
+  <h2 class="pj-title" aria-label="Studio"><span class="reveal" aria-hidden="true">STU</span><i class="pj-dash reveal" aria-hidden="true"></i><span class="reveal" data-delay=".1" aria-hidden="true">DIO</span></h2>
+  <div class="pj-capt reveal" data-delay=".2"><p>Architecture by Design</p><p class="pj-capt__c">${esc(site.name)} is an architecture and planning studio in Guwahati. We design buildings that answer to their climate, their materials and the people who use them.</p><p>Built with Intention</p></div>
+</div></section>
 
-  <section class="slide slide--about" data-slide="01" aria-label="About">
-    ${label('01', `About ${esc(site.name)}`)}
-    <div class="slide__body">
-      <div class="marq" data-marq>
-        <div class="marq__track" aria-hidden="true"><span>Architecture</span><span>Urban planning</span><span>Tensile <i>structures</i></span><span>Climate-responsive <i>design</i></span><span>Architecture</span></div>
-        <p class="sr-only">Architecture, urban planning, tensile structures and climate-responsive design.</p>
-        <div class="marq__img">${img('', projects[1].slug, heroOf(projects[1]), { alt: heroAlt(projects[1]), sizes: '(min-width: 900px) 22vw, 60vw' })}</div>
-      </div>
-      <div class="about-cols">
-        <p class="reveal">${esc(site.name)} is an architecture and planning studio in Guwahati. We design buildings that answer to their climate, their materials and the people who use them.</p>
-        <p class="reveal" data-delay=".1">From a tennis academy in Noida to a flood-resilient bamboo house in Assam, each project starts from the site, and from what can be built well with what is locally available.<a class="link-arrow" href="about.html">About the studio <span aria-hidden="true">&rarr;</span></a></p>
-      </div>
-    </div>
-  </section>
+<section class="pj-index">
+  <div class="container" data-filters>
+    <div class="pj-filter reveal" role="group" aria-label="Filter by category">${pjCats().map(([k, l], i) => `<button type="button" data-cat="${k}" aria-pressed="${i === 0 ? 'true' : 'false'}">${esc(l)}</button>`).join('')}</div>
+  </div>
+  <div class="container">
+    <div class="pj-strip">${pjThumbs('')}</div>
+    <p class="pj-note reveal">From a tennis academy in Noida to a flood-resilient bamboo house in Assam, each project starts from the site, and from what can be built well with what is locally available.</p>
+  </div>
+</section>
 
-  <section class="slide slide--work" data-slide="02" aria-label="Selected projects">
-    ${label('02', 'Selected projects', '<a class="u-link" href="projects.html">View all projects</a>')}
-    <div class="slide__body stack" data-stack>
-      <div class="stack__imgs">
-        ${[[0, 3], [1, 4], [2, 5]].map((col, ci) => `<div class="stack__col stack__col--${ci + 1}" data-col="${ci}">${col.map((i) => `<a class="stack__fig" href="projects/${projects[i].slug}.html" data-tr="${esc(projects[i].title)}" data-cursor="View" data-fig="${i}" tabindex="-1" aria-hidden="true">${img('', projects[i].slug, heroOf(projects[i]), { alt: '', sizes: '(min-width: 900px) 18vw, 46vw' })}<span class="stack__go" aria-hidden="true">&rarr;</span></a>`).join('')}</div>`).join('')}
-      </div>
-      <ol class="plist" data-plist>${projects.map((p, i) => `<li data-fig="${i}"><a href="projects/${p.slug}.html" data-tr="${esc(p.title)}"><span class="plist__n">${p.number}</span><span class="plist__t">${lastItalic(p.title)}</span><span class="plist__m">${esc(p.city)} &middot; ${esc(p.year)}</span></a></li>`).join('')}</ol>
-    </div>
-  </section>
+<section class="pj-works">
+  <div class="container pj-works__head"><h2 class="reveal">Selected <em>work</em></h2><p class="pj-bracket reveal">(Featured works)</p></div>
+  <div class="container pj-list">${pjItems('', projects.slice(0, 3))}</div>
+  <div class="container pj-more"><a class="link-arrow" href="projects.html" data-tr="Projects">All projects <span aria-hidden="true">&rarr;</span></a></div>
+</section>
 
-  <section class="slide slide--feature feature" data-slide="03" aria-label="3D representation">
-    ${label('03', '3D representation', '<a class="u-link" href="projects/hatigaon-residence.html" data-tr="Hatigaon Residence">View project</a>')}
-    <div class="slide__body feature__grid">
-      <div class="feature__text">
-        <h3 class="display" data-split>Hatigaon <em>Residence.</em></h3>
-        <p class="reveal">Floor plans revised and drawn as isometric 3D views, placing the building in its Guwahati context.</p>
-        <p class="viewer__fine reveal">Turning on its own. Drag to rotate.</p>
-      </div>
-      <div class="feature__img" data-clay>${img('', 'hatigaon-residence', '01', { alt: 'Isometric 3D view of the Hatigaon Residence with its jali screens and balconies', sizes: '(min-width: 900px) 60vw, 100vw' })}</div>
-    </div>
-  </section>
+<section class="pj-model feature" aria-label="3D representation">
+  <div class="container pj-works__head"><h2 class="reveal">3D <em>representation</em></h2><p class="pj-bracket reveal">(Hatigaon Residence)</p></div>
+  <div class="container pj-model__grid">
+    <div class="pj-model__meta reveal"><div><h3>Hatigaon Residence</h3><p>Guwahati, Assam</p><p>Floor plans revised and drawn as isometric 3D views, placing the building in its context.</p></div><span class="pj-item__yr">Turning on its own. Drag to rotate.</span></div>
+    <div class="pj-model__stage feature__img" data-clay>${img('', 'hatigaon-residence', '01', { alt: 'Isometric 3D view of the Hatigaon Residence with its jali screens and balconies', sizes: '(min-width: 900px) 62vw, 100vw' })}</div>
+  </div>
+</section>
 
-  <section class="slide slide--tiles" data-slide="04" aria-label="What we do">
-    ${label('04', 'What we do', '<a class="u-link" href="services.html">All services</a>')}
-    <div class="slide__body">
-      <ul class="tiles">
-        ${tile(0)}
-        <li class="tile tile--img">${img('', 'hatigaon-residence', '02', { alt: 'Third-floor living room render of the Hatigaon Residence', sizes: '(min-width: 900px) 46vw, 100vw' })}</li>
-        ${tile(1)}${tile(2)}${tile(3)}${tile(4)}${tile(5)}
-      </ul>
-    </div>
-  </section>
+<section class="pj-svc" aria-label="What we do">
+  <div class="container pj-works__head"><h2 class="reveal">What we <em>do</em></h2><p class="pj-bracket reveal">(Services)</p></div>
+  <ol class="container pj-svc__list">${site.services.map((sv, i) => `<li class="reveal"><span class="pj-svc__n">${pad2(i + 1)}</span><h3 class="pj-svc__t">${esc(sv.title)}</h3><p class="pj-svc__d">${esc(sv.text)}</p></li>`).join('')}</ol>
+</section>
 
-  <section class="slide slide--practice" data-slide="05" aria-label="Practice">
-    ${label('05', 'Practice')}
-    <div class="slide__body practice">
-      <div class="practice__lead">
-        <h3 class="display reveal">The <em>practice.</em></h3>
-        <p class="reveal">${esc(site.name)} is led by a Council of Architecture registered architect, with training in architecture and urban planning and experience in design offices in New Delhi and Assam.</p>
-        <p class="practice__reg reveal">Registration ${esc(site.registration)}</p>
-      </div>
-      <div class="practice__panel">
-        <p class="practice__k">Education</p>
-        <ul class="practice__list">${site.education.map((e) => `<li><span>${esc(e[0])}</span><b>${esc(e[1])}</b><em>${esc(e[2])}</em></li>`).join('')}</ul>
-        <p class="practice__k">Experience</p>
-        <ul class="practice__list">${site.experience.map((e) => `<li><span>${esc(e[0])}</span><b>${esc(e[1])}</b><em>${esc(e[2])}</em></li>`).join('')}</ul>
-      </div>
-    </div>
-  </section>
-</div>
+<section class="pj-prac" aria-label="Practice">
+  <div class="container pj-works__head"><h2 class="reveal">The <em>practice</em></h2><p class="pj-bracket reveal">(Registration ${esc(site.registration)})</p></div>
+  <div class="container pj-prac__grid">
+    <p class="pj-prac__lead reveal">${esc(site.name)} is led by a Council of Architecture registered architect, with training in architecture and urban planning and experience in design offices in New Delhi and Assam.</p>
+    <div class="reveal"><p class="pj-k">Education</p><ul class="pj-facts">${site.education.map((e) => `<li><span>${esc(e[0])}</span><b>${esc(e[1])}</b><em>${esc(e[2])}</em></li>`).join('')}</ul></div>
+    <div class="reveal"><p class="pj-k">Experience</p><ul class="pj-facts">${site.experience.map((e) => `<li><span>${esc(e[0])}</span><b>${esc(e[1])}</b><em>${esc(e[2])}</em></li>`).join('')}</ul></div>
+  </div>
+</section>
 ${cta('')}`;
   page({
     file: 'index.html', home: true, gl: true,
@@ -436,7 +422,7 @@ ${sheets}
 function about() {
   const tl = (rows) => `<ul class="timeline">${rows.map(([when, a, b]) => `<li class="reveal"><span class="when">${esc(when)}</span><div><h3>${esc(a)}</h3><p>${esc(b)}</p></div></li>`).join('')}</ul>`;
   const body = `
-${headBlock('', 'The studio', 'About <em>us</em>')}
+${pjHead('AB', 'OUT', 'The studio', 'Buildings that answer to their context: a stadium sunk below the road, a house lifted above the flood, a fabric roof tuned to the sun.', 'Guwahati, Assam')}
 <section class="section--tight intro"><div class="container grid-12">
   <p class="eyebrow reveal">Our approach</p>
   <div class="intro__body about-intro">
@@ -479,7 +465,7 @@ ${cta('')}`;
 /* ---------- services ---------- */
 function services() {
   const body = `
-${headBlock('', 'What we do', 'Serv<em>ices</em>', 'From early concept and site studies to the working drawings used on site.')}
+${pjHead('SERV', 'ICES', 'What we do', 'From early concept and site studies to the working drawings used on site.', 'Six disciplines')}
 <section class="container pb-xl"><ul class="rows">${servicesRows('')}</ul></section>
 ${cta('')}`;
   page({
@@ -493,7 +479,7 @@ ${cta('')}`;
 function contact() {
   const map = `https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`;
   const body = `
-${headBlock('', 'Get in touch', 'Con<em>tact</em>', 'Tell us about your site, your brief and your timeline. We reply to every enquiry.')}
+${pjHead('CON', 'TACT', 'Get in touch', 'Tell us about your site, your brief and your timeline. We reply to every enquiry.', 'Guwahati, Assam')}
 <section class="container"><div class="contact-grid">
   <form class="contact-form reveal" id="contact-form" novalidate>
     <div class="two">
