@@ -1061,3 +1061,10 @@ body { font-size: 15.5px; line-height: 1.75; }
 .hero__menu a:hover .hm-t { font-style: normal; }
 .hero__foot { font-size: 10px; letter-spacing: .2em; font-weight: 400; }
 @media (max-width: 900px) { .hm-t { font-size: clamp(30px, 9vw, 46px); } .hero__menu:hover a { opacity: 1; } }
+
+/* menu: a little smaller, closer to its numbers (shifts left), nudged down */
+.hm-t { font-size: clamp(24px, min(2.7vw, 5svh), 46px); }
+.hm-in { gap: clamp(10px, 1.1vw, 18px); }
+.hm-n { min-width: 1.3em; }
+.hero__menu { transform: translateY(clamp(14px, 4svh, 44px)); }
+@media (max-width: 900px) { .hm-t { font-size: clamp(26px, 7.5vw, 38px); } .hero__menu { transform: none; } }
