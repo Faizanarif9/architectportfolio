@@ -76,7 +76,24 @@ function page({ file, base = '', title, description, active = '', body, home = f
 </head>
 <body${home ? ' class="is-home"' : ''}>
 <a class="skip" href="#main">Skip to content</a>
-${home ? `<div class="preloader" aria-hidden="true">${markSvg('preloader__mark', 'line')}<span class="preloader__name">${esc(site.name)}</span><span class="preloader__count">00</span></div>` : ''}
+${home ? `<div class="preloader" aria-hidden="true">
+  <div class="pl-cols"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="pl-grid"></div>
+  <span class="pl-tick pl-tl"></span><span class="pl-tick pl-tr"></span><span class="pl-tick pl-bl"></span><span class="pl-tick pl-br"></span>
+  <span class="pl-meta pl-m1">26.1445&deg; N &nbsp; 91.7362&deg; E</span>
+  <span class="pl-meta pl-m2">Guwahati &middot; Assam</span>
+  <div class="pl-center">
+    <div class="pl-emblem">
+      <svg class="pl-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="pl-ring__a" cx="100" cy="100" r="96"/><circle class="pl-ring__b" cx="100" cy="100" r="84"/></svg>
+      ${markSvg('preloader__mark', 'line')}
+    </div>
+    <h2 class="pl-word"><span class="pl-mask"><span>${esc(site.wordmark[0])}</span></span><span class="pl-mask"><em>${esc(site.wordmark[1])}</em></span></h2>
+    <p class="pl-desc"><span>${esc(site.descriptor)}</span></p>
+  </div>
+  <span class="preloader__count pl-count">00</span>
+  <span class="pl-meta pl-m3">Loading portfolio</span>
+  <div class="pl-bar"><i></i></div>
+</div>` : ''}
 <div class="curtain" aria-hidden="true">${markSvg('', 'solid')}<span class="curtain__t"></span></div>
 <canvas class="cursor-trail" aria-hidden="true"></canvas><div class="cursor is-hide" aria-hidden="true"><span class="cursor__ring"></span></div><div class="cursor-halo is-hide" aria-hidden="true"></div><div class="cursor-dot is-hide" aria-hidden="true"></div><div class="cursor-label is-hide" aria-hidden="true"><span>View</span></div>
 ${progress ? '<div class="scrollbar" aria-hidden="true"></div>' : ''}

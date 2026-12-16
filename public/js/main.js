@@ -712,16 +712,38 @@
   var pre = $('.preloader');
   if (root.classList.contains('pre') && pre) {
     var cnt = $('.preloader__count', pre), mk = $$('.preloader__mark path', pre), o = { v: 0 };
+    var cols = $$('.pl-cols i', pre), ringA = $('.pl-ring__a', pre), ringB = $('.pl-ring__b', pre);
+    var wordIn = $$('.pl-mask > *', pre), tks = $$('.pl-tick', pre), metas = $$('.pl-meta', pre);
     mk.forEach(function (p) { var l = p.getTotalLength(); G.set(p, { strokeDasharray: l, strokeDashoffset: l }); });
+    var lA = ringA.getTotalLength(), lB = ringB.getTotalLength();
+    G.set(ringA, { strokeDasharray: lA, strokeDashoffset: lA });
+    G.set(ringB, { strokeDasharray: '2 7' });
+    G.set(wordIn, { yPercent: 115 });
+    G.set('.pl-desc span', { opacity: 0, y: 12, letterSpacing: '.6em' });
+    G.set(tks, { scale: 0, opacity: 0 }); G.set(metas, { opacity: 0, y: 8 });
+    G.set('.pl-grid', { clipPath: 'circle(0% at 50% 50%)' });
+    G.set('.pl-bar i', { scaleX: 0 }); G.set('.pl-count', { opacity: 0, y: 24 });
+    G.set('.pl-emblem', { scale: .86, opacity: 0 });
     try { sessionStorage.setItem('rk-pre', '1'); } catch (er) {}
     lenis.stop();
-    var tl = G.timeline({ onComplete: function () { root.classList.remove('pre'); G.set(pre, { clearProps: 'all' }); lenis.start(); } });
-    tl.to(mk, { strokeDashoffset: 0, duration: 1.5, stagger: .1, ease: 'power2.inOut' }, 0)
-      .to(o, { v: 100, duration: 1.8, ease: 'power2.inOut', onUpdate: function () { cnt.textContent = pad2(Math.round(o.v)).replace(/^0(\d)$/, '0$1'); } }, 0)
-      .to(mk, { fill: '#0a0a0a', stroke: '#0a0a0a', duration: .5 }, 1.5)
-      .to('.preloader__mark', { scale: .86, duration: .5, ease: 'power2.in' }, 1.7)
-      .to(pre, { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, 2.15)
-      .add(playIntro, 2.5);
+    var tl = G.timeline({ onComplete: function () { root.classList.remove('pre'); G.set(pre, { clearProps: 'all' }); G.set(cols, { clearProps: 'all' }); lenis.start(); } });
+    G.to('.pl-ring', { rotation: 360, duration: 14, ease: 'none', repeat: -1, transformOrigin: '50% 50%' });
+    tl.to('.pl-grid', { clipPath: 'circle(80% at 50% 50%)', duration: 2.4, ease: 'expo.out' }, 0)
+      .to('.pl-emblem', { scale: 1, opacity: 1, duration: 1.4, ease: 'expo.out' }, .1)
+      .to(ringA, { strokeDashoffset: 0, duration: 2.1, ease: 'power2.inOut' }, .2)
+      .to(mk, { strokeDashoffset: 0, duration: 1.7, stagger: .12, ease: 'power2.inOut' }, .35)
+      .to(tks, { scale: 1, opacity: 1, duration: .8, stagger: .08, ease: 'back.out(2)' }, .3)
+      .to(metas, { opacity: 1, y: 0, duration: .9, stagger: .1, ease: 'expo.out' }, .6)
+      .to(wordIn, { yPercent: 0, duration: 1.3, stagger: .14, ease: 'expo.out' }, .75)
+      .to('.pl-desc span', { opacity: 1, y: 0, letterSpacing: '.28em', duration: 1.6, ease: 'expo.out' }, 1.0)
+      .to('.pl-count', { opacity: 1, y: 0, duration: .9, ease: 'expo.out' }, .5)
+      .to(o, { v: 100, duration: 2.4, ease: 'power2.inOut', onUpdate: function () { cnt.textContent = Math.round(o.v) >= 100 ? '100' : pad2(Math.round(o.v)); } }, .3)
+      .to('.pl-bar i', { scaleX: 1, duration: 2.4, ease: 'power2.inOut' }, .3)
+      .to(mk, { fill: '#0a0a0a', stroke: '#0a0a0a', duration: .6, ease: 'power2.out' }, 2.0)
+      .to('.pl-emblem', { scale: 1.08, duration: .9, ease: 'power2.inOut' }, 2.2)
+      .to('.pl-center, .pl-tick, .pl-meta, .pl-count, .pl-bar, .pl-grid', { opacity: 0, y: -26, duration: .7, ease: 'power3.in', stagger: .03 }, 2.85)
+      .to(cols, { yPercent: -101, duration: 1.15, stagger: { each: .09, from: 'start' }, ease: 'expo.inOut' }, 3.3)
+      .add(playIntro, 3.75);
   } else if (root.classList.contains('tr-in') && curtain) {
     var t = ''; try { t = sessionStorage.getItem('rk-tr') || ''; sessionStorage.removeItem('rk-tr'); } catch (er) {}
     curtainT.textContent = t;
