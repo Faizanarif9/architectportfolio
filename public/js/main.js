@@ -435,8 +435,7 @@
    *  Cursor
    * ------------------------------------------------------------------ */
   if (root.classList.contains('has-cursor') && $('.cursor') && $('.cursor-label') && $('.cursor-trail') && $('.cursor-halo')) {
-    var cursor = $('.cursor'), dot = $('.cursor-dot'), halo = $('.cursor-halo'), label = $('.cursor-label'), viewEl = $('span', label), ring = $('textPath', label), trail = $('.cursor-trail'), tctx = trail && trail.getContext('2d'), pts = [];
-    var BASE = ring.textContent, fillTxt = function (w) { var u = w.toUpperCase() + ' \u2726 '; var o = ''; while (o.length < 34) o += u; return o; };
+    var cursor = $('.cursor'), dot = $('.cursor-dot'), halo = $('.cursor-halo'), label = $('.cursor-label'), viewEl = $('span', label), trail = $('.cursor-trail'), tctx = trail && trail.getContext('2d'), pts = [];
     var sizeTrail = function () { trail.width = window.innerWidth; trail.height = window.innerHeight; }; sizeTrail(); window.addEventListener('resize', sizeTrail);
     var cx = 0, cy = 0, dx = 0, dy = 0, hx = 0, hy = 0, lx = 0, ly = 0, tx = 0, ty = 0, seen = false, ang = 0, stretch = 0;
     var all = [cursor, dot, halo, label];
@@ -484,9 +483,7 @@
     doc.addEventListener('mouseover', function (e) {
       var v = e.target.closest('[data-cursor]');
       var link = !v && !!e.target.closest('a, button, input, select, textarea, label');
-      if (v) { viewEl.textContent = v.getAttribute('data-cursor'); ring.textContent = fillTxt(v.getAttribute('data-cursor') + ' project'); }
-      else if (link) ring.textContent = fillTxt('Explore');
-      else ring.textContent = BASE;
+      if (v) viewEl.textContent = v.getAttribute('data-cursor');
       both(function (n) { n.classList.toggle('is-view', !!v); n.classList.toggle('is-link', link); });
     });
   }
