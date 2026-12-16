@@ -1084,3 +1084,11 @@ body { font-size: 15.5px; line-height: 1.75; }
 .hero__brandword { font-size: clamp(24px, 2.4vw, 36px); font-weight: 500; letter-spacing: -.02em; line-height: 1; }
 .hero__brandword span { font-weight: 300; opacity: .55; }
 @media (max-width: 900px) { .hero__brand { display: none; } }
+
+/* more white space around the project index */
+.pj-index { padding-top: clamp(40px, 6vw, 110px); padding-bottom: clamp(110px, 13vw, 240px); }
+.pj-filter { padding-bottom: clamp(80px, 9vw, 170px); }
+.pj-index .container { padding-left: clamp(var(--pad), 6vw, 120px); padding-right: clamp(var(--pad), 6vw, 120px); }
+.pj-strip { gap: clamp(22px, 3.6vw, 64px); }
+.pj-note { margin-top: clamp(90px, 11vw, 200px); }
+@media (max-width: 900px) { .pj-index { padding-top: 24px; padding-bottom: 96px; } .pj-filter { padding-bottom: 56px; } .pj-strip { gap: 26px 18px; } .pj-note { margin-top: 64px; } }
