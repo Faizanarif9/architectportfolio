@@ -435,10 +435,10 @@
    *  Cursor
    * ------------------------------------------------------------------ */
   if (root.classList.contains('has-cursor') && $('.cursor') && $('.cursor-label') && $('.cursor-trail') && $('.cursor-halo')) {
-    var cursor = $('.cursor'), dot = $('.cursor-dot'), halo = $('.cursor-halo'), label = $('.cursor-label'), viewEl = $('span', label), trail = $('.cursor-trail'), tctx = trail && trail.getContext('2d'), pts = [];
+    var cursor = $('.cursor'), dot = $('.cursor-dot'), halo = $('.cursor-halo'), lens = $('.cursor-label'), viewEl = $('span', lens), trail = $('.cursor-trail'), tctx = trail && trail.getContext('2d'), pts = [];
     var sizeTrail = function () { trail.width = window.innerWidth; trail.height = window.innerHeight; }; sizeTrail(); window.addEventListener('resize', sizeTrail);
     var cx = 0, cy = 0, dx = 0, dy = 0, hx = 0, hy = 0, lx = 0, ly = 0, tx = 0, ty = 0, seen = false, ang = 0, stretch = 0;
-    var all = [cursor, dot, halo, label];
+    var all = [cursor, dot, halo, lens];
     var both = function (fn) { all.forEach(fn); };
     window.addEventListener('mousemove', function (e) {
       tx = e.clientX; ty = e.clientY;
@@ -465,7 +465,7 @@
       cursor.style.setProperty('--a', ang.toFixed(3) + 'rad');
       cursor.style.setProperty('--sx', (1 + stretch).toFixed(3));
       cursor.style.setProperty('--sy', (1 - stretch * .55).toFixed(3));
-      put(dot, dx, dy); put(cursor, cx, cy); put(halo, hx, hy); put(label, lx, ly);
+      put(dot, dx, dy); put(cursor, cx, cy); put(halo, hx, hy); put(lens, lx, ly);
       /* ink trail: a fine tapered line that fades behind the pointer */
       if (sp > .3) pts.push({ x: cx, y: cy }); else if (pts.length) pts.shift();
       if (pts.length > 26) pts.shift();

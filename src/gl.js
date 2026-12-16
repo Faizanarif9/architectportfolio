@@ -95,7 +95,7 @@ void main(){
     }
   }
   uv += off;
-  uv += (uMouse - .5) * -.018;
+  uv += (uMouse - .5) * -.028;
   // noisy wipe from the right edge
   float n = noise(uv * vec2(2.5, 4.) + uTime * .08);
   float s = (1. - uv.x) + n * .45 + (uv.y - .5) * .15;
@@ -109,7 +109,30 @@ void main(){
   float fr = m * (1. - m) * .02;
   b.r = texture2D(uT1, cover(uv + vec2(fr, 0.), uR1, 1.14 + breathe - uP * .07)).r;
   b.b = texture2D(uT1, cover(uv - vec2(fr, 0.), uR1, 1.14 + breathe - uP * .07)).b;
-  gl_FragColor = vec4(mix(a, b, m) + lum, 1.);
+  vec3 col = mix(a, b, m) + lum;
+  // grade: a touch less saturated, gentle contrast, for a quieter, richer picture
+  float lu = dot(col, vec3(.299, .587, .114));
+  col = mix(vec3(lu), col, .9);
+  col = mix(col, col * col * (3. - 2. * col), .35);
+  // soft light that follows the pointer
+  float dm = length((vUv - uMouse) * ar);
+  col += .06 * exp(-dm * dm * 7.);
+  // a slow glint of light that sweeps across the picture
+  float ph = fract(uTime / 12.);
+  float band = (vUv.x * .85 + vUv.y * .4) - (ph * 2.6 - .7);
+  col += .085 * exp(-band * band * 80.);
+  // drifting dust in the light
+  for (int i = 0; i < 14; i++) {
+    float fi = float(i);
+    vec2 pp = vec2(fract(hash(vec2(fi, 1.)) + sin(uTime * .12 + fi) * .02), fract(hash(vec2(fi, 2.)) + uTime * (.008 + hash(vec2(fi, 3.)) * .012)));
+    float dd = length((vUv - pp) * ar);
+    col += .55 * smoothstep(.0045, 0., dd) * (.55 + .45 * sin(uTime * 1.6 + fi * 2.7));
+  }
+  // vignette and fine grain
+  vec2 q = vUv - .5;
+  col *= 1. - dot(q, q) * .5;
+  col += (hash(vUv * uRes + fract(uTime) * 91.7) - .5) * .03;
+  gl_FragColor = vec4(col, 1.);
 }`;
 
 function hero(container, urls) {
