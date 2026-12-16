@@ -434,11 +434,11 @@
   /* ------------------------------------------------------------------ *
    *  Cursor
    * ------------------------------------------------------------------ */
-  if (root.classList.contains('has-cursor')) {
+  if (root.classList.contains('has-cursor') && $('.cursor') && $('.cursor-label') && $('.cursor-trail') && $('.cursor-halo')) {
     var cursor = $('.cursor'), dot = $('.cursor-dot'), halo = $('.cursor-halo'), label = $('.cursor-label'), viewEl = $('span', label), ring = $('textPath', label), trail = $('.cursor-trail'), tctx = trail && trail.getContext('2d'), pts = [];
     var BASE = ring.textContent, fillTxt = function (w) { var u = w.toUpperCase() + ' \u2726 '; var o = ''; while (o.length < 34) o += u; return o; };
     var sizeTrail = function () { trail.width = window.innerWidth; trail.height = window.innerHeight; }; sizeTrail(); window.addEventListener('resize', sizeTrail);
-    var cx = 0, cy = 0, dx = 0, dy = 0, hx = 0, hy = 0, lx = 0, ly = 0, tx = 0, ty = 0, seen = false, ang = 0, st = 0;
+    var cx = 0, cy = 0, dx = 0, dy = 0, hx = 0, hy = 0, lx = 0, ly = 0, tx = 0, ty = 0, seen = false, ang = 0, stretch = 0;
     var all = [cursor, dot, halo, label];
     var both = function (fn) { all.forEach(fn); };
     window.addEventListener('mousemove', function (e) {
@@ -462,10 +462,10 @@
       lx = cx; ly = cy;
       var vx = cx - px, vy = cy - py, sp = Math.sqrt(vx * vx + vy * vy);
       if (sp > .4) ang = Math.atan2(vy, vx);
-      st += (Math.min(.42, sp * .028) - st) * .25;
+      stretch += (Math.min(.42, sp * .028) - stretch) * .25;
       cursor.style.setProperty('--a', ang.toFixed(3) + 'rad');
-      cursor.style.setProperty('--sx', (1 + st).toFixed(3));
-      cursor.style.setProperty('--sy', (1 - st * .55).toFixed(3));
+      cursor.style.setProperty('--sx', (1 + stretch).toFixed(3));
+      cursor.style.setProperty('--sy', (1 - stretch * .55).toFixed(3));
       put(dot, dx, dy); put(cursor, cx, cy); put(halo, hx, hy); put(label, lx, ly);
       /* ink trail: a fine tapered line that fades behind the pointer */
       if (sp > .3) pts.push({ x: cx, y: cy }); else if (pts.length) pts.shift();
@@ -517,8 +517,8 @@
   /* image stage: the page's images are drawn in WebGL (bend on scroll, ripple on hover, preview on list rows) */
   if (motion && window.RKGL && window.RKGL.stage && root.classList.contains('has-cursor') !== undefined) {
     try {
-      var st = window.RKGL.stage({ images: $$('.pj-thumb__img img, .pj-item__img img'), previews: $$('[data-gl-preview]') });
-      if (st) { root.classList.add('gl-stage-on'); $$('[data-gl-preview]').forEach(function (r) { r.removeAttribute('data-preview'); }); }
+      var stg = window.RKGL.stage({ images: $$('.pj-thumb__img img, .pj-item__img img'), previews: $$('[data-gl-preview]') });
+      if (stg) { root.classList.add('gl-stage-on'); $$('[data-gl-preview]').forEach(function (r) { r.removeAttribute('data-preview'); }); }
     } catch (e) {}
   }
 

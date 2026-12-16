@@ -53,6 +53,7 @@ const heroAlt = (p) => (p.heroSheet ? `${p.title}: ${p.drawings.find((d) => d.n 
 /* ---------- shared layout ---------- */
 const NAV = [['projects', 'Projects', 'projects.html'], ['about', 'About', 'about.html'], ['services', 'Services', 'services.html'], ['contact', 'Contact', 'contact.html']];
 
+const BUILD_V = Date.now().toString(36);
 function page({ file, base = '', title, description, active = '', body, home = false, progress = false, gl = false }) {
   const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Architecture and Planning, Guwahati`;
   const nav = NAV.map(([k, label, href]) => `<a href="${base}${href}"${active === k ? ' aria-current="page"' : ''}><span data-t="${label}">${label}</span></a>`).join('');
@@ -70,8 +71,8 @@ function page({ file, base = '', title, description, active = '', body, home = f
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${base}fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base}fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${base}css/style.css">
-<script src="${base}js/boot.js"></script>
+<link rel="stylesheet" href="${base}css/style.css?v=${BUILD_V}">
+<script src="${base}js/boot.js?v=${BUILD_V}"></script>
 </head>
 <body${home ? ' class="is-home"' : ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -111,7 +112,7 @@ ${body}
 ${GA_ID ? `<script src="${base}js/analytics.js" defer></script>\n` : ''}<script src="${base}js/vendor/gsap.min.js" defer></script>
 <script src="${base}js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="${base}js/vendor/lenis.min.js" defer></script>
-${gl ? `<script src="${base}js/gl.js" defer></script>\n` : ''}<script src="${base}js/main.js" defer></script>
+${gl ? `<script src="${base}js/gl.js?v=${BUILD_V}" defer></script>\n` : ''}<script src="${base}js/main.js?v=${BUILD_V}" defer></script>
 </body>
 </html>
 `;
