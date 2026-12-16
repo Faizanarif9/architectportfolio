@@ -1044,11 +1044,3 @@ body { font-size: 15.5px; line-height: 1.75; }
 .gl-stage { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 60; pointer-events: none; }
 .gl-ready img { opacity: 0 !important; }
 .gl-ready { background: transparent; }
-
-/* banner style picker (review aid) */
-.bn-pick { position: fixed; right: 18px; top: 86px; z-index: 380; display: grid; gap: 2px; padding: 12px; width: 178px; background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--line); font-size: 11px; }
-.bn-pick p { margin: 0 0 6px; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
-.bn-pick button { text-align: left; padding: 6px 8px; border: 1px solid transparent; letter-spacing: .01em; }
-.bn-pick button:hover { border-color: var(--line); }
-.bn-pick button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-@media (max-width: 900px) { .bn-pick { display: none; } }

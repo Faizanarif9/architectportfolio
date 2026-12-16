@@ -57,8 +57,8 @@ function observeSize(container, fn) {
 const heroFrag = `
 precision highp float;
 uniform sampler2D uT0, uT1;
-uniform vec2 uR0, uR1, uRes, uMouse, uOrigin;
-uniform float uP, uTime, uVel, uMode;
+uniform vec2 uR0, uR1, uRes, uMouse;
+uniform float uP, uTime, uVel;
 uniform vec3 uDrops[8];
 varying vec2 vUv;
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -71,20 +71,10 @@ vec2 cover(vec2 uv, vec2 img, float zoom){
   vec2 c = (uv - .5) / zoom + .5;
   return c * s + (1. - s) * .5;
 }
-float lumOf(vec2 p){ return dot(texture2D(uT0, cover(p, uR0, 1.07)).rgb, vec3(.299, .587, .114)); }
-vec3 blueprint(vec2 uv){
-  vec2 e = vec2(2.2) / uRes;
-  float gx = lumOf(uv + vec2(e.x, 0.)) - lumOf(uv - vec2(e.x, 0.));
-  float gy = lumOf(uv + vec2(0., e.y)) - lumOf(uv - vec2(0., e.y));
-  float line = smoothstep(.01, .07, length(vec2(gx, gy)));
-  vec2 g = abs(fract(uv * uRes / 44.) - .5);
-  float grid = (smoothstep(.485, .5, max(g.x, g.y))) * .07;
-  return mix(vec3(.975) - grid, vec3(.05), line);
-}
 void main(){
   vec2 uv = vUv;
   vec2 ar = vec2(uRes.x / uRes.y, 1.);
-  bool clean = uMode > 6.5;
+  // water: a slow rolling surface that refracts the picture, plus ring ripples from drops
   vec2 wp = uv * ar * 5.;
   float t = uTime;
   float h0 = waveH(wp, t);
@@ -105,100 +95,21 @@ void main(){
     }
   }
   uv += off;
-  uv += (uMouse - .5) * -.028;
-  float dm = length((vUv - uMouse) * ar);
-
-  // magnifier: a glass disc that enlarges what is under the pointer
-  float lens = 0.;
-  if (uMode > 4.5 && uMode < 5.5) {
-    lens = smoothstep(.15, .146, dm);
-    uv = mix(uv, uMouse + (uv - uMouse) * .55 + (vUv - uMouse) * 0., lens);
-  }
-
-  // transition mask
+  uv += (uMouse - .5) * -.018;
+  // noisy wipe from the right edge
   float n = noise(uv * vec2(2.5, 4.) + uTime * .08);
-  float m, disp = 0., gap = 0.;
-  if (uMode > 1.5 && uMode < 2.5) {
-    // timber slats: tall strips that turn over one after another
-    float cell = floor(vUv.x * 14.);
-    float loc = clamp(uP * 1.75 - (1. - cell / 14.) * .75, 0., 1.);
-    m = loc * loc * (3. - 2. * loc);
-    uv.y += (1. - m) * .12 * (mod(cell, 2.) * 2. - 1.) * sin(uP * 3.14159);
-    gap = smoothstep(.46, .5, abs(fract(vUv.x * 14.) - .5)) * sin(clamp(uP, 0., 1.) * 3.14159);
-  } else if (uMode > 5.5 && uMode < 6.5) {
-    // iris: the next picture opens as a circle from where you last pressed
-    float rr = length((vUv - uOrigin) * ar);
-    m = 1. - smoothstep(uP * 1.9 - .03, uP * 1.9 + .03, rr);
-  } else {
-    float s = (1. - uv.x) + n * .45 + (uv.y - .5) * .15;
-    m = clamp((uP * 1.9 - s) / .3, 0., 1.);
-    m = m * m * (3. - 2. * m);
-    disp = (n - .5) * .22 * sin(uP * 3.14159);
-  }
+  float s = (1. - uv.x) + n * .45 + (uv.y - .5) * .15;
+  float m = clamp((uP * 1.9 - s) / .3, 0., 1.);
+  m = m * m * (3. - 2. * m);
+  float disp = (n - .5) * .22 * sin(uP * 3.14159);
   float breathe = .02 * sin(uTime * .25);
-  float z0 = 1.07 + breathe + uP * .05, z1 = 1.14 + breathe - uP * .07;
-  vec3 a = texture2D(uT0, cover(uv + vec2(-disp * m, 0.), uR0, z0)).rgb;
-  vec3 b = texture2D(uT1, cover(uv + vec2(disp * (1. - m), 0.), uR1, z1)).rgb;
+  vec3 a = texture2D(uT0, cover(uv + vec2(-disp * m, 0.), uR0, 1.07 + breathe + uP * .05)).rgb;
+  vec3 b = texture2D(uT1, cover(uv + vec2(disp * (1. - m), 0.), uR1, 1.14 + breathe - uP * .07)).rgb;
+  // chromatic fringe along the wipe edge
   float fr = m * (1. - m) * .02;
-  b.r = texture2D(uT1, cover(uv + vec2(fr, 0.), uR1, z1)).r;
-  b.b = texture2D(uT1, cover(uv - vec2(fr, 0.), uR1, z1)).b;
-  vec3 col = mix(a, b, m) + lum;
-
-  // depth focus: soft edges, sharp where the pointer is
-  if (uMode > 3.5 && uMode < 4.5) {
-    float bl = smoothstep(.12, .75, dm) * .0075;
-    vec3 acc = col;
-    for (int i = 0; i < 8; i++) {
-      float ang = float(i) * .7854;
-      vec2 o = vec2(cos(ang), sin(ang)) * bl * vec2(1., uRes.x / uRes.y);
-      acc += mix(texture2D(uT0, cover(uv + o, uR0, z0)).rgb, texture2D(uT1, cover(uv + o, uR1, z1)).rgb, m);
-    }
-    col = acc / 9.;
-  }
-
-  // grade
-  float lu = dot(col, vec3(.299, .587, .114));
-  col = mix(vec3(lu), col, .9);
-  col = mix(col, col * col * (3. - 2. * col), .35);
-
-  // time of day: morning, midday, dusk
-  if (uMode > 2.5 && uMode < 3.5) {
-    float ph = .5 + .5 * sin(uTime * .16);
-    vec3 morning = vec3(.93, .98, 1.06), dusk = vec3(1.1, .94, .78);
-    col *= mix(morning, dusk, ph);
-    col *= .92 + .1 * sin(uTime * .16 + 1.5);
-  }
-
-  if (!clean) {
-    col += .06 * exp(-dm * dm * 7.);
-    float ph2 = fract(uTime / 12.);
-    float band = (vUv.x * .85 + vUv.y * .4) - (ph2 * 2.6 - .7);
-    col += .085 * exp(-band * band * 80.);
-    for (int i = 0; i < 14; i++) {
-      float fi = float(i);
-      vec2 pp = vec2(fract(hash(vec2(fi, 1.)) + sin(uTime * .12 + fi) * .02), fract(hash(vec2(fi, 2.)) + uTime * (.008 + hash(vec2(fi, 3.)) * .012)));
-      float dd = length((vUv - pp) * ar);
-      col += .55 * smoothstep(.0045, 0., dd) * (.55 + .45 * sin(uTime * 1.6 + fi * 2.7));
-    }
-    vec2 q = vUv - .5;
-    col *= 1. - dot(q, q) * .5;
-    col += (hash(vUv * uRes + fract(uTime) * 91.7) - .5) * .03;
-  }
-  col *= 1. - gap * .55;
-
-  // blueprint lens: the building as a line drawing inside a circle that follows the pointer
-  if (uMode > .5 && uMode < 1.5) {
-    float mask = smoothstep(.17, .166, dm);
-    col = mix(col, blueprint(vUv), mask);
-    col = mix(col, vec3(1.), smoothstep(.0035, 0., abs(dm - .17)) * .9);
-  }
-  // magnifier rim
-  if (uMode > 4.5 && uMode < 5.5) {
-    col += smoothstep(.15, .146, dm) * .05;
-    col = mix(col, vec3(1.), smoothstep(.0035, 0., abs(dm - .15)) * .9);
-    col -= smoothstep(.0, .02, dm - .15) * smoothstep(.04, .0, dm - .15) * .12;
-  }
-  gl_FragColor = vec4(col, 1.);
+  b.r = texture2D(uT1, cover(uv + vec2(fr, 0.), uR1, 1.14 + breathe - uP * .07)).r;
+  b.b = texture2D(uT1, cover(uv - vec2(fr, 0.), uR1, 1.14 + breathe - uP * .07)).b;
+  gl_FragColor = vec4(mix(a, b, m) + lum, 1.);
 }`;
 
 function hero(container, urls) {
@@ -215,7 +126,7 @@ function hero(container, urls) {
         const uniforms = {
           uT0: { value: tex[0] }, uT1: { value: tex[1] || tex[0] },
           uR0: { value: size(tex[0]) }, uR1: { value: size(tex[1] || tex[0]) },
-          uRes: { value: new THREE.Vector2(1, 1) }, uMouse: { value: new THREE.Vector2(.5, .5) }, uOrigin: { value: new THREE.Vector2(.5, .5) }, uMode: { value: 0 },
+          uRes: { value: new THREE.Vector2(1, 1) }, uMouse: { value: new THREE.Vector2(.5, .5) },
           uP: { value: 0 }, uTime: { value: 0 }, uVel: { value: 0 },
           uDrops: { value: Array.from({ length: 8 }, () => new THREE.Vector3(0, 0, -100)) }
         };
@@ -233,7 +144,7 @@ function hero(container, urls) {
           const moved = Math.hypot((p[0] - lastDrop.x) * ar, p[1] - lastDrop.y);
           if (moved > .16 && uniforms.uTime.value - lastAt > .3) drop(p[0], p[1]);
         });
-        container.addEventListener('pointerdown', (e) => { const p = at(e); drop(p[0], p[1]); uniforms.uOrigin.value.set(p[0], p[1]); });
+        container.addEventListener('pointerdown', (e) => { const p = at(e); drop(p[0], p[1]); });
         let cur = 0, anim = null;
         const inst = {
           visible: true,
@@ -256,7 +167,6 @@ function hero(container, urls) {
         register(inst, container);
         resolve({
           count: tex.length,
-          setMode(n) { uniforms.uMode.value = n; },
           go(i, seconds) {
             return new Promise((done) => {
               if (anim || i === cur) return done();
