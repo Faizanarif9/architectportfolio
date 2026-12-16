@@ -1074,3 +1074,6 @@ body { font-size: 15.5px; line-height: 1.75; }
 .hm-in { padding: clamp(3px, .7vh, 8px) 0; }
 .hero__menu { transform: translateY(clamp(40px, 11svh, 120px)); }
 @media (max-width: 900px) { .hm-t { font-size: clamp(22px, 6vw, 30px); } .hero__menu { transform: none; } }
+
+/* menu sits just above the coordinates line */
+.hero__menu { transform: none; margin-top: auto; margin-bottom: clamp(26px, 5svh, 56px); }
