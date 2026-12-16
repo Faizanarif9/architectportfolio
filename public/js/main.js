@@ -435,22 +435,32 @@
    *  Cursor
    * ------------------------------------------------------------------ */
   if (root.classList.contains('has-cursor')) {
-    var cursor = $('.cursor'), dot = $('.cursor-dot'), viewEl = $('.cursor__view', cursor);
-    var cx = 0, cy = 0, dx = 0, dy = 0, tx = 0, ty = 0, seen = false;
-    var both = function (fn) { fn(cursor); fn(dot); };
+    var cursor = $('.cursor'), dot = $('.cursor-dot'), halo = $('.cursor-halo'), label = $('.cursor-label'), viewEl = $('span', label);
+    var cx = 0, cy = 0, dx = 0, dy = 0, hx = 0, hy = 0, lx = 0, ly = 0, tx = 0, ty = 0, seen = false, ang = 0, st = 0;
+    var all = [cursor, dot, halo, label];
+    var both = function (fn) { all.forEach(fn); };
     window.addEventListener('mousemove', function (e) {
       tx = e.clientX; ty = e.clientY;
-      if (!seen) { cx = dx = tx; cy = dy = ty; seen = true; both(function (n) { n.classList.remove('is-hide'); }); }
+      if (!seen) { cx = dx = hx = lx = tx; cy = dy = hy = ly = ty; seen = true; both(function (n) { n.classList.remove('is-hide'); }); }
     });
     doc.addEventListener('mouseleave', function () { both(function (n) { n.classList.add('is-hide'); }); });
     doc.addEventListener('mouseenter', function () { if (seen) both(function (n) { n.classList.remove('is-hide'); }); });
-    window.addEventListener('mousedown', function () { cursor.classList.add('is-down'); });
-    window.addEventListener('mouseup', function () { cursor.classList.remove('is-down'); });
+    window.addEventListener('mousedown', function () { both(function (n) { n.classList.add('is-down'); }); });
+    window.addEventListener('mouseup', function () { both(function (n) { n.classList.remove('is-down'); }); });
+    var put = function (n, x, y) { n.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)'; };
     G.ticker.add(function () {
-      dx += (tx - dx) * .7; dy += (ty - dy) * .7;
-      cx += (tx - cx) * .13; cy += (ty - cy) * .13;
-      dot.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
-      cursor.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+      var px = cx, py = cy;
+      dx += (tx - dx) * .75; dy += (ty - dy) * .75;
+      cx += (tx - cx) * .16; cy += (ty - cy) * .16;
+      hx += (tx - hx) * .075; hy += (ty - hy) * .075;
+      lx += (tx - lx) * .14; ly += (ty - ly) * .14;
+      var vx = cx - px, vy = cy - py, sp = Math.sqrt(vx * vx + vy * vy);
+      if (sp > .4) ang = Math.atan2(vy, vx);
+      st += (Math.min(.42, sp * .028) - st) * .25;
+      cursor.style.setProperty('--a', ang.toFixed(3) + 'rad');
+      cursor.style.setProperty('--sx', (1 + st).toFixed(3));
+      cursor.style.setProperty('--sy', (1 - st * .55).toFixed(3));
+      put(dot, dx, dy); put(cursor, cx, cy); put(halo, hx, hy); put(label, lx, ly);
     });
     doc.addEventListener('mouseover', function (e) {
       var v = e.target.closest('[data-cursor]');

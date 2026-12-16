@@ -77,7 +77,7 @@ function page({ file, base = '', title, description, active = '', body, home = f
 <a class="skip" href="#main">Skip to content</a>
 ${home ? `<div class="preloader" aria-hidden="true">${markSvg('preloader__mark', 'line')}<span class="preloader__name">${esc(site.name)}</span><span class="preloader__count">00</span></div>` : ''}
 <div class="curtain" aria-hidden="true">${markSvg('', 'solid')}<span class="curtain__t"></span></div>
-<div class="cursor is-hide" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__view">View</span></div><div class="cursor-dot is-hide" aria-hidden="true"></div>
+<div class="cursor is-hide" aria-hidden="true"><span class="cursor__ring"></span></div><div class="cursor-halo is-hide" aria-hidden="true"></div><div class="cursor-dot is-hide" aria-hidden="true"></div><div class="cursor-label is-hide" aria-hidden="true"><span>View</span></div>
 ${progress ? '<div class="scrollbar" aria-hidden="true"></div>' : ''}
 <header class="site-header">
   <div class="container site-header__inner">
