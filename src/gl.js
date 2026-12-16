@@ -758,4 +758,154 @@ function mark(container, paths) {
   } }, container);
 }
 
-window.RKGL = { hero, viewer, clay, mark, models: Object.keys(MODELS) };
+/* ------------------------------------------------------------------ *
+ *  5. Stage: one fixed canvas that draws the page's images as WebGL planes
+ *     (scroll-velocity bend, hover ripple, slow parallax zoom, wipe reveal)
+ *     plus a pointer-following preview for list rows.
+ * ------------------------------------------------------------------ */
+const stageVert = `
+uniform vec2 uBend;
+varying vec2 vUv;
+void main() {
+  vUv = uv;
+  vec3 p = position;
+  p.y += sin(uv.x * 3.14159) * uBend.y;
+  p.x += (uv.y - .5) * uBend.x;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.);
+}`;
+const stageFrag = `
+precision highp float;
+uniform sampler2D uT;
+uniform vec2 uImg, uSize, uMouse;
+uniform float uHover, uTime, uOpacity, uProg, uZoom, uWipe;
+varying vec2 vUv;
+void main() {
+  float ra = uSize.x / uSize.y, ia = uImg.x / uImg.y;
+  vec2 s = ra > ia ? vec2(1., ia / ra) : vec2(ra / ia, 1.);
+  vec2 c = (vUv - .5) * s / uZoom + .5;
+  c.y += uProg * .035;
+  vec2 d = (vUv - uMouse) * vec2(ra, 1.);
+  float r = length(d);
+  float w = sin(r * 20. - uTime * 2.2) * exp(-r * 4.2) * uHover;
+  c += d / (r + .0001) * w * .014;
+  vec4 col = texture2D(uT, c);
+  float vis = uWipe < 1. ? step(1. - vUv.y, uOpacity * 1.04) : 1.;
+  if (vis < .5) discard;
+  gl_FragColor = vec4(col.rgb, smoothstep(0., .25, uOpacity));
+  #include <colorspace_fragment>
+}`;
+
+function stage(opts) {
+  opts = opts || {};
+  const imgEls = Array.from(opts.images || []);
+  const prevEls = Array.from(opts.previews || []);
+  if (reduced || (!imgEls.length && !prevEls.length)) return null;
+  const canvas = document.createElement('canvas');
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' }); } catch (e) { return null; }
+  canvas.className = 'gl-stage'; canvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(canvas);
+  renderer.setClearColor(0xffffff, 0);
+  const scene = new THREE.Scene();
+  const cam = new THREE.OrthographicCamera(0, 1, 1, 0, -10, 10);
+  let W = 1, H = 1;
+  const resize = () => { W = window.innerWidth; H = window.innerHeight; renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75)); renderer.setSize(W, H, false); cam.right = W; cam.top = H; cam.updateProjectionMatrix(); };
+  resize(); window.addEventListener('resize', resize);
+
+  const geo = new THREE.PlaneGeometry(1, 1, 18, 18);
+  const mk = () => new THREE.ShaderMaterial({
+    vertexShader: stageVert, fragmentShader: stageFrag, transparent: true,
+    uniforms: { uT: { value: null }, uImg: { value: new THREE.Vector2(1, 1) }, uSize: { value: new THREE.Vector2(1, 1) }, uMouse: { value: new THREE.Vector2(.5, .5) }, uHover: { value: 0 }, uTime: { value: 0 }, uOpacity: { value: 1 }, uProg: { value: 0 }, uZoom: { value: 1.1 }, uWipe: { value: 0 }, uBend: { value: new THREE.Vector2() } }
+  });
+
+  /* image planes that mirror DOM images */
+  const planes = imgEls.map((el) => {
+    const m = mk(); const mesh = new THREE.Mesh(geo, m); mesh.visible = false; scene.add(mesh);
+    return { el, mesh, m, ready: false, hover: 0, tx: .5, ty: .5, inside: false, rev: el.closest('.reveal') || null, box: el.parentElement };
+  });
+  const loader5 = new THREE.TextureLoader();
+  const tryReady = (pl) => {
+    const im = pl.el;
+    if (pl.ready || pl.loading || !im.complete || !im.currentSrc) return;
+    pl.loading = true;
+    loader5.load(im.currentSrc, (t) => {
+      t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4;
+      pl.m.uniforms.uT.value = t; pl.m.uniforms.uImg.value.set(t.image.width, t.image.height);
+      pl.ready = true; pl.box.classList.add('gl-ready');
+    }, undefined, () => { pl.loading = false; });
+  };
+  window.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  let mx = -1e4, my = -1e4;
+
+  /* pointer-following preview for rows */
+  const prev = { mesh: null, m: null, pos: new THREE.Vector2(-1e4, -1e4), tgt: new THREE.Vector2(), on: 0, want: 0, cache: new Map(), cur: null, vel: new THREE.Vector2() };
+  if (prevEls.length) {
+    prev.m = mk(); prev.m.uniforms.uZoom.value = 1.15; prev.mesh = new THREE.Mesh(geo, prev.m); prev.mesh.visible = false; prev.mesh.renderOrder = 5; scene.add(prev.mesh);
+    const load = new THREE.TextureLoader();
+    prevEls.forEach((row) => {
+      const url = row.getAttribute('data-gl-preview');
+      const get = () => { if (!prev.cache.has(url)) { prev.cache.set(url, null); load.load(url, (t) => { t.colorSpace = THREE.SRGBColorSpace; prev.cache.set(url, t); }); } };
+      row.addEventListener('mouseenter', (e) => { get(); prev.cur = url; prev.want = 1; if (prev.on < .02) { prev.pos.set(e.clientX + 220, e.clientY); } });
+      row.addEventListener('mouseleave', () => { prev.want = 0; });
+      row.addEventListener('focusin', get);
+    });
+  }
+
+  let lastY = window.scrollY, vSm = 0, last = performance.now(), t = 0, running = true;
+  const frame = (now) => {
+    requestAnimationFrame(frame);
+    if (document.hidden) { last = now; return; }
+    const dt = Math.min((now - last) / 1000, .05); last = now; t += dt;
+    const y = window.scrollY; const v = dt ? (y - lastY) / dt / 1000 : 0; lastY = y;
+    vSm += (Math.max(-1.6, Math.min(1.6, v)) - vSm) * Math.min(1, dt * 7);
+    let any = false;
+    planes.forEach((pl) => {
+      tryReady(pl);
+      const el = pl.box, show = pl.ready && el.offsetParent !== null;
+      if (!show) { pl.mesh.visible = false; return; }
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > H + 80 || r.width < 2) { pl.mesh.visible = false; return; }
+      const op = pl.rev ? parseFloat(getComputedStyle(pl.rev).opacity) : 1;
+      const u = pl.m.uniforms;
+      pl.mesh.visible = op > .005; if (!pl.mesh.visible) return;
+      any = true;
+      pl.mesh.position.set(r.left + r.width / 2, H - (r.top + r.height / 2), 0);
+      pl.mesh.scale.set(r.width, r.height, 1);
+      const inside = mx >= r.left && mx <= r.right && my >= r.top && my <= r.bottom;
+      pl.hover += ((inside ? 1 : 0) - pl.hover) * Math.min(1, dt * 4);
+      if (inside) { pl.tx = (mx - r.left) / r.width; pl.ty = 1 - (my - r.top) / r.height; }
+      u.uMouse.value.x += (pl.tx - u.uMouse.value.x) * Math.min(1, dt * 10); u.uMouse.value.y += (pl.ty - u.uMouse.value.y) * Math.min(1, dt * 10);
+      u.uHover.value = pl.hover; u.uTime.value = t; u.uOpacity.value = op; u.uWipe.value = pl.rev ? 0 : 1;
+      u.uSize.value.set(r.width, r.height);
+      u.uProg.value = Math.max(-1, Math.min(1, ((r.top + r.height / 2) - H / 2) / H));
+      u.uZoom.value = 1.1 + pl.hover * .06;
+      u.uBend.value.set(vSm * .012, -vSm * .03);
+    });
+    if (prev.mesh) {
+      prev.on += (prev.want - prev.on) * Math.min(1, dt * 7);
+      const tex = prev.cache.get(prev.cur);
+      const show = prev.on > .01 && tex;
+      prev.mesh.visible = !!show;
+      if (show) {
+        any = true;
+        const w = Math.min(300, W * .22), h = w * 1.26;
+        prev.tgt.set(Math.min(mx + 230, W - w / 2 - 24), Math.max(h / 2 + 90, Math.min(my, H - h / 2 - 24)));
+        const px = prev.pos.x, py = prev.pos.y;
+        prev.pos.x += (prev.tgt.x - prev.pos.x) * Math.min(1, dt * 6); prev.pos.y += (prev.tgt.y - prev.pos.y) * Math.min(1, dt * 6);
+        prev.vel.set((prev.pos.x - px) / Math.max(dt, .001), (prev.pos.y - py) / Math.max(dt, .001));
+        const u = prev.m.uniforms;
+        if (u.uT.value !== tex) { u.uT.value = tex; u.uImg.value.set(tex.image.width, tex.image.height); }
+        const k = .6 + .4 * prev.on;
+        prev.mesh.position.set(prev.pos.x, H - prev.pos.y, 1); prev.mesh.scale.set(w * k, h * k, 1);
+        u.uSize.value.set(w, h); u.uOpacity.value = prev.on; u.uWipe.value = 0; u.uTime.value = t; u.uHover.value = .6;
+        u.uBend.value.set(Math.max(-.5, Math.min(.5, prev.vel.x * -.0006)), Math.max(-.3, Math.min(.3, prev.vel.y * .0004)));
+      }
+    }
+    if (any || stage.dirty) renderer.render(scene, cam);
+    stage.dirty = any;
+  };
+  requestAnimationFrame(frame);
+  return { canvas };
+}
+
+window.RKGL = { hero, viewer, clay, mark, stage, models: Object.keys(MODELS) };

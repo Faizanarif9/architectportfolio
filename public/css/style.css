@@ -1025,3 +1025,8 @@ body { font-size: 15.5px; line-height: 1.75; }
   .pj-prac__lead, .pj-prac__grid > div:nth-of-type(n) { grid-column: 1 / -1; }
 }
 .intro__text { font-size: clamp(26px, 3.4vw, 56px); font-weight: 400; }
+
+/* WebGL image stage */
+.gl-stage { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 60; pointer-events: none; }
+.gl-ready img { opacity: 0 !important; }
+.gl-ready { background: transparent; }

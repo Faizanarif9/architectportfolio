@@ -176,7 +176,7 @@ const SERVICE_IMG = [['tennis-academy', '03'], ['tennis-academy', '08'], ['chang
 function servicesRows(base) {
   return site.services.map((s, i) => {
     const im = SERVICE_IMG[i % SERVICE_IMG.length];
-    return `<li class="row reveal" data-preview="${smallest(base, im[0], im[1])}"><span class="row__n">${pad2(i + 1)}</span><h3 class="row__t">${esc(s.title)}</h3><div class="row__d"><p>${esc(s.text)}</p></div></li>`;
+    return `<li class="row reveal" data-preview="${smallest(base, im[0], im[1])}" data-gl-preview="${src(base, im[0], im[1], mid(im[0], im[1]))}"><span class="row__n">${pad2(i + 1)}</span><h3 class="row__t">${esc(s.title)}</h3><div class="row__d"><p>${esc(s.text)}</p></div></li>`;
   }).join('');
 }
 function pjHead(a, b, left, mid, right) {
@@ -295,7 +295,7 @@ function home() {
 
 <section class="pj-svc" aria-label="What we do">
   <div class="container pj-works__head"><h2 class="reveal">What we <em>do</em></h2><p class="pj-bracket reveal">(Services)</p></div>
-  <ol class="container pj-svc__list">${site.services.map((sv, i) => `<li class="reveal"><span class="pj-svc__n">${pad2(i + 1)}</span><h3 class="pj-svc__t">${esc(sv.title)}</h3><p class="pj-svc__d">${esc(sv.text)}</p></li>`).join('')}</ol>
+  <ol class="container pj-svc__list">${site.services.map((sv, i) => `<li class="reveal" data-gl-preview="${src('', SERVICE_IMG[i % SERVICE_IMG.length][0], SERVICE_IMG[i % SERVICE_IMG.length][1], mid(SERVICE_IMG[i % SERVICE_IMG.length][0], SERVICE_IMG[i % SERVICE_IMG.length][1]))}"><span class="pj-svc__n">${pad2(i + 1)}</span><h3 class="pj-svc__t">${esc(sv.title)}</h3><p class="pj-svc__d">${esc(sv.text)}</p></li>`).join('')}</ol>
 </section>
 
 <section class="pj-prac" aria-label="Practice">

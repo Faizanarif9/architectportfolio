@@ -483,6 +483,14 @@
     } else go();
   });
 
+  /* image stage: the page's images are drawn in WebGL (bend on scroll, ripple on hover, preview on list rows) */
+  if (motion && window.RKGL && window.RKGL.stage && root.classList.contains('has-cursor') !== undefined) {
+    try {
+      var st = window.RKGL.stage({ images: $$('.pj-thumb__img img, .pj-item__img img'), previews: $$('[data-gl-preview]') });
+      if (st) { root.classList.add('gl-stage-on'); $$('[data-gl-preview]').forEach(function (r) { r.removeAttribute('data-preview'); }); }
+    } catch (e) {}
+  }
+
   /* magnetic buttons */
   $$('[data-magnetic]').forEach(function (el) {
     el.addEventListener('mousemove', function (e) {
