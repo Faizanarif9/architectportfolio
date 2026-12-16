@@ -1044,3 +1044,20 @@ body { font-size: 15.5px; line-height: 1.75; }
 .gl-stage { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 60; pointer-events: none; }
 .gl-ready img { opacity: 0 !important; }
 .gl-ready { background: transparent; }
+
+/* banner left panel: quieter, more air, smaller type, focus on the item you point at */
+.hero__panel { padding-left: clamp(28px, 4.2vw, 72px); padding-right: clamp(24px, 3.4vw, 56px); }
+.hero__kicker { font-size: 10px; letter-spacing: .26em; font-weight: 400; margin-bottom: 20px; }
+.hero__title { font-size: clamp(22px, 1.9vw, 34px); line-height: 1.2; letter-spacing: -.01em; max-width: 22ch; }
+.hero__menu a, .hero__menu a:last-child { border: 0; }
+.hero__menu { gap: clamp(2px, .6vh, 8px); }
+.hm-in { padding: clamp(4px, .9vh, 10px) 0; gap: clamp(16px, 2vw, 32px); }
+.hm-n { font-size: 10px; letter-spacing: .22em; font-weight: 400; min-width: 1.6em; color: #a8a8a8; align-self: center; }
+.hm-t { font-family: var(--sans); font-weight: 300; font-size: clamp(30px, min(3.6vw, 6.4svh), 62px); letter-spacing: -.045em; line-height: 1.04; transition: color .5s var(--expo); }
+.hm-a { font-size: 18px; opacity: 0; align-self: center; }
+.hero__menu:hover a { opacity: .28; transition: opacity .5s var(--expo); }
+.hero__menu:hover a:hover { opacity: 1; }
+.hero__menu a:hover .hm-in { transform: translateX(14px); }
+.hero__menu a:hover .hm-t { font-style: normal; }
+.hero__foot { font-size: 10px; letter-spacing: .2em; font-weight: 400; }
+@media (max-width: 900px) { .hm-t { font-size: clamp(30px, 9vw, 46px); } .hero__menu:hover a { opacity: 1; } }
