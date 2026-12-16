@@ -242,6 +242,7 @@ function home() {
 <section class="hero" data-hero aria-label="Featured projects">
   <div class="hero__panel">
     <div class="hero__top">
+      <a class="hero__brand" href="index.html" aria-label="${esc(site.name)}, home">${markSvg('', 'solid')}<span class="hero__brandword">${esc(site.wordmark[0])}<span>${esc(site.wordmark[1])}</span></span></a>
       <p class="hero__kicker">${esc(site.name)} &mdash; ${esc(site.descriptor)}</p>
       <h1 class="hero__title" data-split="hero">Designing with <em>climate,</em> material and place.</h1>
     </div>

@@ -1077,3 +1077,10 @@ body { font-size: 15.5px; line-height: 1.75; }
 
 /* menu sits just above the coordinates line */
 .hero__menu { transform: none; margin-top: auto; margin-bottom: clamp(26px, 5svh, 56px); }
+
+/* brand lockup on the banner */
+.hero__brand { display: inline-flex; align-items: center; gap: clamp(12px, 1.2vw, 18px); color: #000; margin-bottom: clamp(26px, 5svh, 56px); }
+.hero__brand svg { width: clamp(40px, 3.6vw, 56px); height: auto; flex: none; }
+.hero__brandword { font-size: clamp(24px, 2.4vw, 36px); font-weight: 500; letter-spacing: -.02em; line-height: 1; }
+.hero__brandword span { font-weight: 300; opacity: .55; }
+@media (max-width: 900px) { .hero__brand { display: none; } }
