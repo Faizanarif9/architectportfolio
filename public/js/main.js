@@ -336,6 +336,17 @@
           if (!api) return;
           glHero = api; hero.classList.add('gl-on');
           if (cur) api.go(cur, .01);
+          /* banner style picker (for review) */
+          var names = ['Current', 'Blueprint lens', 'Timber slats', 'Time of day', 'Depth focus', 'Magnifier', 'Iris reveal', 'Clean'];
+          var pick = doc.createElement('div'); pick.className = 'bn-pick';
+          pick.innerHTML = '<p>Banner style</p>' + names.map(function (nm, i) { return '<button type="button" data-m="' + i + '"' + (i === 0 ? ' aria-pressed="true"' : '') + '>' + (i + 1) + '. ' + nm + '</button>'; }).join('');
+          doc.body.appendChild(pick);
+          pick.addEventListener('click', function (e) {
+            var b = e.target.closest('button'); if (!b) return;
+            api.setMode(+b.getAttribute('data-m'));
+            $$('button', pick).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+            if (+b.getAttribute('data-m') === 2 || +b.getAttribute('data-m') === 6) { var nx2 = $('[data-hero-next]', hero); if (nx2) nx2.click(); }
+          });
         });
       }
     };
