@@ -435,7 +435,9 @@
    *  Cursor
    * ------------------------------------------------------------------ */
   if (root.classList.contains('has-cursor')) {
-    var cursor = $('.cursor'), dot = $('.cursor-dot'), halo = $('.cursor-halo'), label = $('.cursor-label'), viewEl = $('span', label);
+    var cursor = $('.cursor'), dot = $('.cursor-dot'), halo = $('.cursor-halo'), label = $('.cursor-label'), viewEl = $('span', label), ring = $('textPath', label), trail = $('.cursor-trail'), tctx = trail && trail.getContext('2d'), pts = [];
+    var BASE = ring.textContent, fillTxt = function (w) { var u = w.toUpperCase() + ' \u2726 '; var o = ''; while (o.length < 34) o += u; return o; };
+    var sizeTrail = function () { trail.width = window.innerWidth; trail.height = window.innerHeight; }; sizeTrail(); window.addEventListener('resize', sizeTrail);
     var cx = 0, cy = 0, dx = 0, dy = 0, hx = 0, hy = 0, lx = 0, ly = 0, tx = 0, ty = 0, seen = false, ang = 0, st = 0;
     var all = [cursor, dot, halo, label];
     var both = function (fn) { all.forEach(fn); };
@@ -445,7 +447,11 @@
     });
     doc.addEventListener('mouseleave', function () { both(function (n) { n.classList.add('is-hide'); }); });
     doc.addEventListener('mouseenter', function () { if (seen) both(function (n) { n.classList.remove('is-hide'); }); });
-    window.addEventListener('mousedown', function () { both(function (n) { n.classList.add('is-down'); }); });
+    window.addEventListener('mousedown', function (e) {
+      both(function (n) { n.classList.add('is-down'); });
+      var pl = doc.createElement('span'); pl.className = 'cursor-pulse'; pl.style.left = e.clientX + 'px'; pl.style.top = e.clientY + 'px'; doc.body.appendChild(pl);
+      setTimeout(function () { pl.remove(); }, 950);
+    });
     window.addEventListener('mouseup', function () { both(function (n) { n.classList.remove('is-down'); }); });
     var put = function (n, x, y) { n.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)'; };
     G.ticker.add(function () {
@@ -453,7 +459,7 @@
       dx += (tx - dx) * .75; dy += (ty - dy) * .75;
       cx += (tx - cx) * .16; cy += (ty - cy) * .16;
       hx += (tx - hx) * .075; hy += (ty - hy) * .075;
-      lx += (tx - lx) * .14; ly += (ty - ly) * .14;
+      lx = cx; ly = cy;
       var vx = cx - px, vy = cy - py, sp = Math.sqrt(vx * vx + vy * vy);
       if (sp > .4) ang = Math.atan2(vy, vx);
       st += (Math.min(.42, sp * .028) - st) * .25;
@@ -461,11 +467,26 @@
       cursor.style.setProperty('--sx', (1 + st).toFixed(3));
       cursor.style.setProperty('--sy', (1 - st * .55).toFixed(3));
       put(dot, dx, dy); put(cursor, cx, cy); put(halo, hx, hy); put(label, lx, ly);
+      /* ink trail: a fine tapered line that fades behind the pointer */
+      if (sp > .3) pts.push({ x: cx, y: cy }); else if (pts.length) pts.shift();
+      if (pts.length > 26) pts.shift();
+      tctx.clearRect(0, 0, trail.width, trail.height);
+      if (pts.length > 2 && !cursor.classList.contains('is-hide')) {
+        tctx.lineCap = 'round';
+        for (var k = 1; k < pts.length; k++) {
+          var f = k / pts.length;
+          tctx.beginPath(); tctx.moveTo(pts[k - 1].x, pts[k - 1].y); tctx.lineTo(pts[k].x, pts[k].y);
+          tctx.strokeStyle = 'rgba(255,255,255,' + (f * .55).toFixed(2) + ')'; tctx.lineWidth = f * 5 + 1.5; tctx.stroke();
+          tctx.strokeStyle = 'rgba(10,10,10,' + (f * .8).toFixed(2) + ')'; tctx.lineWidth = f * 2.6; tctx.stroke();
+        }
+      }
     });
     doc.addEventListener('mouseover', function (e) {
       var v = e.target.closest('[data-cursor]');
       var link = !v && !!e.target.closest('a, button, input, select, textarea, label');
-      if (v) viewEl.textContent = v.getAttribute('data-cursor');
+      if (v) { viewEl.textContent = v.getAttribute('data-cursor'); ring.textContent = fillTxt(v.getAttribute('data-cursor') + ' project'); }
+      else if (link) ring.textContent = fillTxt('Explore');
+      else ring.textContent = BASE;
       both(function (n) { n.classList.toggle('is-view', !!v); n.classList.toggle('is-link', link); });
     });
   }
