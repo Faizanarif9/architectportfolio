@@ -1,0 +1,291 @@
+[
+  {
+    "slug": "tennis-academy",
+    "number": "01",
+    "title": "Tennis Academy",
+    "tagline": "A sports complex that places spectators above the play.",
+    "location": "Lotus Greens Sports Complex, Noida, Uttar Pradesh",
+    "city": "Noida",
+    "year": "2022",
+    "years": [2022],
+    "category": "sports",
+    "categoryLabel": "Sports & Public",
+    "facts": [
+      ["Location", "Lotus Greens Sports Complex, Noida, Uttar Pradesh"],
+      ["Function", "Sports complex"],
+      ["Area", "14,200 sq m"],
+      ["Year", "2022"],
+      ["Courts", "5 tennis courts"],
+      ["Seating", "2,000+ spectators"]
+    ],
+    "abstract": [
+      "The project involves creating a tennis academy within the Lotus Greens Sports Complex in Noida-79. The design is divided into two interconnected sections. The first is the internal communal area, which houses amenities such as retail spaces, a lounge, administrative offices and changing rooms. The second is the external play area, comprising tennis courts and seating.",
+      "The play area slopes down two levels from the main structure, giving the audience a sense of hierarchy as they overlook the players."
+    ],
+    "sections": [
+      {
+        "title": "Zoning & Design",
+        "paragraphs": [
+          "The zoning was designed to offer an entrance that leads into a spacious open area with a pavilion. Commercial and retail spaces are strategically positioned on the north side, where the main approach is located. The play area is set 1450 mm below road level, creating a sense of hierarchy for spectators. A fabric pavilion is included to provide protection from both sunlight and rain. Additionally, the play area has its own entrance, separate from the seating area, ensuring privacy for the athletes.",
+          "The seating is designed to accommodate at least 2,000 people, offering a 360-degree viewing experience for the audience. At the +1500 level, ample circulation space is provided, which can also be used for morning walks and jogs. Although the client requested a running track, the site could only accommodate five tennis courts."
+        ]
+      }
+    ],
+    "images": [
+      { "n": "01", "alt": "Ground-level view across the tennis courts towards the covered stands" },
+      { "n": "02", "alt": "Main entrance and approach to the academy building" },
+      { "n": "03", "alt": "Covered walkway overlooking the play area" },
+      { "n": "04", "alt": "Fabric pavilion shading the stands above the courts" },
+      { "n": "05", "alt": "Lounge inside the communal building" },
+      { "n": "06", "alt": "Stairs and glazed frontage of the communal building" },
+      { "n": "07", "alt": "Aerial view of the academy and its five courts" },
+      { "n": "08", "alt": "The courts seen from the stands" }
+    ],
+    "drawings": [
+      { "n": "d01", "caption": "Level +1500 plan, level -1450 plan and a view of the stepped seating beneath the fabric pavilion" },
+      { "n": "d02", "caption": "Basement parking plan and sections" }
+    ]
+  },
+  {
+    "slug": "chang-ghar",
+    "number": "02",
+    "title": "Chang Ghar",
+    "tagline": "A flood-resilient microhouse built from bamboo, mud and lime.",
+    "location": "North Guwahati, Assam",
+    "city": "Assam",
+    "year": "2023",
+    "years": [2023],
+    "category": "residential",
+    "categoryLabel": "Residential",
+    "facts": [
+      ["Location", "North Guwahati, Assam"],
+      ["Function", "Microhouse"],
+      ["Area", "2,000 sq m"],
+      ["Year", "2023"],
+      ["Plinth height", "1,200 mm above ground"]
+    ],
+    "abstract": [
+      "This project addresses the fluvial and pluvial flood risks in Assam, where rural areas experience severe rainfall that floods thousands of homes every year. Design plays a pivotal role in mitigating this natural challenge.",
+      "Since the project is set in a rural context, the structures use locally available materials. To manage heavy rainfall, the roof is designed with a double curve, and the plinth is raised to 1,200 mm above ground level, exceeding the average water-level rise during cloudburst events."
+    ],
+    "sections": [
+      {
+        "title": "Site Context",
+        "paragraphs": [
+          "The site lies in the rural area of Assam historically known as Singra, in the Mangaldoi district of the state. Like other districts in Assam, it is predominantly flooded during the rainy season, forcing local residents to adopt as many resilient measures as possible, such as raising the plinth with bamboo and mud, building sloped roofs and using natural drainage.",
+          "This design shows how houses can be made flood-resilient through simple, cost-efficient materials such as bamboo, wattle, daub and mud, which are found in abundance in these areas."
+        ]
+      },
+      {
+        "title": "Construction",
+        "paragraphs": [
+          "The house is assembled from locally available materials, layered from roof to floor."
+        ],
+        "items": [
+          ["Split bamboo mesh", "Forms the outer skin of the double-curved roof."],
+          ["Whole bamboo mesh", "Provides the structural framework beneath the roof skin."],
+          ["Wattle and daub with lime finishing", "Walls built from woven bamboo, mud and lime."],
+          ["Bamboo reinforced concrete", "Raises the house above the flood line on a 1,200 mm plinth."]
+        ]
+      }
+    ],
+    "images": [
+      { "n": "01", "alt": "Chang Ghar seen from the garden, with its double-curved roof" },
+      { "n": "02", "alt": "The microhouse standing above floodwater on its raised plinth" },
+      { "n": "03", "alt": "Front elevation of the house with its timber steps" },
+      { "n": "04", "alt": "The house seen from a distance across the lawn" },
+      { "n": "05", "alt": "Living room with timber shutters and cane ceiling" },
+      { "n": "06", "alt": "Kitchen and dining corner" },
+      { "n": "07", "alt": "Bedroom with built-in wardrobe" }
+    ],
+    "drawings": [
+      { "n": "d01", "caption": "Site and four elevations of the microhouse" },
+      { "n": "d02", "caption": "Exploded axonometric of the construction layers, floor plan and Section A" }
+    ]
+  },
+  {
+    "slug": "tensile-fabric",
+    "number": "03",
+    "title": "Tensile Fabric Pavilion",
+    "tagline": "Form found by moving anchor points, shaped for shade and sunlight.",
+    "location": "Greater Noida, Uttar Pradesh",
+    "city": "Greater Noida",
+    "year": "2020",
+    "years": [2020],
+    "category": "pavilion",
+    "categoryLabel": "Pavilion & Structures",
+    "facts": [
+      ["Location", "Greater Noida, Uttar Pradesh"],
+      ["Function", "Pavilion"],
+      ["Area", "6,000 sq m"],
+      ["Year", "2020"],
+      ["Modules", "3 experimental modules"]
+    ],
+    "abstract": [
+      "This design uses tensile fabric to explore its behaviour when anchored at various points. By adjusting these anchor points, new forms of the fabric emerged. The design was then optimised to meet performance criteria, ensuring maximum sunlight exposure while minimising radiation.",
+      "The overall pavilion composition was developed to function as a cohesive, standalone structure, even though it is composed of three experimental modules."
+    ],
+    "sections": [
+      {
+        "title": "Site Context",
+        "paragraphs": [
+          "The site is in Greater Noida, where the climate is extreme, particularly with intense radiation during the summer months. The design responds to these conditions by mitigating the high levels of radiation in the area. The form suits climates where abundant sunlight and open spaces make this pavilion design highly effective and preferable for areas requiring shade and shelter.",
+          "As depicted in the renders, the fabric is perforated to allow optimal sunlight to pass through while reducing excessive solar radiation. This creates a comfortable shaded area, ideal for exhibitions or recreational activities."
+        ]
+      },
+      {
+        "title": "Form Development",
+        "paragraphs": [
+          "Three experiments tested how the fabric behaves under different anchor points. Each experiment was developed through four iterations."
+        ],
+        "items": [
+          ["Experiment 1", "Anchor points: 4 vertices, 1 mid-point"],
+          ["Experiment 2", "Anchor points: 4 vertices"],
+          ["Experiment 3", "Anchor points: 4 vertices, 1 mid-point"]
+        ]
+      },
+      {
+        "title": "Structural Details",
+        "paragraphs": [],
+        "items": [
+          ["Bale rings", "Control stresses in the fabric roof at high or low points."],
+          ["Ridge and valley cables", "Enable doubly curved surfaces."],
+          ["Steel masts", "Hold the fabric structure to the ground, fastened to the foundation."],
+          ["Corner cables", "Together with the steel masts, tie the fabric down to the ground."]
+        ]
+      }
+    ],
+    "images": [
+      { "n": "01", "alt": "Perforated fabric pavilion with a V-shaped roof" },
+      { "n": "02", "alt": "The pavilion in its urban setting" },
+      { "n": "03", "alt": "Visitors gathered beneath the fabric canopy" },
+      { "n": "04", "alt": "Visitors walking beneath the perforated fabric" },
+      { "n": "05", "alt": "Close view of the fabric canopy and its anchor structure" },
+      { "n": "06", "alt": "Perforated fabric rising overhead" },
+      { "n": "07", "alt": "The perforated fabric pattern against the night sky" }
+    ],
+    "drawings": [
+      { "n": "d01", "caption": "Form-finding experiments: three sets of anchor points, four iterations each" },
+      { "n": "d02", "caption": "Form development and structural details" }
+    ]
+  },
+  {
+    "slug": "hatigaon-residence",
+    "number": "04",
+    "title": "Hatigaon Residence",
+    "tagline": "Revised floor plans and isometric views for a residential building.",
+    "location": "Hatigaon, Guwahati, Assam",
+    "city": "Guwahati",
+    "year": "2023",
+    "years": [2023],
+    "category": "residential",
+    "categoryLabel": "Residential",
+    "facts": [
+      ["Location", "Hatigaon, Guwahati, Assam"],
+      ["Function", "Residential"],
+      ["Year", "2023"],
+      ["Scope", "Floor plan revision, isometric views and 3D representations"]
+    ],
+    "abstract": [
+      "Undertaken as freelance work in 2023, this project began with the revision of the floor plans, making changes to the internal spaces.",
+      "From the revised plans, isometric views of the floor plans and of the external building structure were created for presentation on posters and project templates, along with 3D representations built from the 2D plans."
+    ],
+    "sections": [
+      {
+        "title": "Materials on site",
+        "paragraphs": [
+          "Site photographs from the project record the materials in use."
+        ],
+        "items": [
+          ["Granite skirting", ""],
+          ["Clay jali", ""],
+          ["Cinder blocks", ""]
+        ]
+      }
+    ],
+    "images": [
+      { "n": "01", "alt": "Isometric view of the residence within its urban context" },
+      { "n": "02", "alt": "Third-floor living room render" },
+      { "n": "03", "alt": "Isometric cut-aways of the floor plans" },
+      { "n": "04", "alt": "Revised floor plan" },
+      { "n": "05", "alt": "Foundation work on site" }
+    ],
+    "drawings": [
+      { "n": "d01", "caption": "1st and 2nd floor plan, 3rd floor plan and their isometric views" }
+    ]
+  },
+  {
+    "slug": "house-of-cigarettes",
+    "number": "05",
+    "title": "House of Cigarettes",
+    "tagline": "A compact refreshment kiosk with shaded seating, built to a modest budget.",
+    "location": "Imphal, Manipur",
+    "city": "Imphal",
+    "year": "2023",
+    "years": [2023],
+    "category": "commercial",
+    "categoryLabel": "Commercial",
+    "facts": [
+      ["Location", "Imphal, Manipur"],
+      ["Function", "Refreshment kiosk"],
+      ["Size", "20 ft × 12 ft"],
+      ["Year", "2023"]
+    ],
+    "abstract": [
+      "The goal was to create a straightforward design for a kiosk serving as a refreshment shop in Imphal. The primary requirement was to use affordable, locally available materials and to make the most of the compact space of 20 feet by 12 feet.",
+      "The design features a counter area with a shaded seating space in front of it, ensuring both functionality and cost-effectiveness."
+    ],
+    "sections": [],
+    "images": [
+      { "n": "01", "alt": "Front view of the kiosk with its counter and signage" },
+      { "n": "02", "alt": "The kiosk seen from the street" },
+      { "n": "03", "alt": "Aerial view of the kiosk and its seating" },
+      { "n": "04", "alt": "Perspective of the kiosk with its shaded seating" }
+    ],
+    "drawings": [
+      { "n": "d01", "caption": "Perspective, plan, front elevation and rear elevation" }
+    ]
+  },
+  {
+    "slug": "working-drawings",
+    "number": "06",
+    "title": "Working Drawings",
+    "tagline": "Technical drawings prepared for construction and sanction.",
+    "location": "Noida, Tingkhong and Nagaon",
+    "city": "Noida, Tingkhong, Nagaon",
+    "year": "2020–2023",
+    "years": [2020, 2021, 2022, 2023],
+    "category": "technical",
+    "categoryLabel": "Technical",
+    "facts": [
+      ["Locations", "Noida, Tingkhong and Nagaon"],
+      ["Function", "GFC and sanction drawings"],
+      ["Period", "2020–2023"]
+    ],
+    "abstract": [
+      "This section highlights selected professional work from architectural practice between 2020 and 2023, demonstrating the preparation and revision of 2D technical drawings for GFC (good for construction) or sanction submissions.",
+      "Key projects include staircase details for BHUTANI Infra's mixed-use development, toilet details for a polytechnic university, and drainage details for the Maha Mrityunjay Temple, all of which proceeded to construction or were completed in the subsequent year."
+    ],
+    "sections": [
+      {
+        "title": "Selected sets",
+        "paragraphs": [],
+        "items": [
+          ["BHUTANI Infra mixed-use staircase details", "Noida"],
+          ["Polytechnic University toilet details", "Tingkhong"],
+          ["Maha Mrityunjay Temple drain details", "Nagaon"]
+        ]
+      }
+    ],
+    "images": [],
+    "drawings": [
+      { "n": "d01", "caption": "BHUTANI Infra mixed-use staircase details, Noida: staircase plans" },
+      { "n": "d02", "caption": "BHUTANI Infra mixed-use staircase details, Noida: staircase plans, continued" },
+      { "n": "d03", "caption": "BHUTANI Infra mixed-use staircase details, Noida: stair section" },
+      { "n": "d04", "caption": "BHUTANI Infra mixed-use staircase details, Noida: stair section, continued" },
+      { "n": "d05", "caption": "Polytechnic University toilet details, Tingkhong" },
+      { "n": "d06", "caption": "Maha Mrityunjay Temple drain details, Nagaon" }
+    ],
+    "heroSheet": "d03"
+  }
+]

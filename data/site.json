@@ -1,0 +1,59 @@
+{
+  "name": "RKAAYStudio",
+  "wordmark": ["RKAAY", "Studio"],
+  "descriptor": "Architecture and Planning",
+  "city": "Guwahati, Assam",
+  "address": [
+    "4th Floor Panacea Square,",
+    "Rajgarh Road, near Bharalu Bridge,",
+    "Bhangagarh, Guwahati, Assam – 781005"
+  ],
+  "phone": "+91 7099051010",
+  "phoneHref": "tel:+917099051010",
+  "whatsapp": "https://wa.me/917099051010",
+  "email": "ar.rahulkalita98@gmail.com",
+  "mapQuery": "Panacea Square, Rajgarh Road, Bhangagarh, Guwahati, Assam 781005",
+  "registration": "CA/2023/158343",
+  "services": [
+    {
+      "title": "Architectural Design",
+      "text": "Concept to detailed design for sports, residential and commercial buildings, from zoning and massing to materials and construction."
+    },
+    {
+      "title": "Urban Planning",
+      "text": "Site and planning studies grounded in context, informed by postgraduate training in urban planning."
+    },
+    {
+      "title": "3D Modelling and Rendering",
+      "text": "Realistic renders, isometric views and 3D representations built from 2D plans, for presentations, posters and approvals."
+    },
+    {
+      "title": "Working Drawings and Documentation",
+      "text": "Plans, sections, elevations and construction details for GFC and sanction submissions, with bills and estimates for small-scale projects."
+    },
+    {
+      "title": "Tensile and Lightweight Structures",
+      "text": "Fabric and cable structures developed through form-finding experiments and tuned to sun, shade and radiation."
+    },
+    {
+      "title": "Climate-responsive and Vernacular Construction",
+      "text": "Flood-resilient and low-cost buildings that use locally available materials such as bamboo, wattle and daub, mud and CSEB."
+    }
+  ],
+  "experience": [
+    ["2022 – 2023", "ACPL Design Ltd, New Delhi", "Executed design projects while collaborating with multi-functional teams."],
+    ["2021", "Rajkhowa's Architect, Assam", "Prepared and delivered AutoCAD layouts including plans, sections and elevations."],
+    ["2018", "NEEV, Assam", "Reviewed building byelaw documents to revise CAD drawings for residential projects."]
+  ],
+  "education": [
+    ["2023 – 2024", "MSc Urban Planning", "UWE Bristol, 2:1 Merit"],
+    ["2017 – 2022", "Bachelor of Architecture", "Sharda University, 1st Division"]
+  ],
+  "recognition": [
+    ["2023", "Council of Architecture", "Registered Architect, CA/2023/158343"],
+    ["2017 – 2022", "INTACH Heritage Studio", "Building use mapping and photo documentation of Pondicherry"],
+    ["2017 – 2022", "Auroyali", "Bamboo reinforced ferrocement with wattle and daub and CSEB construction"]
+  ],
+  "software": ["AutoCAD", "SketchUp", "Rhinoceros", "Twinmotion", "Lumion", "Photoshop", "Illustrator", "InDesign", "Microsoft Office"],
+  "languages": ["English", "Hindi", "Assamese"]
+}

@@ -1,0 +1,376 @@
+{
+ "tennis-academy/01": {
+  "w": 3840,
+  "h": 2160,
+  "widths": [
+   800,
+   1600,
+   2400
+  ]
+ },
+ "tennis-academy/02": {
+  "w": 3840,
+  "h": 2160,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "tennis-academy/03": {
+  "w": 3840,
+  "h": 2160,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "tennis-academy/04": {
+  "w": 3840,
+  "h": 2160,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "tennis-academy/05": {
+  "w": 3840,
+  "h": 2160,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "tennis-academy/06": {
+  "w": 3840,
+  "h": 2160,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "tennis-academy/07": {
+  "w": 1466,
+  "h": 1098,
+  "widths": [
+   800
+  ]
+ },
+ "tennis-academy/08": {
+  "w": 1461,
+  "h": 1098,
+  "widths": [
+   800
+  ]
+ },
+ "chang-ghar/01": {
+  "w": 3840,
+  "h": 2160,
+  "widths": [
+   800,
+   1600,
+   2400
+  ]
+ },
+ "chang-ghar/02": {
+  "w": 4474,
+  "h": 3364,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "chang-ghar/03": {
+  "w": 3840,
+  "h": 2160,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "chang-ghar/04": {
+  "w": 3840,
+  "h": 2160,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "chang-ghar/05": {
+  "w": 3840,
+  "h": 2160,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "chang-ghar/06": {
+  "w": 3840,
+  "h": 2160,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "chang-ghar/07": {
+  "w": 3840,
+  "h": 2160,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "tensile-fabric/01": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "tensile-fabric/02": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "tensile-fabric/03": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "tensile-fabric/04": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "tensile-fabric/05": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "tensile-fabric/06": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "tensile-fabric/07": {
+  "w": 1262,
+  "h": 945,
+  "widths": [
+   800
+  ]
+ },
+ "hatigaon-residence/01": {
+  "w": 2505,
+  "h": 1313,
+  "widths": [
+   800,
+   1600,
+   2400
+  ]
+ },
+ "hatigaon-residence/02": {
+  "w": 3009,
+  "h": 1761,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "hatigaon-residence/03": {
+  "w": 2158,
+  "h": 1132,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "hatigaon-residence/04": {
+  "w": 1609,
+  "h": 844,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "hatigaon-residence/05": {
+  "w": 1206,
+  "h": 673,
+  "widths": [
+   800
+  ]
+ },
+ "house-of-cigarettes/01": {
+  "w": 4661,
+  "h": 2622,
+  "widths": [
+   800,
+   1600,
+   2400
+  ]
+ },
+ "house-of-cigarettes/02": {
+  "w": 5000,
+  "h": 2622,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "house-of-cigarettes/03": {
+  "w": 5000,
+  "h": 2622,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "house-of-cigarettes/04": {
+  "w": 3507,
+  "h": 2622,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "tennis-academy/d01": {
+  "w": 2420,
+  "h": 1670,
+  "widths": [
+   900,
+   1800,
+   2400
+  ]
+ },
+ "tennis-academy/d02": {
+  "w": 2420,
+  "h": 1670,
+  "widths": [
+   900,
+   1800,
+   2400
+  ]
+ },
+ "chang-ghar/d01": {
+  "w": 2420,
+  "h": 1670,
+  "widths": [
+   900,
+   1800,
+   2400
+  ]
+ },
+ "chang-ghar/d02": {
+  "w": 2420,
+  "h": 1670,
+  "widths": [
+   900,
+   1800,
+   2400
+  ]
+ },
+ "tensile-fabric/d01": {
+  "w": 2420,
+  "h": 1670,
+  "widths": [
+   900,
+   1800,
+   2400
+  ]
+ },
+ "tensile-fabric/d02": {
+  "w": 2420,
+  "h": 1670,
+  "widths": [
+   900,
+   1800,
+   2400
+  ]
+ },
+ "hatigaon-residence/d01": {
+  "w": 2420,
+  "h": 1670,
+  "widths": [
+   900,
+   1800,
+   2400
+  ]
+ },
+ "house-of-cigarettes/d01": {
+  "w": 2420,
+  "h": 1670,
+  "widths": [
+   900,
+   1800,
+   2400
+  ]
+ },
+ "working-drawings/d01": {
+  "w": 2420,
+  "h": 1670,
+  "widths": [
+   900,
+   1800,
+   2400
+  ]
+ },
+ "working-drawings/d02": {
+  "w": 2420,
+  "h": 1670,
+  "widths": [
+   900,
+   1800,
+   2400
+  ]
+ },
+ "working-drawings/d03": {
+  "w": 2420,
+  "h": 1670,
+  "widths": [
+   900,
+   1800,
+   2400
+  ]
+ },
+ "working-drawings/d04": {
+  "w": 2420,
+  "h": 1670,
+  "widths": [
+   900,
+   1800,
+   2400
+  ]
+ },
+ "working-drawings/d05": {
+  "w": 2420,
+  "h": 1670,
+  "widths": [
+   900,
+   1800,
+   2400
+  ]
+ },
+ "working-drawings/d06": {
+  "w": 2420,
+  "h": 1670,
+  "widths": [
+   900,
+   1800,
+   2400
+  ]
+ }
+}
