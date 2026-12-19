@@ -340,3 +340,7 @@ main > section > .container::before, main > section.container::before { grid-col
 .mn-practice .mn-cols { row-gap: clamp(120px, 12vw, 200px); margin-top: clamp(72px, 8vw, 132px); }
 .mn-practice .mn-table, .mn-practice .mn-table li { max-width: 100%; }
 .mn-practice { padding-bottom: calc(var(--mn-sec) * 1.3); }
+
+/* practice rows: text close to the top rule, more air below */
+.mn-practice .mn-table li { padding: clamp(14px, 1.3vw, 20px) 0 clamp(40px, 3.6vw, 56px); }
+.mn-practice .mn-table em { margin-top: 4px; }
