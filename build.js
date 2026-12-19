@@ -95,7 +95,7 @@ ${home ? `<div class="preloader" aria-hidden="true">
   <span class="pl-meta pl-m3">Loading portfolio</span>
   <div class="pl-bar"><i></i></div>
 </div>` : ''}
-<div class="curtain" aria-hidden="true">${markSvg('', 'solid')}<span class="curtain__t"></span></div>
+<div class="curtain" aria-hidden="true"><div class="cu-cols"><i></i><i></i><i></i><i></i><i></i></div><span class="cu-meta cu-meta--l">RKAAYStudio</span><span class="cu-meta cu-meta--r">26.1445&deg; N &nbsp; 91.7362&deg; E</span><div class="cu-mark">${markSvg('', 'solid')}</div><span class="cu-clip"><span class="curtain__t"></span></span><span class="cu-count"><b>100</b></span><span class="cu-line"><i></i></span></div>
 <canvas class="cursor-trail" aria-hidden="true"></canvas><div class="cursor is-hide" aria-hidden="true"><span class="cursor__ring"></span></div><div class="cursor-halo is-hide" aria-hidden="true"></div><div class="cursor-dot is-hide" aria-hidden="true"></div><div class="cursor-label is-hide" aria-hidden="true"><span>View</span></div>
 ${progress ? '<div class="scrollbar" aria-hidden="true"></div>' : ''}
 <header class="site-header">

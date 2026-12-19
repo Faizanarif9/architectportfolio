@@ -575,7 +575,9 @@
    *  Page transitions
    * ------------------------------------------------------------------ */
   var curtain = $('.curtain');
-  var curtainT = $('.curtain__t', curtain), curtainS = $('svg', curtain);
+  var curtainT = $('.curtain__t', curtain), curtainS = $('.cu-mark', curtain);
+  var cuCols = $$('.cu-cols i', curtain), cuMeta = $$('.cu-meta', curtain), cuLine = $('.cu-line i', curtain), cuCount = $('.cu-count b', curtain);
+  function cuReset() { G.set([curtain, cuCols, cuMeta, curtainT, curtainS, cuLine, cuCount.parentNode, $('.cu-line', curtain)], { clearProps: 'all' }); }
   doc.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest('a[href]');
@@ -583,19 +585,25 @@
     if (a.origin !== location.origin) return;
     if (a.pathname === location.pathname) { if (a.hash) return; e.preventDefault(); return; }
     e.preventDefault();
-    var title = a.getAttribute('data-tr') || (a.textContent || '').replace(/\s+/g, ' ').trim().replace(/[←→]/g, '').trim() || 'RKAAYStudio';
+    var title = a.getAttribute('data-tr') || (a.textContent || '').replace(/\s+/g, ' ').trim().replace(/[\u2190\u2192]/g, '').trim() || 'RKAAYStudio';
     try { sessionStorage.setItem('rk-tr', title); } catch (er) {}
     setMenu(false);
     curtainT.textContent = title;
-    G.set(curtain, { clearProps: 'all' });
+    cuReset();
+    var o = { v: 0 };
+    G.set(curtain, { visibility: 'visible' });
     G.timeline({ onComplete: function () { location.href = a.href; } })
-      .fromTo(curtain, { y: 0, yPercent: 100 }, { y: 0, yPercent: 0, duration: .85, ease: 'expo.inOut' }, 0)
-      .fromTo(curtainT, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .6, ease: 'expo.out' }, .35)
-      .to(curtainS, { opacity: 1, duration: .4 }, .4);
+      .fromTo(cuCols, { yPercent: 101 }, { yPercent: 0, duration: .75, stagger: { each: .06, from: 'start' }, ease: 'power4.inOut' }, 0)
+      .fromTo([cuMeta, '.cu-count', '.cu-line'], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, stagger: .05, ease: 'power2.out' }, .5)
+      .fromTo(curtainS, { opacity: 0, scale: .6, rotate: -90 }, { opacity: 1, scale: 1, rotate: 0, duration: .9, ease: 'expo.out' }, .5)
+      .fromTo(curtainT, { yPercent: 110 }, { yPercent: 0, duration: .8, ease: 'expo.out' }, .6)
+      .fromTo(cuLine, { scaleX: 0 }, { scaleX: 1, duration: .9, ease: 'power2.inOut' }, .5)
+      .to(o, { v: 100, duration: .9, ease: 'power2.inOut', onUpdate: function () { cuCount.textContent = String(Math.round(o.v)).padStart(3, '0'); } }, .5)
+      .to({}, { duration: .1 });
   });
   window.addEventListener('pageshow', function (e) {
     if (e.persisted) {
-      G.set(curtain, { clearProps: 'all' }); root.classList.remove('tr-in');
+      cuReset(); root.classList.remove('tr-in');
       if (lenis) lenis.start();
     }
   });
@@ -765,11 +773,13 @@
   } else if (root.classList.contains('tr-in') && curtain) {
     var t = ''; try { t = sessionStorage.getItem('rk-tr') || ''; sessionStorage.removeItem('rk-tr'); } catch (er) {}
     curtainT.textContent = t;
-    G.set(curtainT, { opacity: 1 }); G.set(curtainS, { opacity: 1 });
-    G.timeline({ onComplete: function () { root.classList.remove('tr-in'); G.set(curtain, { clearProps: 'all' }); G.set([curtainT, curtainS], { clearProps: 'all' }); } })
-      .to(curtainT, { opacity: 0, y: -30, duration: .5, ease: 'power2.in' }, .15)
-      .fromTo(curtain, { y: 0, yPercent: 0 }, { y: 0, yPercent: -100, duration: .95, ease: 'expo.inOut' }, .3)
-      .add(playIntro, .75);
+    cuCount.textContent = '100';
+    G.set(cuLine, { scaleX: 1 });
+    G.timeline({ onComplete: function () { root.classList.remove('tr-in'); cuReset(); } })
+      .to(curtainT, { yPercent: -110, duration: .55, ease: 'power3.in' }, .1)
+      .to([curtainS, cuMeta, '.cu-count', '.cu-line'], { opacity: 0, y: -18, duration: .45, ease: 'power2.in', stagger: .03 }, .08)
+      .to(cuCols, { yPercent: -101, duration: 1, stagger: { each: .07, from: 'start' }, ease: 'expo.inOut' }, .35)
+      .add(playIntro, .85);
   } else {
     playIntro();
   }
