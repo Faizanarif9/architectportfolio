@@ -329,3 +329,6 @@ main > section > .container::before, main > section.container::before { grid-col
 .mn-tall .mn-card__m { font-size: 12px; margin-top: 2px; }
 @media (max-width: 1100px) { .mn-grid.mn-tall { row-gap: 72px; } }
 @media (max-width: 640px) { .mn-grid.mn-tall { gap: 56px 20px; } .mn-tall .mn-card__cap { min-height: 88px; } }
+
+/* practice: experience above education, stacked */
+.mn-cols { grid-template-columns: 1fr; row-gap: clamp(56px, 6vw, 96px); }

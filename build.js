@@ -341,8 +341,8 @@ function home() {
     <div>
       <p class="mn-statement mn-statement--s reveal">${esc(site.name)} is led by a Council of Architecture registered architect (${esc(site.registration)}), with training in architecture and urban planning and experience in design offices in New Delhi and Assam.</p>
       <div class="mn-cols">
-        <div class="reveal"><p class="mn-k">Education</p>${mnList(site.education)}</div>
         <div class="reveal"><p class="mn-k">Experience</p>${mnList(site.experience)}</div>
+        <div class="reveal"><p class="mn-k">Education</p>${mnList(site.education)}</div>
       </div>
     </div>
   </div>
