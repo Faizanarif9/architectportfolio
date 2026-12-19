@@ -369,3 +369,19 @@ main > section > .container::before, main > section.container::before { grid-col
   .mn-row:hover .mn-row__go { opacity: 1; transform: none; }
 }
 @media (max-width: 900px) { .mn-row { grid-template-columns: 2.4em 1fr; row-gap: 14px; } .mn-row p { grid-column: 2; margin: 0; } .mn-row__go { display: none; } }
+
+/* contact: location panel (no external dependency until asked) */
+.map--card { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--mn-gap); aspect-ratio: auto; min-height: clamp(320px, 32vw, 460px); border: 0; border-top: 1px solid var(--ink); background: #fff; filter: none; overflow: hidden; }
+.map__grid { grid-column: 4 / -1; grid-row: 1; position: relative; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 48px 48px; background-position: -1px -1px; }
+.map__pin { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 10px #fff, 0 0 0 11px var(--ink); }
+.map__pin::before, .map__pin::after { content: ""; position: absolute; background: var(--ink); }
+.map__pin::before { left: 50%; top: -90px; width: 1px; height: 180px; }
+.map__pin::after { top: 50%; left: -90px; height: 1px; width: 180px; }
+.map__info { grid-column: 1 / span 3; grid-row: 1; padding-top: 28px; align-self: start; position: relative; z-index: 1; }
+.map__addr { margin: 0; font-size: 14px; line-height: 1.8; }
+.map__act { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.map__act .mn-link { background: none; border-width: 0 0 1px; cursor: pointer; font-family: inherit; color: var(--ink); }
+.map--card iframe { grid-column: 4 / -1; grid-row: 1; position: relative; z-index: 2; width: 100%; height: 100%; min-height: inherit; border: 0; filter: grayscale(1) contrast(1.05); background: #fff; }
+.map--card.is-live .map__load { display: none; }
+@media (max-width: 760px) { .map--card { display: block; } .map__grid { height: 220px; margin-top: 24px; } .map--card iframe { height: 320px; margin-top: 24px; display: block; } }
+.map__act { margin-top: 28px; gap: 22px; } .map__act .mn-link { margin-top: 0; }

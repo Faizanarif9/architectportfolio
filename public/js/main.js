@@ -776,3 +776,19 @@
 
   window.addEventListener('load', function () { ST.refresh(); });
 })();
+
+
+/* contact: load the live map only on request */
+(function () {
+  var box = document.querySelector('.map[data-map]');
+  var btn = box && box.querySelector('.map__load');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.title = 'Map showing the studio location in Guwahati';
+    f.src = box.getAttribute('data-map');
+    f.referrerPolicy = 'no-referrer-when-downgrade';
+    box.classList.add('is-live');
+    box.appendChild(f);
+  });
+})();
