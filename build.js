@@ -329,9 +329,9 @@ function home() {
 </section>
 
 <section class="mn-services" aria-label="Services">
-  <div class="container">
-    <div class="mn-bar"><p class="mn-label reveal">Services</p><a class="mn-link reveal" href="services.html" data-tr="Services">All services <span aria-hidden="true">&rarr;</span></a></div>
-    <ol class="mn-steps">${site.services.map((sv, i) => `<li class="reveal"><span class="mn-steps__n">${pad2(i + 1)}</span><h3>${esc(sv.title)}</h3><p>${esc(sv.text)}</p></li>`).join('')}</ol>
+  <div class="container mn-split">
+    <div class="mn-sticky"><p class="mn-label reveal">Services</p><a class="mn-link reveal" href="services.html" data-tr="Services">All services <span aria-hidden="true">&rarr;</span></a></div>
+    <ol class="mn-list">${site.services.map((sv, i) => `<li class="reveal"><span class="mn-list__n">${pad2(i + 1)}</span><div><h3>${esc(sv.title)}</h3><p>${esc(sv.text)}</p></div></li>`).join('')}</ol>
   </div>
 </section>
 
