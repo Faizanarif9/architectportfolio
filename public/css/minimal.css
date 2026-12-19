@@ -332,3 +332,11 @@ main > section > .container::before, main > section.container::before { grid-col
 
 /* practice: experience above education, stacked */
 .mn-cols { grid-template-columns: 1fr; row-gap: clamp(56px, 6vw, 96px); }
+
+/* practice: airier rows and sections */
+.mn-practice .mn-k { margin-bottom: 32px; }
+.mn-practice .mn-table li { padding: clamp(30px, 2.8vw, 44px) 0; gap: 10px clamp(28px, 3vw, 56px); grid-template-columns: 10em 1fr; }
+.mn-practice .mn-table em { margin-top: 8px; line-height: 1.7; }
+.mn-practice .mn-cols { row-gap: clamp(120px, 12vw, 200px); margin-top: clamp(72px, 8vw, 132px); }
+.mn-practice .mn-table, .mn-practice .mn-table li { max-width: 100%; }
+.mn-practice { padding-bottom: calc(var(--mn-sec) * 1.3); }
