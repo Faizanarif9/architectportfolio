@@ -54,7 +54,7 @@ const heroAlt = (p) => (p.heroSheet ? `${p.title}: ${p.drawings.find((d) => d.n 
 const NAV = [['projects', 'Projects', 'projects.html'], ['about', 'About', 'about.html'], ['services', 'Services', 'services.html'], ['contact', 'Contact', 'contact.html']];
 
 const BUILD_V = Date.now().toString(36);
-function page({ file, base = '', title, description, active = '', body, home = false, progress = false, gl = false, swiss = false }) {
+function page({ file, base = '', title, description, active = '', body, home = false, progress = false, gl = false }) {
   const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Architecture and Planning, Guwahati`;
   const nav = NAV.map(([k, label, href]) => `<a href="${base}${href}"${active === k ? ' aria-current="page"' : ''}><span data-t="${label}">${label}</span></a>`).join('');
   const menuLinks = [['Home', 'index.html'], ...NAV.map(([, l, h]) => [l, h])].map(([l, h], i) => `<li><a href="${base}${h}"><span class="m-in">${l}<small>${pad2(i + 1)}</small></span></a></li>`).join('');
@@ -73,10 +73,9 @@ function page({ file, base = '', title, description, active = '', body, home = f
 <link rel="preload" href="${base}fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}css/style.css?v=${BUILD_V}">
 <link rel="stylesheet" href="${base}css/minimal.css?v=${BUILD_V}">
-${swiss ? `<link rel="stylesheet" href="${base}css/swiss.css?v=${BUILD_V}">\n<link rel="preload" href="${base}fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>` : ''}
 <script src="${base}js/boot.js?v=${BUILD_V}"></script>
 </head>
-<body${home ? ' class="is-home"' : swiss ? ' class="is-project"' : ''}>
+<body${home ? ' class="is-home"' : ''}>
 <a class="skip" href="#main">Skip to content</a>
 ${home ? `<div class="preloader" aria-hidden="true">
   <div class="pl-cols"><i></i><i></i><i></i><i></i><i></i></div>
@@ -420,50 +419,29 @@ function projectPage(p, i) {
   <div class="viewer__stage viewer__stage--wide" data-cursor="Drag" role="img" aria-label="Interactive 3D model of ${esc(p.title)}"></div>
   <div class="viewer__bar"><div><p class="viewer__note">${esc(MODEL_NOTE[p.slug])}</p><p class="viewer__fine">Illustrative model built from the project description, not a construction model.</p></div><div class="viewer__actions">${WIRE_BTN}</div></div>
 </section>`;
-  const lines = (arr) => arr.map((t) => `<p>${esc(t)}</p>`).join('');
-  const swSections = p.sections.map((s, k) => {
-    const items = (s.items && s.items.length)
-      ? `<dl class="sw-defs">${s.items.map(([a, b]) => b ? `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>` : `<div class="solo"><dt>${esc(a)}</dt></div>`).join('')}</dl>` : '';
-    return `<div class="sw-row"><div class="sw-wrap sw-grid"><p class="sw-label sw-c1">${pad2(k + 2)}</p><h2 class="sw-h2 sw-c2">${esc(s.title)}</h2><div class="sw-body sw-c3">${lines(s.paragraphs || [])}${items}</div></div></div>`;
-  }).join('');
-  const swFigs = rest.map((im, k) => {
-    const cls0 = GALLERY_CYCLE[k % GALLERY_CYCLE.length], cls = cls0 === 'p6' ? (k % GALLERY_CYCLE.length === 1 ? 'p6l' : 'p6r') : cls0;
-    const m = meta(p.slug, im.n);
-    const sizes = cls === 'full' ? '100vw' : '(min-width: 760px) 55vw, 100vw';
-    return `<figure class="sw-fig sw-fig--${cls}"><button type="button" data-lb="${biggest(base, p.slug, im.n)}" data-alt="${esc(im.alt)}" aria-label="Enlarge image: ${esc(im.alt)}"><img src="${src(base, p.slug, im.n, mid(p.slug, im.n))}" srcset="${srcset(base, p.slug, im.n)}" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${esc(im.alt)}" loading="lazy" decoding="async"></button><figcaption><b>Fig. ${pad2(k + 2)}</b><span>${esc(im.alt)}</span></figcaption></figure>`;
-  }).join('');
-  const swGallery = rest.length ? `<div class="sw-row"><div class="sw-wrap sw-grid"><p class="sw-label sw-c1">Gallery</p><p class="sw-label sw-c3">${rest.length + 1} images</p></div><div class="sw-wrap sw-grid sw-gallery">${swFigs}</div></div>` : '';
-  const swSheets = p.drawings.length ? `<div class="sw-row"><div class="sw-wrap sw-grid"><p class="sw-label sw-c1">Drawings</p><p class="sw-label sw-c3">${p.drawings.length} ${p.drawings.length === 1 ? 'sheet' : 'sheets'}</p></div><div class="sw-wrap sw-sheets">${p.drawings.map((d, k) => {
-    const m = meta(p.slug, d.n);
-    return `<figure class="sw-sheet"><button type="button" data-lb="${biggest(base, p.slug, d.n)}" data-alt="${esc(d.caption)}" aria-label="Enlarge drawing: ${esc(d.caption)}"><img src="${src(base, p.slug, d.n, 1800)}" srcset="${srcset(base, p.slug, d.n)}" sizes="(min-width: 1500px) 1440px, 100vw" width="${m.w}" height="${m.h}" alt="${esc(d.caption)}" loading="lazy" decoding="async"></button><figcaption><b>Sheet ${pad2(k + 1)}</b><span>${esc(d.caption)}</span></figcaption></figure>`;
-  }).join('')}</div></div>` : '';
-  const swHero = p.heroSheet ? '' : `<div class="sw-wrap"><figure class="sw-fig sw-fig--hero"><button type="button" data-lb="${biggest(base, p.slug, h)}" data-alt="${esc(p.images[0].alt)}" aria-label="Enlarge image: ${esc(p.images[0].alt)}"><img src="${src(base, p.slug, h, mid(p.slug, h))}" srcset="${srcset(base, p.slug, h)}" sizes="100vw" width="${meta(p.slug, h).w}" height="${meta(p.slug, h).h}" alt="${esc(p.images[0].alt)}" fetchpriority="high" decoding="async"></button><figcaption><b>Fig. 01</b><span>${esc(p.images[0].alt)}</span></figcaption></figure></div>`;
-  const swModel = `<div class="sw-row" data-viewer-single="${p.slug}"><div class="sw-wrap sw-grid"><p class="sw-label sw-c1">3D model</p><p class="sw-label sw-c3">Drag to rotate &middot; Hover to explode</p></div><div class="sw-wrap"><div class="viewer__stage viewer__stage--wide sw-stage" role="img" aria-label="Interactive 3D model of ${esc(p.title)}"></div><div class="viewer__bar"><div><p class="viewer__note">${esc(MODEL_NOTE[p.slug])}</p><p class="viewer__fine">Illustrative model built from the project description, not a construction model.</p></div><div class="viewer__actions">${WIRE_BTN}</div></div></div></div>`;
-  const swIndex = projects.map((q) => `<a class="sw-index__row${q.slug === p.slug ? ' is-current' : ''}" href="${q.slug}.html" data-tr="${esc(q.title)}"${q.slug === p.slug ? ' aria-current="page"' : ''}><span class="sw-index__n">${q.number}</span><span class="sw-index__t">${esc(q.title)}</span><span class="sw-index__c">${esc(q.categoryLabel)}</span><span class="sw-index__y">${esc(q.year)}</span></a>`).join('');
+  const nh = heroOf(next);
   const body = `
-<div class="sw-wrap sw-hero">
-  <a class="sw-back sw-label" href="${base}projects.html" data-tr="Projects"><span aria-hidden="true">&larr;</span> All projects</a>
-  <div class="sw-grid sw-hero__grid">
-    <h1 class="sw-h1">${esc(p.title)}</h1>
-    <dl class="sw-meta"><div><dt>No.</dt><dd>${p.number} / ${pad2(projects.length)}</dd></div><div><dt>Location</dt><dd>${esc(p.city)}</dd></div><div><dt>Year</dt><dd>${esc(p.year)}</dd></div><div><dt>Type</dt><dd>${esc(p.categoryLabel)}</dd></div></dl>
-  </div>
-</div>
-${swHero}
-<div class="sw-row sw-row--first"><div class="sw-wrap sw-grid">
-  <p class="sw-label sw-c1">01</p>
-  <div class="sw-c3 sw-intro"><p class="sw-lead">${esc(p.tagline)}</p><div class="sw-body">${lines(p.abstract)}</div></div>
-  <dl class="sw-facts">${facts}</dl>
-</div></div>
-${swSections}
-${swGallery}
-${swSheets}
-<div class="sw-row"><div class="sw-wrap sw-grid sw-end">
-  <p class="sw-label sw-c1">Index</p>
-  <nav class="sw-index sw-c3" aria-label="All projects"><div class="sw-index__head"><span>No.</span><span>Title</span><span>Category</span><span>Year</span></div>${swIndex}</nav>
-</div></div>
-<div class="sw-wrap sw-cta"><a class="sw-next" href="${next.slug}.html" data-tr="${esc(next.title)}"><span class="sw-label">Next project &middot; ${next.number}</span><strong>${esc(next.title)} <i aria-hidden="true">&rarr;</i></strong></a><a class="sw-btn" href="${base}contact.html" data-tr="Contact">Start a project <span aria-hidden="true">&rarr;</span></a></div>`;
+<section class="p-head"><div class="container">
+  <a class="back" href="${base}projects.html" data-tr="Projects"><span aria-hidden="true">&larr;</span> All projects</a>
+  <div class="p-head__row"><h1 class="display" data-split>${esc(p.title)}</h1><span class="p-head__num" aria-hidden="true">${p.number}</span></div>
+  <div class="p-head__meta reveal"><span><small>Location</small>${esc(p.city)}</span><span><small>Year</small>${esc(p.year)}</span><span><small>Type</small>${esc(p.categoryLabel)}</span></div>
+</div></section>
+${heroBlock}
+<section class="p-info"><div class="container grid-12">
+  <dl class="facts reveal">${facts}</dl>
+  <div class="p-text"><p class="lead reveal">${esc(p.tagline)}</p>${abstract}</div>
+</div></section>
+${sections}
+${gallery}
+${sheets}
+<div class="container"><div class="p-share"><button type="button" data-share data-magnetic>Share this project</button><output data-share-out aria-live="polite"></output></div></div>
+<div class="container prevp"><a href="${prev.slug}.html" data-tr="${esc(prev.title)}"><span aria-hidden="true">&larr;</span> ${esc(prev.title)}</a><a href="${base}projects.html" data-tr="Projects">All projects</a></div>
+<a class="nextp" href="${next.slug}.html" data-tr="${esc(next.title)}" data-cursor="Next">
+  <img src="${src(base, next.slug, nh, mid(next.slug, nh))}" srcset="${srcset(base, next.slug, nh)}" sizes="100vw" width="${meta(next.slug, nh).w}" height="${meta(next.slug, nh).h}" alt="" loading="lazy">
+  <div class="nextp__in container"><p class="eyebrow"><span>Next project</span><span>${next.number}</span></p><strong>${esc(next.title)}</strong></div>
+</a>`;
   page({
-    file: `projects/${p.slug}.html`, base, active: 'projects', title: p.title, progress: true, swiss: true,
+    file: `projects/${p.slug}.html`, base, active: 'projects', title: p.title, progress: true,
     description: `${p.title}: ${p.tagline} ${p.location}, ${p.year}.`,
     body
   });
