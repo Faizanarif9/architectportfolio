@@ -213,3 +213,105 @@ body { background: #fff; color: var(--ink); font-weight: 400; font-size: 15px; l
 .mn-list h3 { margin: 0; font-family: var(--sans); font-weight: 300; font-size: clamp(24px, 2.6vw, 42px); line-height: 1.12; letter-spacing: -.035em; max-width: 18em; }
 .mn-list p { margin: clamp(14px, 1.4vw, 22px) 0 0; max-width: 31em; font-size: 15px; line-height: 1.8; color: #8a8a8a; }
 @media (max-width: 760px) { .mn-sticky { position: static; } .mn-services { padding-bottom: var(--mn-sec); } }
+
+/* =====================================================================
+   SWISS EDITORIAL SYSTEM
+   One 12-column grid. Labels sit in columns 1-3; all content starts on
+   column 4. Black hairline + index number opens every section.
+   One grotesk (Inter), flush left, hierarchy by size and weight only.
+   ===================================================================== */
+:root { --rule: #111; }
+body { font-feature-settings: "tnum" 1, "cv11" 1; }
+
+/* single typeface and no italics outside the banner */
+main > :not(.hero), .site-footer, .site-header, .menu { --serif: var(--sans); }
+main > :not(.hero) em, main > :not(.hero) i, .site-footer em { font-style: normal; }
+.display em, .display i, .cta h2 em, .cta h2 i { color: inherit; }
+
+/* grid */
+.mn-split, .mn-head > .container, .split, .intro .grid-12 { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--mn-gap); }
+.mn-split > :first-child, .split > :first-child, .intro .grid-12 > :first-child, .mn-head .mn-label { grid-column: 1 / span 3; }
+.mn-split > :last-child, .split > :last-child, .intro .grid-12 > :last-child, .mn-head .mn-h1, .mn-head .mn-lede { grid-column: 4 / -1; }
+.mn-head .mn-label { grid-row: 1; padding-top: .9em; margin: 0; }
+.mn-head .mn-h1 { grid-row: 1; }
+.mn-head .mn-lede { grid-row: 2; max-width: 34em; }
+
+/* section opener: black rule + running index */
+main { counter-reset: sec; }
+main > section:not(.hero):not(.mn-head):not(.p-head) { counter-increment: sec; }
+main > section:not(.hero):not(.mn-head):not(.p-head):not(.container) > .container:first-child::before,
+main > section.container:not(.hero)::before {
+  content: counter(sec, decimal-leading-zero); display: block;
+  border-top: 1px solid var(--rule); padding-top: 12px;
+  font-size: 11px; font-weight: 500; letter-spacing: .14em; color: var(--ink);
+  margin-bottom: clamp(32px, 4.4vw, 72px);
+}
+.section--line, .cta, .p-block { border-top: 0; }
+.site-footer { border-top: 1px solid var(--rule); }
+.footer-base { border-top: 1px solid var(--rule); }
+
+/* type: grotesk, tight, flush left */
+.mn-h1 { font-weight: 500; font-size: clamp(48px, 8vw, 136px); line-height: .94; letter-spacing: -.055em; }
+.mn-statement { font-weight: 400; letter-spacing: -.04em; line-height: 1.14; }
+.cta h2, .p-head .display { font-weight: 500; letter-spacing: -.055em; line-height: .96; }
+.mn-list h3, .mn-steps h3 { font-weight: 400; }
+.mn-tall .mn-card__n { font-family: var(--sans); font-weight: 500; letter-spacing: -.06em; }
+.p-head__num { font-family: var(--sans); font-weight: 500; color: var(--ink); font-size: 14px; letter-spacing: .1em; }
+.mn-label, .mn-k, .eyebrow { color: var(--ink); opacity: .55; }
+.mn-link { border-bottom-color: var(--rule); }
+
+/* tighter, objective image treatment */
+.mn-card .pj-thumb__img, .mn-model__stage, .px, .wide-img { background: #f3f3f3; }
+
+/* about / services / contact alignment to the same axis */
+.intro { padding-bottom: clamp(56px, 7vw, 110px); }
+.intro .eyebrow { opacity: .55; }
+.timeline li, .mn-table li { border-top-color: var(--rule); }
+.timeline li:last-child, .mn-table li:last-child { border-bottom-color: var(--rule); }
+.rows { border-bottom-color: var(--rule); } .row { border-top-color: var(--rule); }
+.mn-filter { border-bottom-color: var(--rule); }
+.field input, .field textarea, .field select { border-bottom-color: var(--rule); }
+
+/* footer on the same 12 columns */
+.footer-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 40px var(--mn-gap); }
+.footer-grid > div:nth-child(1) { grid-column: 1 / span 3; }
+.footer-grid > div:nth-child(2) { grid-column: 4 / span 3; }
+.footer-grid > div:nth-child(3) { grid-column: 7 / span 3; }
+.footer-grid > div:nth-child(4) { grid-column: 10 / span 3; }
+
+@media (max-width: 1000px) {
+  .footer-grid > div:nth-child(n) { grid-column: span 6; }
+}
+@media (max-width: 760px) {
+  .mn-split, .mn-head > .container, .split, .intro .grid-12 { display: block; }
+  .mn-head .mn-label { padding: 0; margin-bottom: 22px; }
+  .mn-split > :first-child, .split > :first-child { margin-bottom: 26px; }
+  .footer-grid > div:nth-child(n) { grid-column: 1 / -1; }
+}
+main > section > .container::before, main > section.container::before { grid-column: 1 / -1; }
+.mn-model__stage { aspect-ratio: 16 / 10; }
+@media (max-width: 760px) { .mn-model__stage { aspect-ratio: 1 / 1; } }
+
+/* project pages and call-to-action on the same axis (content from column 4) */
+.facts { grid-column: 1 / span 3; border-top-color: var(--rule); }
+.facts div { display: block; padding: 12px 0; border-bottom-color: var(--line); }
+.facts dt { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 3px; }
+.facts dd { text-align: left; font-size: 14px; }
+.p-text { grid-column: 4 / -1; }
+.p-block h2 { grid-column: 1 / span 3; font-size: clamp(18px, 1.6vw, 24px); font-weight: 500; letter-spacing: -.02em; }
+.p-block__body { grid-column: 4 / -1; }
+.p-text .lead { max-width: 28em; }
+.cta__in { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--mn-gap); }
+.cta__in .eyebrow { grid-column: 1 / span 3; grid-row: 1; margin: .9em 0 0; }
+.cta__in .display, .cta__in .cta__row { grid-column: 4 / -1; }
+.gallery-head { border-top: 0; }
+@media (max-width: 900px) {
+  .facts { grid-column: 1 / -1; }
+  .p-text, .p-block h2, .p-block__body { grid-column: 1 / -1; }
+  .cta__in { display: block; }
+}
+.p-block__body p, .p-text p:not(.lead) { max-width: 40em; }
+.cta__in .eyebrow { grid-row: 2; }
+.cta__in .display { grid-row: 2; }
+.cta__in .cta__row { grid-row: 3; }
+@media (max-width: 900px) { .cta__in .eyebrow, .cta__in .display, .cta__in .cta__row { grid-row: auto; } }
