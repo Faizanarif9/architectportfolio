@@ -330,7 +330,7 @@ function home() {
 
 <section class="mn-services" aria-label="Services">
   <div class="container mn-split">
-    <div class="mn-sticky"><p class="mn-label reveal">Services</p><p class="mn-count reveal">(${pad2(site.services.length)})</p><a class="mn-link reveal" href="services.html" data-tr="Services">All services <span aria-hidden="true">&rarr;</span></a></div>
+    <div class="mn-sticky"><p class="mn-label reveal">Services</p><p class="mn-count reveal" data-live="${site.services.length}" aria-label="${site.services.length} services"><span aria-hidden="true">(</span><span class="mn-count__d" data-col="0" aria-hidden="true"><b>${[0, 1].map(n => `<i>${n}</i>`).join('')}</b></span><span class="mn-count__d" data-col="1" aria-hidden="true"><b>${[...Array(10).keys()].map(n => `<i>${n}</i>`).join('')}</b></span><span aria-hidden="true">)</span><small class="mn-count__of" aria-hidden="true">of ${pad2(site.services.length)}</small></p><a class="mn-link reveal" href="services.html" data-tr="Services">All services <span aria-hidden="true">&rarr;</span></a></div>
     <ol class="mn-list">${site.services.map((sv, i) => `<li class="reveal"><a class="mn-row" href="services.html" data-tr="Services"><span class="mn-list__n">${pad2(i + 1)}</span><h3>${esc(sv.title)}</h3><p>${esc(sv.text)}</p><span class="mn-row__go" aria-hidden="true">&rarr;</span></a></li>`).join('')}</ol>
   </div>
 </section>
