@@ -72,6 +72,7 @@ function page({ file, base = '', title, description, active = '', body, home = f
 <link rel="preload" href="${base}fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base}fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}css/style.css?v=${BUILD_V}">
+<link rel="stylesheet" href="${base}css/minimal.css?v=${BUILD_V}">
 <script src="${base}js/boot.js?v=${BUILD_V}"></script>
 </head>
 <body${home ? ' class="is-home"' : ''}>
@@ -242,6 +243,26 @@ function pjItems(base, list) {
   </article>`).join('');
 }
 
+
+/* ---------- minimal white layer ---------- */
+function mnHead(label, h1, lede) {
+  return `<section class="mn-head"><div class="container">
+  <p class="mn-label reveal">${label}</p>
+  <h1 class="mn-h1 reveal" data-delay=".05">${h1}</h1>
+  ${lede ? `<p class="mn-lede reveal" data-delay=".12">${lede}</p>` : ''}
+</div></section>`;
+}
+function mnCard(base, p) {
+  return `<a class="mn-card pj-thumb reveal" href="${base}projects/${p.slug}.html" data-tr="${esc(p.title)}" data-cursor="View" data-card data-row data-category="${p.category}" data-years="${p.years.join(',')}">
+  <span class="pj-thumb__img">${img(base, p.slug, heroOf(p), { alt: heroAlt(p), sizes: '(min-width: 900px) 30vw, (min-width: 560px) 46vw, 100vw' })}</span>
+  <span class="mn-card__cap"><span class="mn-card__t">${esc(p.title)}</span><span class="mn-card__m">${esc(p.city)} &middot; ${esc(p.year)}</span><span class="mn-card__n">${p.number}</span></span>
+</a>`;
+}
+function mnFilters() {
+  return `<div class="mn-filter reveal" role="group" aria-label="Filter by category">${pjCats().map(([k, l], i) => `<button type="button" data-cat="${k}" aria-pressed="${i === 0 ? 'true' : 'false'}">${esc(l)}</button>`).join('')}</div>`;
+}
+const mnList = (rows) => `<ul class="mn-table">${rows.map(([when, a, b]) => `<li><span>${esc(when)}</span><div><b>${esc(a)}</b><em>${esc(b)}</em></div></li>`).join('')}</ul>`;
+
 function home() {
   const slides = [projects[0], projects[1], projects[2]];
   const slideHtml = slides.map((p, i) => `<div class="hero__slide${i === 0 ? ' is-active' : ''}" data-title="${esc(p.title)}" data-href="projects/${p.slug}.html" data-gl="${src('', p.slug, '01', 1600)}">${img('', p.slug, '01', { alt: p.images[0].alt, sizes: '(min-width: 901px) 56vw, 100vw', eager: i === 0 })}</div>`).join('');
@@ -283,46 +304,47 @@ function home() {
   </div>
 </section>
 
-<section class="pj-head pj-head--home"><div class="container">
-  <h2 class="pj-title" aria-label="Studio"><span class="reveal" aria-hidden="true">STU</span><i class="pj-dash reveal" aria-hidden="true"></i><span class="reveal" data-delay=".1" aria-hidden="true">DIO</span></h2>
-  <div class="pj-capt reveal" data-delay=".2"><p>Architecture by Design</p><p class="pj-capt__c">${esc(site.name)} is an architecture and planning studio in Guwahati. We design buildings that answer to their climate, their materials and the people who use them.</p><p>Built with Intention</p></div>
+<section class="mn-intro"><div class="container mn-split">
+  <p class="mn-label reveal">Studio</p>
+  <div>
+    <p class="mn-statement reveal">${esc(site.name)} is an architecture and planning studio in Guwahati. We design buildings that answer to their climate, their materials and the people who use them.</p>
+    <a class="mn-link reveal" href="about.html" data-tr="About">About the studio <span aria-hidden="true">&rarr;</span></a>
+  </div>
 </div></section>
 
-<section class="pj-index">
+<section class="mn-projects" id="work">
   <div class="container" data-filters>
-    <div class="pj-filter reveal" role="group" aria-label="Filter by category">${pjCats().map(([k, l], i) => `<button type="button" data-cat="${k}" aria-pressed="${i === 0 ? 'true' : 'false'}">${esc(l)}</button>`).join('')}</div>
+    <div class="mn-bar"><p class="mn-label reveal">Selected projects</p><a class="mn-link reveal" href="projects.html" data-tr="Projects">All projects <span aria-hidden="true">&rarr;</span></a></div>
+    ${mnFilters()}
+    <div class="mn-grid">${projects.map((p) => mnCard('', p)).join('')}</div>
+    <p class="empty" data-empty hidden>No projects match this filter.</p>
   </div>
+</section>
+
+<section class="mn-model" aria-label="3D representation">
+  <div class="container mn-split">
+    <div class="mn-side reveal"><p class="mn-label">3D representation</p><h2 class="mn-h2">Hatigaon Residence</h2><p>Guwahati, Assam</p><p class="mn-small">Floor plans revised and drawn as isometric 3D views, placing the building in its context. Turning on its own; drag to rotate.</p></div>
+    <div class="mn-model__stage pj-model__stage feature__img" data-clay>${img('', 'hatigaon-residence', '01', { alt: 'Isometric 3D view of the Hatigaon Residence with its jali screens and balconies', sizes: '(min-width: 900px) 62vw, 100vw' })}</div>
+  </div>
+</section>
+
+<section class="mn-services" aria-label="Services">
   <div class="container">
-    <div class="pj-strip">${pjThumbs('')}</div>
-    <p class="pj-note reveal">From a tennis academy in Noida to a flood-resilient bamboo house in Assam, each project starts from the site, and from what can be built well with what is locally available.</p>
+    <div class="mn-bar"><p class="mn-label reveal">Services</p><a class="mn-link reveal" href="services.html" data-tr="Services">All services <span aria-hidden="true">&rarr;</span></a></div>
+    <ol class="mn-steps">${site.services.map((sv, i) => `<li class="reveal"><span class="mn-steps__n">${pad2(i + 1)}</span><h3>${esc(sv.title)}</h3><p>${esc(sv.text)}</p></li>`).join('')}</ol>
   </div>
 </section>
 
-<section class="pj-works">
-  <div class="container pj-works__head"><h2 class="reveal">Selected <em>work</em></h2><p class="pj-bracket reveal">(Featured works)</p></div>
-  <div class="container pj-list">${pjItems('', projects.slice(0, 3))}</div>
-  <div class="container pj-more"><a class="link-arrow" href="projects.html" data-tr="Projects">All projects <span aria-hidden="true">&rarr;</span></a></div>
-</section>
-
-<section class="pj-model feature" aria-label="3D representation">
-  <div class="container pj-works__head"><h2 class="reveal">3D <em>representation</em></h2><p class="pj-bracket reveal">(Hatigaon Residence)</p></div>
-  <div class="container pj-model__grid">
-    <div class="pj-model__meta reveal"><div><h3>Hatigaon Residence</h3><p>Guwahati, Assam</p><p>Floor plans revised and drawn as isometric 3D views, placing the building in its context.</p></div><span class="pj-item__yr">Turning on its own. Drag to rotate.</span></div>
-    <div class="pj-model__stage feature__img" data-clay>${img('', 'hatigaon-residence', '01', { alt: 'Isometric 3D view of the Hatigaon Residence with its jali screens and balconies', sizes: '(min-width: 900px) 62vw, 100vw' })}</div>
-  </div>
-</section>
-
-<section class="pj-svc" aria-label="What we do">
-  <div class="container pj-works__head"><h2 class="reveal">What we <em>do</em></h2><p class="pj-bracket reveal">(Services)</p></div>
-  <ol class="container pj-svc__list">${site.services.map((sv, i) => `<li class="reveal" data-gl-preview="${src('', SERVICE_IMG[i % SERVICE_IMG.length][0], SERVICE_IMG[i % SERVICE_IMG.length][1], mid(SERVICE_IMG[i % SERVICE_IMG.length][0], SERVICE_IMG[i % SERVICE_IMG.length][1]))}"><span class="pj-svc__n">${pad2(i + 1)}</span><h3 class="pj-svc__t">${esc(sv.title)}</h3><p class="pj-svc__d">${esc(sv.text)}</p></li>`).join('')}</ol>
-</section>
-
-<section class="pj-prac" aria-label="Practice">
-  <div class="container pj-works__head"><h2 class="reveal">The <em>practice</em></h2><p class="pj-bracket reveal">(Registration ${esc(site.registration)})</p></div>
-  <div class="container pj-prac__grid">
-    <p class="pj-prac__lead reveal">${esc(site.name)} is led by a Council of Architecture registered architect, with training in architecture and urban planning and experience in design offices in New Delhi and Assam.</p>
-    <div class="reveal"><p class="pj-k">Education</p><ul class="pj-facts">${site.education.map((e) => `<li><span>${esc(e[0])}</span><b>${esc(e[1])}</b><em>${esc(e[2])}</em></li>`).join('')}</ul></div>
-    <div class="reveal"><p class="pj-k">Experience</p><ul class="pj-facts">${site.experience.map((e) => `<li><span>${esc(e[0])}</span><b>${esc(e[1])}</b><em>${esc(e[2])}</em></li>`).join('')}</ul></div>
+<section class="mn-practice" aria-label="Practice">
+  <div class="container mn-split">
+    <p class="mn-label reveal">Practice</p>
+    <div>
+      <p class="mn-statement mn-statement--s reveal">${esc(site.name)} is led by a Council of Architecture registered architect (${esc(site.registration)}), with training in architecture and urban planning and experience in design offices in New Delhi and Assam.</p>
+      <div class="mn-cols">
+        <div class="reveal"><p class="mn-k">Education</p>${mnList(site.education)}</div>
+        <div class="reveal"><p class="mn-k">Experience</p>${mnList(site.experience)}</div>
+      </div>
+    </div>
   </div>
 </section>
 ${cta('')}`;
@@ -342,25 +364,13 @@ function projectsIndex() {
     <div class="pj-item__meta"><div><h3><a href="projects/${p.slug}.html" data-tr="${esc(p.title)}">${esc(p.title)}</a></h3><p>${esc(p.location)}</p><p>${esc(p.categoryLabel)}</p></div><span class="pj-item__yr">${p.number} &nbsp;/&nbsp; ${esc(p.year)}</span></div>
   </article>`).join('');
   const body = `
-<section class="pj-head"><div class="container">
-  <h1 class="pj-title" aria-label="Projects"><span class="reveal" aria-hidden="true">PRO</span><i class="pj-dash reveal" aria-hidden="true"></i><span class="reveal" data-delay=".1" aria-hidden="true">JECTS</span></h1>
-  <div class="pj-capt reveal" data-delay=".2"><p>Architecture and planning</p><p class="pj-capt__c">Selected work from 2020 to 2023: sports architecture, flood-resilient housing, tensile structures and technical documentation.</p><p>Guwahati, Assam</p></div>
-</div></section>
-
-<section class="pj-index">
+${mnHead('Projects', 'Selected work', 'Architecture, planning and technical work from 2020 to 2023: sports architecture, flood-resilient housing, tensile structures and working drawings. Each project begins with the site and the climate it has to answer to.')}
+<section class="mn-projects mn-projects--page">
   <div class="container" data-filters>
-    <div class="pj-filter reveal" role="group" aria-label="Filter by category">${cats.map(([k, l], i) => `<button type="button" data-cat="${k}" aria-pressed="${i === 0 ? 'true' : 'false'}">${esc(l)}</button>`).join('')}</div>
+    ${mnFilters()}
+    <div class="mn-grid">${projects.map((p) => mnCard('', p)).join('')}</div>
+    <p class="empty" data-empty hidden>No projects match this filter.</p>
   </div>
-  <div class="container">
-    <div class="pj-strip">${thumbs}</div>
-    <p class="pj-note reveal">A selection of architecture, planning and technical work, chosen for clarity of form, material honesty and the quality of its drawings. Each project begins with the site and the climate it has to answer to.</p>
-  </div>
-</section>
-
-<section class="pj-works">
-  <div class="container pj-works__head"><h2 class="reveal">Selected <em>work</em></h2><p class="pj-bracket reveal">(Featured works)</p></div>
-  <div class="container pj-list">${items}</div>
-  <div class="container"><p class="empty" data-empty hidden>No projects match this filter.</p></div>
 </section>
 ${cta('')}`;
   page({
@@ -441,7 +451,7 @@ ${sheets}
 function about() {
   const tl = (rows) => `<ul class="timeline">${rows.map(([when, a, b]) => `<li class="reveal"><span class="when">${esc(when)}</span><div><h3>${esc(a)}</h3><p>${esc(b)}</p></div></li>`).join('')}</ul>`;
   const body = `
-${pjHead('AB', 'OUT', 'The studio', 'Buildings that answer to their context: a stadium sunk below the road, a house lifted above the flood, a fabric roof tuned to the sun.', 'Guwahati, Assam')}
+${mnHead('About', 'The studio', 'An architecture and planning studio in Guwahati, Assam.')}
 <section class="section--tight intro"><div class="container grid-12">
   <p class="eyebrow reveal">Our approach</p>
   <div class="intro__body about-intro">
@@ -484,7 +494,7 @@ ${cta('')}`;
 /* ---------- services ---------- */
 function services() {
   const body = `
-${pjHead('SERV', 'ICES', 'What we do', 'From early concept and site studies to the working drawings used on site.', 'Six disciplines')}
+${mnHead('Services', 'What we do', 'From early concept and site studies to the working drawings used on site.')}
 <section class="container pb-xl"><ul class="rows">${servicesRows('')}</ul></section>
 ${cta('')}`;
   page({
@@ -498,7 +508,7 @@ ${cta('')}`;
 function contact() {
   const map = `https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`;
   const body = `
-${pjHead('CON', 'TACT', 'Get in touch', 'Tell us about your site, your brief and your timeline. We reply to every enquiry.', 'Guwahati, Assam')}
+${mnHead('Contact', 'Get in touch', 'Tell us about your site, your brief and your timeline. We reply to every enquiry.')}
 <section class="container"><div class="contact-grid">
   <form class="contact-form reveal" id="contact-form" data-api="${esc(process.env.API_BASE_URL ? process.env.API_BASE_URL.replace(/\/$/, '') : '')}" data-mailto="${esc(site.email)}" novalidate>
     <div class="two">
