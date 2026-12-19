@@ -252,10 +252,10 @@ function mnHead(label, h1, lede) {
   ${lede ? `<p class="mn-lede reveal" data-delay=".12">${lede}</p>` : ''}
 </div></section>`;
 }
-function mnCard(base, p) {
-  return `<a class="mn-card pj-thumb reveal" href="${base}projects/${p.slug}.html" data-tr="${esc(p.title)}" data-cursor="View" data-card data-row data-category="${p.category}" data-years="${p.years.join(',')}">
-  <span class="pj-thumb__img">${img(base, p.slug, heroOf(p), { alt: heroAlt(p), sizes: '(min-width: 900px) 30vw, (min-width: 560px) 46vw, 100vw' })}</span>
-  <span class="mn-card__cap"><span class="mn-card__t">${esc(p.title)}</span><span class="mn-card__m">${esc(p.city)} &middot; ${esc(p.year)}</span><span class="mn-card__n">${p.number}</span></span>
+function mnCard(base, p, i = 0) {
+  return `<a class="mn-card pj-thumb reveal" data-zig="${i % 2}" href="${base}projects/${p.slug}.html" data-tr="${esc(p.title)}" data-cursor="View" data-card data-row data-category="${p.category}" data-years="${p.years.join(',')}">
+  <span class="pj-thumb__img">${img(base, p.slug, heroOf(p), { alt: heroAlt(p), sizes: '(min-width: 1100px) 56vw, 100vw' })}</span>
+  <span class="mn-card__cap"><span class="mn-card__n">${p.number}.</span><span class="mn-card__t">${esc(p.title)}</span><span class="mn-card__m">${esc(p.city)} &middot; ${esc(p.year)}</span></span>
 </a>`;
 }
 function mnFilters() {
@@ -316,7 +316,7 @@ function home() {
   <div class="container" data-filters>
     <div class="mn-bar"><p class="mn-label reveal">Selected projects</p><a class="mn-link reveal" href="projects.html" data-tr="Projects">All projects <span aria-hidden="true">&rarr;</span></a></div>
     ${mnFilters()}
-    <div class="mn-grid">${projects.map((p) => mnCard('', p)).join('')}</div>
+    <div class="mn-grid mn-tall">${projects.map((p, i) => mnCard('', p, i)).join('')}</div>
     <p class="empty" data-empty hidden>No projects match this filter.</p>
   </div>
 </section>
@@ -368,7 +368,7 @@ ${mnHead('Projects', 'Selected work', 'Architecture, planning and technical work
 <section class="mn-projects mn-projects--page">
   <div class="container" data-filters>
     ${mnFilters()}
-    <div class="mn-grid">${projects.map((p) => mnCard('', p)).join('')}</div>
+    <div class="mn-grid">${projects.map((p, i) => mnCard('', p, i)).join('')}</div>
     <p class="empty" data-empty hidden>No projects match this filter.</p>
   </div>
 </section>

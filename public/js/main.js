@@ -128,7 +128,7 @@
       var n = 0, shown = [];
       cards.forEach(function (c) {
         var ok = match(c); c.hidden = !ok;
-        if (ok) { c.setAttribute('data-slot', String(n % 3)); n++; shown.push(c); }
+        if (ok) { c.setAttribute('data-slot', String(n % 3)); c.setAttribute('data-zig', String(n % 2)); n++; shown.push(c); }
       });
       rows.forEach(function (r) { r.hidden = !match(r); });
       if (empty) empty.hidden = n !== 0;
