@@ -344,3 +344,8 @@ main > section > .container::before, main > section.container::before { grid-col
 /* practice rows: text close to the top rule, more air below */
 .mn-practice .mn-table li { padding: clamp(14px, 1.3vw, 20px) 0 clamp(40px, 3.6vw, 56px); }
 .mn-practice .mn-table em { margin-top: 4px; }
+
+/* practice rows: text hugs the top rule */
+.mn-practice .mn-table li { padding-top: 8px; }
+.mn-practice .mn-table li > * { line-height: 1.35; }
+.mn-practice .mn-table em { margin-top: 2px; line-height: 1.6; }
