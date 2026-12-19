@@ -349,3 +349,23 @@ main > section > .container::before, main > section.container::before { grid-col
 .mn-practice .mn-table li { padding-top: 8px; }
 .mn-practice .mn-table li > * { line-height: 1.35; }
 .mn-practice .mn-table em { margin-top: 2px; line-height: 1.6; }
+
+/* services (home): Swiss index table */
+.mn-count { margin: 18px 0 0; font-size: clamp(56px, 7vw, 112px); font-weight: 400; letter-spacing: -.05em; line-height: 1; color: var(--ink); }
+.mn-sticky .mn-link { margin-top: clamp(28px, 3vw, 48px); display: inline-block; }
+.mn-list { border-bottom: 1px solid var(--ink); }
+.mn-list li, .mn-list li:first-child { display: block; padding: 0; border-top: 1px solid var(--ink); position: relative; }
+.mn-row { display: grid; grid-template-columns: 3em minmax(0, 1.25fr) minmax(0, 1fr) 2em; column-gap: clamp(20px, 2.4vw, 40px); align-items: start; padding: clamp(40px, 5vw, 84px) 0 clamp(44px, 5.4vw, 92px); color: var(--ink); text-decoration: none; transition: padding .5s cubic-bezier(.2,.7,.2,1); }
+.mn-row::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.mn-list .mn-list__n { padding-top: .5em; font-size: 11px; letter-spacing: .16em; }
+.mn-list h3 { font-size: clamp(26px, 3vw, 48px); font-weight: 400; letter-spacing: -.04em; line-height: 1.05; max-width: 9em; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.mn-list p { margin: .45em 0 0; font-size: 13px; line-height: 1.75; max-width: 24em; color: var(--muted); transition: color .3s; }
+.mn-row__go { justify-self: end; padding-top: .55em; font-size: 16px; opacity: 0; transform: translateX(-10px); transition: opacity .3s, transform .5s cubic-bezier(.2,.7,.2,1); }
+@media (hover: hover) {
+  .mn-list:hover .mn-row { color: #b9b9b9; }
+  .mn-list .mn-row:hover { color: var(--ink); }
+  .mn-row:hover h3 { transform: translateX(14px); }
+  .mn-row:hover p { color: #444; }
+  .mn-row:hover .mn-row__go { opacity: 1; transform: none; }
+}
+@media (max-width: 900px) { .mn-row { grid-template-columns: 2.4em 1fr; row-gap: 14px; } .mn-row p { grid-column: 2; margin: 0; } .mn-row__go { display: none; } }
