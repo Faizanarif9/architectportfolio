@@ -402,3 +402,8 @@ main > section > .container::before, main > section.container::before { grid-col
 .mn-count__d b { display: block; font-weight: inherit; will-change: transform; }
 .footer-logo { opacity: 1; }
 .fig figcaption, .sheet figcaption { justify-content: flex-start; } .fig figcaption span, .sheet figcaption span { text-align: left; }
+
+/* drawings: no frame, no corner marks */
+.sheet { border: 0; background: transparent; }
+.sheet::before, .sheet::after { display: none; content: none; }
+.sheet figcaption { border-top: 0; padding: 12px 0 0; }
