@@ -413,3 +413,8 @@ main > section > .container::before, main > section.container::before { grid-col
 .p-head__meta .coord { display: inline-flex; flex-direction: column; }
 .p-head__meta .coord span { display: block; white-space: nowrap; }
 .p-head__meta .coord span + span { margin-top: 4px; }
+
+/* services: fewer lines — no rules between rows, one faint rule at the top */
+.mn-list { border-bottom: 0; }
+.mn-list li, .mn-list li:first-child { border-top: 0; }
+.mn-list li:first-child { border-top: 1px solid var(--line); }
