@@ -400,5 +400,4 @@ main > section > .container::before, main > section.container::before { grid-col
 .mn-row.is-on .mn-list__n::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: var(--ink); vertical-align: 1px; }
 .mn-row .mn-list__n::before { transition: transform .4s; }
 .mn-count__d b { display: block; font-weight: inherit; will-change: transform; }
-.preloader__mark path { stroke: #A64B3C; }
 .footer-logo { opacity: 1; }

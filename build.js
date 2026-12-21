@@ -118,7 +118,7 @@ ${body}
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div><a href="${base}index.html" aria-label="${esc(site.name)}, home"><img class="footer-logo" src="${base}img/logo-color.svg" width="130" height="119" alt="${esc(site.name)}"></a></div>
+      <div><a href="${base}index.html" aria-label="${esc(site.name)}, home"><img class="footer-logo" src="${base}img/logo-mono.svg" width="130" height="119" alt="${esc(site.name)}"></a></div>
       <div><h3>Studio</h3><p>${site.address.map(esc).join('<br>')}</p></div>
       <div><h3>Contact</h3><p><a href="${site.phoneHref}">${esc(site.phone)}</a></p><p><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p><p><a href="${site.whatsapp}" rel="noopener" target="_blank">WhatsApp</a></p></div>
       <div><h3>Explore</h3><ul><li><a href="${base}projects.html">Projects</a></li><li><a href="${base}about.html">About</a></li><li><a href="${base}services.html">Services</a></li><li><a href="${base}contact.html">Contact</a></li></ul></div>
