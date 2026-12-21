@@ -124,8 +124,11 @@
       var okYear = state.year === 'all' || (el.getAttribute('data-years') || '').split(',').indexOf(state.year) !== -1;
       return okCat && okYear;
     };
+    var gridEl = cards.length ? cards[0].parentNode : null, lockH = 0;
     var apply = function (first) {
       var n = 0, shown = [];
+      var isAll = state.cat === 'all' && state.year === 'all';
+      if (gridEl && isAll) gridEl.style.minHeight = '';
       cards.forEach(function (c) {
         var ok = match(c); c.hidden = !ok;
         if (ok) { c.setAttribute('data-slot', String(n % 3)); c.setAttribute('data-zig', String(n % 2)); n++; shown.push(c); }
@@ -133,11 +136,13 @@
       rows.forEach(function (r) { r.hidden = !match(r); });
       if (empty) empty.hidden = n !== 0;
       if (motion && first !== true) {
-        G.fromTo(shown.concat(rows.filter(function (r) { return !r.hidden; })), { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: .9, stagger: .06, ease: 'expo.out', overwrite: true, clearProps: 'transform' });
+        G.fromTo(shown.concat(rows.filter(function (r) { return !r.hidden; })), { opacity: 0 }, { opacity: 1, duration: .5, stagger: .05, ease: 'power2.out', overwrite: true, clearProps: 'all' });
       }
       if (motion) ST.refresh();
+      if (gridEl) { if (isAll) lockH = gridEl.offsetHeight; else if (lockH) gridEl.style.minHeight = lockH + 'px'; }
     };
     apply(true);
+    window.addEventListener('resize', function () { var s0 = { c: state.cat, y: state.year }; state.cat = 'all'; state.year = 'all'; if (gridEl) gridEl.style.minHeight = ''; lockH = gridEl ? gridEl.offsetHeight : 0; state.cat = s0.c; state.year = s0.y; if (gridEl && lockH && !(s0.c === 'all' && s0.y === 'all')) gridEl.style.minHeight = lockH + 'px'; });
     catBtns.forEach(function (b) {
       b.addEventListener('click', function () {
         state.cat = b.getAttribute('data-cat');
