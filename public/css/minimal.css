@@ -407,3 +407,4 @@ main > section > .container::before, main > section.container::before { grid-col
 .sheet { border: 0; background: transparent; }
 .sheet::before, .sheet::after { display: none; content: none; }
 .sheet figcaption { border-top: 0; padding: 12px 0 0; }
+.mn-card[hidden], .mn-grid .mn-card[hidden], .pj-thumb.mn-card[hidden] { display: none !important; }
