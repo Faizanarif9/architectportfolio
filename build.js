@@ -388,7 +388,19 @@ function projectPage(p, i) {
   const next = projects[(i + 1) % projects.length];
   const h = heroOf(p);
 
-  const facts = p.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+  const COORDS = {
+    'tennis-academy': ['Noida', 28.5355, 77.3910],
+    'chang-ghar': ['North Guwahati', 26.1888, 91.7519],
+    'tensile-fabric': ['Greater Noida', 28.4744, 77.5040],
+    'hatigaon-residence': ['Hatigaon, Guwahati', 26.1397, 91.8000],
+    'house-of-cigarettes': ['Imphal', 24.8170, 93.9368],
+    'working-drawings': [['Noida', 28.5355, 77.3910], ['Tingkhong', 27.4900, 95.3000], ['Nagaon', 26.3500, 92.6833]]
+  };
+  const fmtC = (la, lo) => `${Math.abs(la).toFixed(4)}\u00b0 ${la >= 0 ? 'N' : 'S'}\u2002\u2002${Math.abs(lo).toFixed(4)}\u00b0 ${lo >= 0 ? 'E' : 'W'}`;
+  const cc = COORDS[p.slug];
+  const coordHtml = cc ? (Array.isArray(cc[0]) ? cc : [cc]).map(([n, la, lo]) => `<span>${fmtC(la, lo)}\u2002\u2002${esc(n)}</span>`).join('') : '';
+  const facts = p.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('') +
+    (coordHtml ? `<div><dt>Coordinates</dt><dd class="coord">${coordHtml}</dd></div>` : '');
   const abstract = p.abstract.map((t, k) => `<p class="reveal${k === 0 ? ' lead' : ''}">${esc(t)}</p>`).join('');
 
   const sections = p.sections.map((s) => {

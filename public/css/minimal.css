@@ -408,3 +408,8 @@ main > section > .container::before, main > section.container::before { grid-col
 .sheet::before, .sheet::after { display: none; content: none; }
 .sheet figcaption { border-top: 0; padding: 12px 0 0; }
 .mn-card[hidden], .mn-grid .mn-card[hidden], .pj-thumb.mn-card[hidden] { display: none !important; }
+
+/* project facts: coordinates row */
+.facts .coord { display: flex; flex-direction: column; gap: 6px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #888; font-variant-numeric: tabular-nums; }
+.facts .coord span { white-space: nowrap; }
+@media (max-width: 480px) { .facts .coord { letter-spacing: .1em; font-size: 11px; } }
