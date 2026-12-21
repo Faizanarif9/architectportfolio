@@ -770,6 +770,25 @@
       .to('.pl-center, .pl-tick, .pl-meta, .pl-count, .pl-bar, .pl-grid', { opacity: 0, y: -26, duration: .7, ease: 'power3.in', stagger: .03 }, 2.85)
       .to(cols, { yPercent: -101, duration: 1.15, stagger: { each: .09, from: 'start' }, ease: 'expo.inOut' }, 3.3)
       .add(playIntro, 3.75);
+  } else if (root.classList.contains('arrive') && curtain) {
+    try { sessionStorage.setItem('rk-pre', '1'); } catch (er) {}
+    var oa = { v: 0 };
+    curtainT.textContent = 'RKAAYStudio';
+    cuCount.textContent = '000';
+    G.set(cuLine, { scaleX: 0 }); G.set(curtainT, { yPercent: 110 });
+    G.set(curtainS, { opacity: 0, scale: .6, rotate: -90 });
+    G.set([cuMeta, '.cu-count', '.cu-line'], { opacity: 0, y: 10 });
+    lenis.stop();
+    G.timeline({ onComplete: function () { root.classList.remove('tr-in', 'arrive'); cuReset(); lenis.start(); } })
+      .to(curtainS, { opacity: 1, scale: 1, rotate: 0, duration: 1.1, ease: 'expo.out' }, .15)
+      .to([cuMeta, '.cu-count', '.cu-line'], { opacity: 1, y: 0, duration: .6, stagger: .06, ease: 'power2.out' }, .3)
+      .to(curtainT, { yPercent: 0, duration: 1, ease: 'expo.out' }, .35)
+      .to(cuLine, { scaleX: 1, duration: 2.2, ease: 'power2.inOut' }, .4)
+      .to(oa, { v: 100, duration: 2.2, ease: 'power2.inOut', onUpdate: function () { cuCount.textContent = String(Math.round(oa.v)).padStart(3, '0'); } }, .4)
+      .to(curtainT, { yPercent: -110, duration: .6, ease: 'power3.in' }, 2.8)
+      .to([curtainS, cuMeta, '.cu-count', '.cu-line'], { opacity: 0, y: -18, duration: .45, ease: 'power2.in', stagger: .03 }, 2.75)
+      .to(cuCols, { yPercent: -101, duration: 1, stagger: { each: .07, from: 'start' }, ease: 'expo.inOut' }, 3.05)
+      .add(playIntro, 3.55);
   } else if (root.classList.contains('tr-in') && curtain) {
     var t = ''; try { t = sessionStorage.getItem('rk-tr') || ''; sessionStorage.removeItem('rk-tr'); } catch (er) {}
     curtainT.textContent = t;

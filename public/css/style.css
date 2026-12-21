@@ -1155,3 +1155,6 @@ body { font-size: 15.5px; line-height: 1.75; }
 .cu-mark::before { display: none; }
 .cu-mark svg path { fill: #fff; }
 .cu-mark svg path:nth-child(n+5) { fill: #fff; fill-opacity: .5; }
+.preloader { display: none !important; }
+.arrive .curtain { animation: cuFail 0s 9s forwards; }
+@keyframes cuFail { to { visibility: hidden; } }

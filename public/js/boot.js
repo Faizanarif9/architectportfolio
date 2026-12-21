@@ -6,7 +6,7 @@
   if (rm) return;
   d.classList.add('motion');
   try {
-    if (d.hasAttribute('data-home') && !sessionStorage.getItem('rk-pre')) d.classList.add('pre');
+    if (d.hasAttribute('data-home') && !sessionStorage.getItem('rk-pre')) d.classList.add('tr-in', 'arrive');
     else if (sessionStorage.getItem('rk-tr')) d.classList.add('tr-in');
   } catch (e) {}
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) d.classList.add('has-cursor');
