@@ -136,7 +136,7 @@
       rows.forEach(function (r) { r.hidden = !match(r); });
       if (empty) empty.hidden = n !== 0;
       if (motion && first !== true) {
-        G.fromTo(shown.concat(rows.filter(function (r) { return !r.hidden; })), { opacity: 0 }, { opacity: 1, duration: .5, stagger: .05, ease: 'power2.out', overwrite: true, clearProps: 'transform' });
+        G.fromTo(shown.concat(rows.filter(function (r) { return !r.hidden; })), { opacity: 0, y: 0 }, { opacity: 1, y: 0, duration: .5, stagger: .05, ease: 'power2.out', overwrite: true });
       }
       if (motion) ST.refresh();
       if (gridEl) { if (isAll) lockH = gridEl.offsetHeight; else if (lockH) gridEl.style.minHeight = lockH + 'px'; }
