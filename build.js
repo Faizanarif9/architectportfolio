@@ -399,8 +399,7 @@ function projectPage(p, i) {
   const fmtC = (la, lo) => `${Math.abs(la).toFixed(4)}\u00b0 ${la >= 0 ? 'N' : 'S'}\u2002\u2002${Math.abs(lo).toFixed(4)}\u00b0 ${lo >= 0 ? 'E' : 'W'}`;
   const cc = COORDS[p.slug];
   const coordHtml = cc ? (Array.isArray(cc[0]) ? cc : [cc]).map(([n, la, lo]) => `<span>${fmtC(la, lo)}\u2002\u2002${esc(n)}</span>`).join('') : '';
-  const facts = p.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('') +
-    (coordHtml ? `<div><dt>Coordinates</dt><dd class="coord">${coordHtml}</dd></div>` : '');
+  const facts = p.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
   const abstract = p.abstract.map((t, k) => `<p class="reveal${k === 0 ? ' lead' : ''}">${esc(t)}</p>`).join('');
 
   const sections = p.sections.map((s) => {
@@ -436,7 +435,7 @@ function projectPage(p, i) {
 <section class="p-head"><div class="container">
   <a class="back" href="${base}projects.html" data-tr="Projects"><span aria-hidden="true">&larr;</span> All projects</a>
   <div class="p-head__row"><h1 class="display" data-split>${esc(p.title)}</h1><span class="p-head__num" aria-hidden="true">${p.number}</span></div>
-  <div class="p-head__meta reveal"><span><small>Location</small>${esc(p.city)}</span><span><small>Year</small>${esc(p.year)}</span><span><small>Type</small>${esc(p.categoryLabel)}</span></div>
+  <div class="p-head__meta reveal"><span><small>Location</small>${esc(p.city)}</span><span><small>Year</small>${esc(p.year)}</span><span><small>Type</small>${esc(p.categoryLabel)}</span>${coordHtml ? `<span class="coord"><small>Coordinates</small>${coordHtml}</span>` : ''}</div>
 </div></section>
 ${heroBlock}
 <section class="p-info"><div class="container grid-12">
