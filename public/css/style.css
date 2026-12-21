@@ -164,7 +164,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (min-width: 901px) { .menu { padding-left: calc(var(--pad) + var(--rail)); } }
 
 /* ---------- hero: menu left, image right ---------- */
-.hero { position: relative; display: grid; grid-template-columns: minmax(0, 30fr) minmax(0, 70fr); height: 100svh; min-height: 640px; background: var(--bg); overflow: hidden; }
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); height: 100svh; min-height: 640px; background: var(--bg); overflow: hidden; }
 .hero__panel { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: calc(var(--header) + clamp(16px, 3vh, 40px)) clamp(24px, 3.4vw, 56px) clamp(22px, 3.4vh, 40px) var(--pad); background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 64px 64px; background-position: -1px -1px; }
 .hero__panel::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,.92), rgba(255,255,255,.97)); z-index: 0; }
 .hero__panel > * { position: relative; z-index: 1; }
