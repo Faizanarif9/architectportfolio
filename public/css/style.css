@@ -1150,3 +1150,8 @@ body { font-size: 15.5px; line-height: 1.75; }
 .cu-line i { display: block; height: 100%; background: #fff; transform-origin: left; transform: scaleX(1); }
 .tr-in .cu-count, .tr-in .cu-line { opacity: 1; }
 @media (max-width: 760px) { .cu-cols { grid-template-columns: repeat(3, 1fr); } .cu-cols i:nth-child(n+4) { display: none; } .cu-meta--r { display: none; } }
+
+/* page transition: white mark, no ring */
+.cu-mark::before { display: none; }
+.cu-mark svg path { fill: #fff; }
+.cu-mark svg path:nth-child(n+5) { fill: #fff; fill-opacity: .5; }
