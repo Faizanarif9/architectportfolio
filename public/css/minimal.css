@@ -418,3 +418,7 @@ main > section > .container::before, main > section.container::before { grid-col
 .mn-list { border-bottom: 0; }
 .mn-list li, .mn-list li:first-child { border-top: 0; }
 .mn-list li:first-child { border-top: 1px solid var(--line); }
+
+/* practice: fewer lines — one faint rule above each list, none between rows */
+.mn-practice .mn-table li, .mn-practice .mn-table li:last-child { border-top: 0; border-bottom: 0; }
+.mn-practice .mn-table li:first-child { border-top: 1px solid var(--line); padding-top: 18px; }
