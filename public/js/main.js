@@ -582,6 +582,20 @@
   var curtain = $('.curtain');
   var curtainT = $('.curtain__t', curtain), curtainS = $('.cu-mark', curtain);
   var cuCols = $$('.cu-cols i', curtain), cuMeta = $$('.cu-meta', curtain), cuLine = $('.cu-line i', curtain), cuCount = $('.cu-count b', curtain);
+  function cuTitle(txt) {
+    curtainT.textContent = '';
+    String(txt).split('').forEach(function (ch) { var s = doc.createElement('span'); s.className = 'ch'; s.textContent = ch; curtainT.appendChild(s); });
+    return $$('.ch', curtainT);
+  }
+  var cuSt = $('.cu-status > span', curtain);
+  function cuStatusRun(v, st) {
+    var words = ['Site', 'Plan', 'Section', 'Elevation', 'Welcome'];
+    var i = Math.min(words.length - 1, Math.floor(v / 21));
+    if (i === st.i) return;
+    st.i = i;
+    G.timeline().to(cuSt, { yPercent: -110, opacity: 0, duration: .22, ease: 'power2.in', onComplete: function () { cuSt.textContent = words[i]; } })
+      .fromTo(cuSt, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .45, ease: 'expo.out' });
+  }
   function cuReset() { G.set([curtain, cuCols, cuMeta, curtainT, curtainS, cuLine, cuCount.parentNode, $('.cu-line', curtain)], { clearProps: 'all' }); }
   doc.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -593,15 +607,15 @@
     var title = a.getAttribute('data-tr') || (a.textContent || '').replace(/\s+/g, ' ').trim().replace(/[\u2190\u2192]/g, '').trim() || 'RKAAYStudio';
     try { sessionStorage.setItem('rk-tr', title); } catch (er) {}
     setMenu(false);
-    curtainT.textContent = title;
     cuReset();
+    var tch = cuTitle(title);
     var o = { v: 0 };
     G.set(curtain, { visibility: 'visible' });
     G.timeline({ onComplete: function () { location.href = a.href; } })
       .fromTo(cuCols, { yPercent: 101 }, { yPercent: 0, duration: .75, stagger: { each: .06, from: 'start' }, ease: 'power4.inOut' }, 0)
       .fromTo([cuMeta, '.cu-count', '.cu-line'], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, stagger: .05, ease: 'power2.out' }, .5)
       .fromTo(curtainS, { opacity: 0, scale: .6, rotate: -90 }, { opacity: 1, scale: 1, rotate: 0, duration: .9, ease: 'expo.out' }, .5)
-      .fromTo(curtainT, { yPercent: 110 }, { yPercent: 0, duration: .8, ease: 'expo.out' }, .6)
+      .fromTo(tch, { yPercent: 115 }, { yPercent: 0, duration: .9, stagger: .035, ease: 'expo.out' }, .6)
       .fromTo(cuLine, { scaleX: 0 }, { scaleX: 1, duration: .9, ease: 'power2.inOut' }, .5)
       .to(o, { v: 100, duration: .9, ease: 'power2.inOut', onUpdate: function () { cuCount.textContent = String(Math.round(o.v)).padStart(3, '0'); } }, .5)
       .to({}, { duration: .1 });
@@ -777,30 +791,32 @@
       .add(playIntro, 3.75);
   } else if (root.classList.contains('arrive') && curtain) {
     try { sessionStorage.setItem('rk-pre', '1'); } catch (er) {}
-    var oa = { v: 0 };
-    curtainT.textContent = 'RKAAYStudio';
+    var oa = { v: 0 }, ast = { i: -1 };
+    var ach = cuTitle('RKAAYStudio');
     cuCount.textContent = '000';
-    G.set(cuLine, { scaleX: 0 }); G.set(curtainT, { yPercent: 110 });
-    G.set(curtainS, { opacity: 0, scale: .6, rotate: -90 });
+    cuSt.textContent = '';
+    G.set(cuLine, { scaleX: 0 }); G.set(ach, { yPercent: 115 });
+    G.set(curtainS, { opacity: 0, scale: .7, clipPath: 'inset(100% 0 0 0)' });
     G.set([cuMeta, '.cu-count', '.cu-line'], { opacity: 0, y: 10 });
     lenis.stop();
     G.timeline({ onComplete: function () { root.classList.remove('tr-in', 'arrive'); cuReset(); lenis.start(); } })
-      .to(curtainS, { opacity: 1, scale: 1, rotate: 0, duration: 1.1, ease: 'expo.out' }, .15)
+      .to(curtainS, { opacity: 1, scale: 1, clipPath: 'inset(0% 0 0 0)', duration: 1.3, ease: 'expo.out' }, .15)
       .to([cuMeta, '.cu-count', '.cu-line'], { opacity: 1, y: 0, duration: .6, stagger: .06, ease: 'power2.out' }, .3)
-      .to(curtainT, { yPercent: 0, duration: 1, ease: 'expo.out' }, .35)
-      .to(cuLine, { scaleX: 1, duration: 2.2, ease: 'power2.inOut' }, .4)
-      .to(oa, { v: 100, duration: 2.2, ease: 'power2.inOut', onUpdate: function () { cuCount.textContent = String(Math.round(oa.v)).padStart(3, '0'); } }, .4)
-      .to(curtainT, { yPercent: -110, duration: .6, ease: 'power3.in' }, 2.8)
-      .to([curtainS, cuMeta, '.cu-count', '.cu-line'], { opacity: 0, y: -18, duration: .45, ease: 'power2.in', stagger: .03 }, 2.75)
-      .to(cuCols, { yPercent: -101, duration: 1, stagger: { each: .07, from: 'start' }, ease: 'expo.inOut' }, 3.05)
-      .add(playIntro, 3.55);
+      .to(ach, { yPercent: 0, duration: 1.15, stagger: .05, ease: 'expo.out' }, .35)
+      .to(cuLine, { scaleX: 1, duration: 2.4, ease: 'power2.inOut' }, .4)
+      .to(oa, { v: 100, duration: 2.4, ease: 'power2.inOut', onUpdate: function () { cuCount.textContent = String(Math.round(oa.v)).padStart(3, '0'); cuStatusRun(oa.v, ast); } }, .4)
+      .to(curtainS, { scale: 1.12, duration: 1.4, ease: 'sine.inOut', yoyo: true, repeat: 1 }, .9)
+      .to(ach, { yPercent: -115, duration: .6, stagger: { each: .03, from: 'center' }, ease: 'power3.in' }, 2.95)
+      .to([curtainS, cuMeta, '.cu-count', '.cu-line', '.cu-status'], { opacity: 0, y: -18, duration: .45, ease: 'power2.in', stagger: .03 }, 2.9)
+      .to(cuCols, { yPercent: -101, duration: 1.05, stagger: { each: .08, from: 'center' }, ease: 'expo.inOut' }, 3.25)
+      .add(playIntro, 3.8);
   } else if (root.classList.contains('tr-in') && curtain) {
     var t = ''; try { t = sessionStorage.getItem('rk-tr') || ''; sessionStorage.removeItem('rk-tr'); } catch (er) {}
-    curtainT.textContent = t;
+    var ich = cuTitle(t);
     cuCount.textContent = '100';
     G.set(cuLine, { scaleX: 1 });
     G.timeline({ onComplete: function () { root.classList.remove('tr-in'); cuReset(); } })
-      .to(curtainT, { yPercent: -110, duration: .55, ease: 'power3.in' }, .1)
+      .to(ich, { yPercent: -115, duration: .5, stagger: .02, ease: 'power3.in' }, .1)
       .to([curtainS, cuMeta, '.cu-count', '.cu-line'], { opacity: 0, y: -18, duration: .45, ease: 'power2.in', stagger: .03 }, .08)
       .to(cuCols, { yPercent: -101, duration: 1, stagger: { each: .07, from: 'start' }, ease: 'expo.inOut' }, .35)
       .add(playIntro, .85);

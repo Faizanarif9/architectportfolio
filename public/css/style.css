@@ -1158,3 +1158,14 @@ body { font-size: 15.5px; line-height: 1.75; }
 .preloader { display: none !important; }
 .arrive .curtain { animation: cuFail 0s 9s forwards; }
 @keyframes cuFail { to { visibility: hidden; } }
+
+/* loader v3 */
+.cu-glow { position: absolute; left: 50%; top: 42%; width: min(70vw, 760px); aspect-ratio: 1; margin: calc(min(70vw, 760px) / -2) 0 0 calc(min(70vw, 760px) / -2); border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.10), rgba(255,255,255,0)); opacity: 0; pointer-events: none; }
+.arrive .cu-glow { opacity: 1; animation: cuBreath 3.2s ease-in-out infinite; }
+@keyframes cuBreath { 0%, 100% { transform: scale(.82); opacity: .55; } 50% { transform: scale(1.08); opacity: 1; } }
+.cu-status { position: absolute; left: 0; right: 0; top: calc(42% + 74px); height: 1.5em; overflow: hidden; text-align: center; font-size: 11px; letter-spacing: .34em; text-transform: uppercase; color: #9a9a9a; opacity: 0; }
+.arrive .cu-status { opacity: 1; }
+.cu-status > span { display: block; line-height: 1.5em; }
+.curtain__t .ch { display: inline-block; white-space: pre; will-change: transform; }
+.cu-cols i { border-right: 1px solid rgba(255,255,255,.06); }
+@media (prefers-reduced-motion: reduce) { .arrive .cu-glow { animation: none; } }
