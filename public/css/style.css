@@ -64,7 +64,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* split text */
 .motion [data-split]:not(.is-split) { visibility: hidden; }
-.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding: .08em .08em .2em; margin: -.08em -.08em -.2em; }
 .wi { display: inline-block; will-change: transform; }
 
 /* ---------- loaders ---------- */
@@ -141,7 +141,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .menu { position: fixed; inset: 0; z-index: 90; background: var(--bg); color: var(--ink); clip-path: inset(0 0 100% 0); visibility: hidden; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding: calc(var(--header) + 24px) var(--pad) var(--pad); transition: clip-path .9s var(--expo), visibility 0s .9s; }
 .menu-open .menu { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path .9s var(--expo), visibility 0s; }
 .menu__list { grid-column: 1 / span 7; align-self: center; }
-.menu__list a { display: flex; align-items: baseline; gap: 20px; font-family: var(--serif); font-size: clamp(54px, 9vw, 140px); line-height: 1.02; letter-spacing: -.02em; overflow: hidden; }
+.menu__list a { display: flex; align-items: baseline; gap: 20px; font-family: var(--serif); font-size: clamp(54px, 9vw, 140px); line-height: 1.02; letter-spacing: -.02em; overflow: hidden; padding-bottom: .14em; padding-right: .06em; }
 .menu__list a small { font-family: var(--sans); font-size: 12px; letter-spacing: .14em; color: var(--muted); }
 .menu__list a .m-in { display: inline-block; transform: translateY(105%); transition: transform .9s var(--expo); }
 .menu-open .menu__list a .m-in { transform: none; }
