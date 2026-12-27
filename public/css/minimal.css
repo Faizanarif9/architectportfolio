@@ -422,3 +422,17 @@ main > section > .container::before, main > section.container::before { grid-col
 /* practice: fewer lines — one faint rule above each list, none between rows */
 .mn-practice .mn-table li, .mn-practice .mn-table li:last-child { border-top: 0; border-bottom: 0; }
 .mn-practice .mn-table li:first-child { border-top: 1px solid var(--line); padding-top: 18px; }
+
+/* fewer lines site-wide: no rules between list rows, light section rules */
+.timeline li, .timeline li:last-child { border-top: 0; border-bottom: 0; padding: 18px 0; }
+.timeline li:first-child { border-top: 1px solid var(--line); }
+main > section:not(.hero):not(.mn-head):not(.p-head):not(.container) > .container:first-child::before,
+main > section.container:not(.hero)::before { border-top-color: var(--line); }
+.facts { border-top-color: var(--line); }
+.facts div { border-bottom: 0; }
+.rows { border-bottom-color: var(--line); }
+.row { border-top-color: var(--line); }
+.mn-table li, .mn-table li:last-child { border-top-color: transparent; border-bottom-color: transparent; }
+.rows { border-bottom: 0; }
+.row { border-top: 0; border-bottom: 0; }
+.row:first-child { border-top: 1px solid var(--line); }
