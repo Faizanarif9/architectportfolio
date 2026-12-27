@@ -436,3 +436,11 @@ main > section.container:not(.hero)::before { border-top-color: var(--line); }
 .rows { border-bottom: 0; }
 .row { border-top: 0; border-bottom: 0; }
 .row:first-child { border-top: 1px solid var(--line); }
+
+/* inner pages: tighter gap between stacked sections (Experience / Education ...) */
+.section, .section--line { padding-top: clamp(44px, 5vw, 80px); padding-bottom: clamp(44px, 5vw, 80px); }
+main > section.section:not(.hero):not(.mn-head):not(.p-head):not(.container) > .container:first-child::before,
+main > section.section.container:not(.hero)::before { margin-bottom: clamp(24px, 3vw, 44px); }
+.section, .section--line { padding-top: clamp(32px, 3.6vw, 56px); padding-bottom: clamp(32px, 3.6vw, 56px); }
+main > section.section:not(.hero):not(.mn-head):not(.p-head):not(.container) > .container:first-child::before,
+main > section.section.container:not(.hero)::before { margin-bottom: clamp(20px, 2.2vw, 32px); }
