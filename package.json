@@ -5,10 +5,11 @@
   "main": "server.js",
   "scripts": {
     "test": "node --test \"test/*.test.js\"",
-    "build": "npm run build:gl && node build.js",
+    "build": "if esbuild --version >/dev/null 2>&1; then npm run build:site; else echo 'esbuild not installed: using the prebuilt public/ folder'; fi",
     "start": "node server.js",
-    "dev": "npm run build && node server.js",
-    "build:gl": "esbuild src/gl.js --bundle --minify --format=iife --target=es2019 --outfile=public/js/gl.js"
+    "dev": "npm run build:site && node server.js",
+    "build:gl": "esbuild src/gl.js --bundle --minify --format=iife --target=es2019 --outfile=public/js/gl.js",
+    "build:site": "npm run build:gl && node build.js"
   },
   "keywords": [],
   "author": "",
