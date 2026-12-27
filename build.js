@@ -179,7 +179,7 @@ function card(base, p) {
   </a>`;
 }
 function indexRow(base, p) {
-  return `<a class="index__row" href="${base}projects/${p.slug}.html" data-tr="${esc(p.title)}" data-row data-category="${p.category}" data-years="${p.years.join(',')}" data-preview="${smallest(base, p.slug, heroOf(p))}"><span class="index__n">${p.number}</span><span class="index__name">${esc(p.title)}</span><span class="index__cat">${esc(p.categoryLabel)}</span><span class="index__loc">${esc(p.city)}</span><span class="index__yr">${esc(p.year)}</span></a>`;
+  return `<a class="index__row" href="${base}projects/${p.slug}.html" data-tr="${esc(p.title)}" data-row data-category="${p.category}" data-years="${p.years.join(',')}"><span class="index__n">${p.number}</span><span class="index__name">${esc(p.title)}</span><span class="index__cat">${esc(p.categoryLabel)}</span><span class="index__loc">${esc(p.city)}</span><span class="index__yr">${esc(p.year)}</span></a>`;
 }
 function cta(base, withMark) {
   return `<section class="section section--line cta">${withMark ? `<div class="cta__mark" data-mark="${markPaths.join('|')}" aria-hidden="true"></div>` : ''}<div class="container cta__in">
@@ -195,7 +195,7 @@ const SERVICE_IMG = [['tennis-academy', '03'], ['tennis-academy', '08'], ['chang
 function servicesRows(base) {
   return site.services.map((s, i) => {
     const im = SERVICE_IMG[i % SERVICE_IMG.length];
-    return `<li class="row reveal" data-preview="${smallest(base, im[0], im[1])}" data-gl-preview="${src(base, im[0], im[1], mid(im[0], im[1]))}"><span class="row__n">${pad2(i + 1)}</span><h3 class="row__t">${esc(s.title)}</h3><div class="row__d"><p>${esc(s.text)}</p></div></li>`;
+    return `<li class="row reveal"><span class="row__n">${pad2(i + 1)}</span><h3 class="row__t">${esc(s.title)}</h3><div class="row__d"><p>${esc(s.text)}</p></div></li>`;
   }).join('');
 }
 function pjHead(a, b, left, mid, right) {
