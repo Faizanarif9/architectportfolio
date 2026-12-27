@@ -272,7 +272,9 @@
       submit.disabled = true;
       var label = $('span', submit), original = label.textContent;
       label.textContent = 'Sending';
-      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      var post = function (url) { return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); };
+      // Node backend first; static hosting without it answers 404/405, so fall back to the PHP endpoint.
+      post(endpoint).then(function (r) { return (r.status === 404 || r.status === 405) ? post(endpoint + '.php') : r; })
         .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { return { status: r.status, ok: r.ok, body: j }; }); })
         .then(function (res) {
           if (res.ok && res.body && res.body.ok) {
