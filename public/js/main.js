@@ -1036,7 +1036,7 @@
     var g = window.gsap;
     if (g && !instant && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       var items = which === '2' ? v.querySelectorAll('.sp-ix__row, .sp-ix__stage') : v.querySelectorAll('.mn-filter, .mn-card');
-      g.fromTo(items, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: .9, stagger: .06, ease: 'expo.out', clearProps: 'opacity,transform' });
+      g.fromTo(items, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: .9, stagger: .06, ease: 'expo.out', overwrite: 'auto' });
     }
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
     req();
