@@ -564,3 +564,9 @@ main:has(.p-head) > section > .container::before, main:has(.p-head) > section.co
   .mn-bar { flex-wrap: wrap; row-gap: 14px; }
   .sp-ctrl { width: 100%; justify-content: space-between; }
 }
+
+/* practice: tighter vertical rhythm */
+.mn-practice { padding-bottom: calc(var(--mn-sec) * .8); }
+.mn-practice .mn-cols { row-gap: clamp(48px, 5vw, 72px); margin-top: clamp(36px, 4vw, 64px); }
+.mn-practice .mn-table li { padding-bottom: clamp(20px, 1.8vw, 28px); }
+.mn-practice .mn-k { margin-bottom: 20px; }
