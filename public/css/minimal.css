@@ -495,3 +495,10 @@ main:has(.p-head) > section > .container::before, main:has(.p-head) > section.co
 /* services counter: digit window wider than the glyph so tight letter-spacing never clips the right edge */
 .mn-count__d { padding: .06em .09em .06em 0; margin: -.06em -.09em -.06em 0; height: calc(1em + .12em); }
 .mn-count__d i { height: 1em; }
+
+/* form errors in red (the one functional colour on the site) */
+:root { --err: #d92d20; }
+.field .err { color: var(--err); }
+.field.has-error input, .field.has-error select, .field.has-error textarea { border-bottom-style: solid; border-bottom-color: var(--err); }
+.form-status.bad { color: var(--err); border-left: 2px solid var(--err); }
+.form-status.bad a { color: var(--err); }
