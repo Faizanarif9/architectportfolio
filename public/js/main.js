@@ -598,7 +598,15 @@
     G.timeline().to(cuSt, { yPercent: -110, opacity: 0, duration: .22, ease: 'power2.in', onComplete: function () { cuSt.textContent = words[i]; } })
       .fromTo(cuSt, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .45, ease: 'expo.out' });
   }
-  function cuReset() { G.set([curtain, cuCols, cuMeta, curtainT, curtainS, cuLine, cuCount.parentNode, $('.cu-line', curtain)], { clearProps: 'all' }); }
+  var cuPath = $('.cu-curve path', curtain), cuRing = $('.cu-ring circle', curtain), cuRingS = $('.cu-ring', curtain), cuEye = $('.cu-eye', curtain), cuEyeL = $('.cu-eye i', curtain), cuEyeT = $('.cu-eye em', curtain);
+  /* curved sheet: 'up' = black rises from the bottom with a bowed top edge; 'away' = black lifts off the top, its lower edge lagging in the middle */
+  function cuCurve(mode, p) {
+    var bow = 24 * Math.sin(Math.PI * p), y, d;
+    if (mode === 'up') { y = 100 - 100 * p; d = 'M0 100V' + y.toFixed(2) + 'Q50 ' + (y - bow).toFixed(2) + ' 100 ' + y.toFixed(2) + 'V100Z'; }
+    else { y = 100 - 100 * p; d = 'M0 0H100V' + y.toFixed(2) + 'Q50 ' + (y + bow).toFixed(2) + ' 0 ' + y.toFixed(2) + 'Z'; }
+    if (cuPath) cuPath.setAttribute('d', d);
+  }
+  function cuReset() { G.set([curtain, cuCols, cuMeta, curtainT, curtainS, cuLine, cuCount.parentNode, $('.cu-line', curtain), cuRingS, cuEye, cuEyeL, cuEyeT], { clearProps: 'all' }); if (cuRing) G.set(cuRing, { clearProps: 'all' }); if (cuPath) cuPath.setAttribute('d', 'M0 0H100V100H0Z'); }
   doc.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest('a[href]');
@@ -611,16 +619,26 @@
     setMenu(false);
     cuReset();
     var tch = cuTitle(title);
-    var o = { v: 0 };
+    var o = { v: 0 }, cp = { p: 0 };
+    cuCurve('up', 0);
+    cuEyeT.textContent = a.pathname.indexOf('/projects/') > -1 ? 'Project' : 'Entering';
     G.set(curtain, { visibility: 'visible' });
+    G.set(tch, { yPercent: 118 });
+    G.set([cuMeta, '.cu-count', '.cu-line'], { opacity: 0, y: 10 });
+    G.set(curtainS, { opacity: 0, scale: .7 });
+    G.set(cuRingS, { opacity: 1 });
+    G.set(cuEye, { opacity: 1 }); G.set(cuEyeL, { scaleX: 0 }); G.set(cuEyeT, { opacity: 0, y: 8 });
     G.timeline({ onComplete: function () { location.href = a.href; } })
-      .fromTo(cuCols, { yPercent: 101 }, { yPercent: 0, duration: .75, stagger: { each: .06, from: 'start' }, ease: 'power4.inOut' }, 0)
-      .fromTo([cuMeta, '.cu-count', '.cu-line'], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, stagger: .05, ease: 'power2.out' }, .5)
-      .fromTo(curtainS, { opacity: 0, scale: .6, rotate: -90 }, { opacity: 1, scale: 1, rotate: 0, duration: .9, ease: 'expo.out' }, .5)
-      .fromTo(tch, { yPercent: 115 }, { yPercent: 0, duration: .9, stagger: .035, ease: 'expo.out' }, .6)
-      .fromTo(cuLine, { scaleX: 0 }, { scaleX: 1, duration: .9, ease: 'power2.inOut' }, .5)
-      .to(o, { v: 100, duration: .9, ease: 'power2.inOut', onUpdate: function () { cuCount.textContent = String(Math.round(o.v)).padStart(3, '0'); } }, .5)
-      .to({}, { duration: .1 });
+      .to(cp, { p: 1, duration: .95, ease: 'power3.inOut', onUpdate: function () { cuCurve('up', cp.p); } }, 0)
+      .to([cuMeta, '.cu-count', '.cu-line'], { opacity: 1, y: 0, duration: .5, stagger: .05, ease: 'power2.out' }, .55)
+      .to(curtainS, { opacity: 1, scale: 1, duration: .8, ease: 'expo.out' }, .6)
+      .fromTo(cuRing, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.0, ease: 'power2.inOut' }, .6)
+      .to(cuEyeL, { scaleX: 1, duration: .8, ease: 'expo.out' }, .7)
+      .to(cuEyeT, { opacity: 1, y: 0, duration: .6, ease: 'power2.out' }, .8)
+      .to(tch, { yPercent: 0, duration: 1.0, stagger: .04, ease: 'expo.out' }, .7)
+      .fromTo(cuLine, { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: 'power2.inOut' }, .6)
+      .to(o, { v: 100, duration: 1.0, ease: 'power2.inOut', onUpdate: function () { cuCount.textContent = String(Math.round(o.v)).padStart(3, '0'); } }, .6)
+      .to({}, { duration: .15 });
   });
   window.addEventListener('pageshow', function (e) {
     if (e.persisted) {
@@ -849,14 +867,17 @@
       .add(playIntro, 3.8);
   } else if (root.classList.contains('tr-in') && curtain) {
     var t = ''; try { t = sessionStorage.getItem('rk-tr') || ''; sessionStorage.removeItem('rk-tr'); } catch (er) {}
-    var ich = cuTitle(t);
+    var ich = cuTitle(t), ci = { p: 0 };
     cuCount.textContent = '100';
+    cuCurve('away', 0);
     G.set(cuLine, { scaleX: 1 });
+    G.set(cuRing, { strokeDashoffset: 0 });
+    cuEyeT.textContent = 'Entering';
     G.timeline({ onComplete: function () { root.classList.remove('tr-in'); cuReset(); } })
-      .to(ich, { yPercent: -115, duration: .5, stagger: .02, ease: 'power3.in' }, .1)
-      .to([curtainS, cuMeta, '.cu-count', '.cu-line'], { opacity: 0, y: -18, duration: .45, ease: 'power2.in', stagger: .03 }, .08)
-      .to(cuCols, { yPercent: -101, duration: 1, stagger: { each: .07, from: 'start' }, ease: 'expo.inOut' }, .35)
-      .add(playIntro, .85);
+      .to(ich, { yPercent: -118, duration: .55, stagger: .025, ease: 'power3.in' }, .1)
+      .to([curtainS, cuRingS, cuEye, cuMeta, '.cu-count', '.cu-line'], { opacity: 0, y: -18, duration: .45, ease: 'power2.in', stagger: .03 }, .08)
+      .to(ci, { p: 1, duration: 1.05, ease: 'power3.inOut', onUpdate: function () { cuCurve('away', ci.p); } }, .45)
+      .add(playIntro, .95);
   } else {
     playIntro();
   }

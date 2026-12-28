@@ -1194,3 +1194,24 @@ body { font-size: 15.5px; line-height: 1.75; }
 .arrive.ld-draft .dl { animation: dlFail 0s 10s forwards; }
 @keyframes dlFail { to { visibility: hidden; } }
 @media (max-width: 760px) { .dl__meta--r, .dl__meta em { display: none; } .dl__art { width: 94vw; } .dl__name { letter-spacing: .4em; } .dl__name .ch { margin-right: -.4em; } }
+
+/* ---- loader v5: page transition = curved sheet + progress ring + serif title ---- */
+.cu-curve { position: absolute; inset: -2px; width: calc(100% + 4px); height: calc(100% + 4px); display: block; }
+.cu-curve path { fill: #0c0c0c; }
+.cu-cols, .cu-glow { display: none; }
+.arrive:not(.ld-draft) .cu-cols { display: grid; }
+.arrive:not(.ld-draft) .cu-glow { display: block; }
+.arrive:not(.ld-draft) .cu-curve { display: none; }
+.cu-ring { position: absolute; left: 50%; top: 42%; width: 120px; height: 120px; margin: -60px 0 0 -60px; opacity: 0; transform: rotate(-90deg); overflow: visible; }
+.cu-ring circle { fill: none; stroke: #fff; stroke-width: .6; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .85; }
+.tr-in .cu-ring { opacity: 1; }
+.arrive:not(.ld-draft) .cu-ring { display: none; }
+.cu-eye { position: absolute; left: var(--pad); bottom: calc(var(--pad) * 1.5 + clamp(56px, 10.4vw, 188px) + 34px); display: flex; align-items: center; gap: 16px; font-size: 11px; letter-spacing: .34em; text-transform: uppercase; color: #9a9a9a; opacity: 0; }
+.cu-eye i { display: block; width: 64px; height: 1px; background: rgba(255,255,255,.4); transform-origin: left; }
+.cu-eye em { font-style: normal; }
+.tr-in .cu-eye { opacity: 1; }
+.arrive:not(.ld-draft) .cu-eye { display: none; }
+.cu-clip { font-size: clamp(56px, 10.4vw, 188px); padding: .06em 0 .34em; margin-bottom: calc(-.34em + 5px); }
+.curtain__t { font-family: var(--serif); font-weight: 400; letter-spacing: -.02em; line-height: 1.02; font-size: 1em; }
+.cu-mark { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+@media (max-width: 760px) { .cu-ring { width: 96px; height: 96px; margin: -48px 0 0 -48px; } .cu-eye { bottom: calc(var(--pad) * 1.5 + 56px + 30px); } }
