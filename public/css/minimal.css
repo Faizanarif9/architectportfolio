@@ -466,3 +466,28 @@ main > section.section.container:not(.hero)::before { margin-bottom: clamp(20px,
 .contact-grid { padding-bottom: clamp(16px, 2vw, 28px); }
 .map--card { margin-top: 0; border-top: 0; }
 .map__info { padding-top: 0; }
+
+/* ===== mobile round: filter tabs, footer, project page lines ===== */
+/* project inner pages: fewer lines (list rows, fact rules, section rules) */
+.defs { border-top: 0; margin-top: 20px; }
+.defs div { border-bottom: 0; padding: 11px 0; }
+.facts { border-top: 0; }
+main:has(.p-head) > section > .container::before, main:has(.p-head) > section.container::before { border-top-color: transparent; }
+.p-block { border-top: 0; }
+
+@media (max-width: 760px) {
+  /* tabs: one swipeable row, underline stays on the bottom rule */
+  .mn-filter { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; gap: 0 24px; margin-left: calc(var(--pad) * -1); margin-right: calc(var(--pad) * -1); padding: 0 var(--pad) 14px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .mn-filter::-webkit-scrollbar { display: none; }
+  .mn-filter button { flex: 0 0 auto; white-space: nowrap; padding: 8px 0; }
+  .mn-filter button::after { bottom: -14px; }
+
+  /* footer: logo and studio full width, Contact + Explore side by side */
+  .footer-grid { gap: 28px 20px; }
+  .footer-grid > div:nth-child(1), .footer-grid > div:nth-child(2) { grid-column: 1 / -1; }
+  .footer-grid > div:nth-child(3), .footer-grid > div:nth-child(4) { grid-column: span 6; min-width: 0; }
+  .footer-grid h3 { margin-bottom: 12px; }
+  .footer-grid a, .footer-grid p { overflow-wrap: anywhere; }
+  .site-footer { padding-top: 40px; }
+  .footer-base { margin-top: 32px; }
+}

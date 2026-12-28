@@ -1226,3 +1226,11 @@ body { font-size: var(--fs-md); line-height: 1.75; }
 
 /* no ring around the loader logo */
 .cu-ring { display: none !important; }
+
+/* transition loader on phones: smaller title, eyebrow moved to the top so a wrapped title can't cover it */
+@media (max-width: 760px) {
+  .cu-clip { font-size: clamp(34px, 10.4vw, 48px); }
+  .cu-eye { bottom: auto; top: calc(var(--header) + 12px); }
+}
+.curtain__t .cw { display: inline-block; white-space: nowrap; }
+.curtain__t .ch { white-space: normal; }

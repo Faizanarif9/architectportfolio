@@ -586,7 +586,12 @@
   var cuCols = $$('.cu-cols i', curtain), cuMeta = $$('.cu-meta', curtain), cuLine = $('.cu-line i', curtain), cuCount = $('.cu-count b', curtain);
   function cuTitle(txt) {
     curtainT.textContent = '';
-    String(txt).split('').forEach(function (ch) { var s = doc.createElement('span'); s.className = 'ch'; s.textContent = ch; curtainT.appendChild(s); });
+    String(txt).split(' ').forEach(function (word, wi, all) {
+      var w = doc.createElement('span'); w.className = 'cw';
+      word.split('').forEach(function (ch) { var s = doc.createElement('span'); s.className = 'ch'; s.textContent = ch; w.appendChild(s); });
+      curtainT.appendChild(w);
+      if (wi < all.length - 1) curtainT.appendChild(doc.createTextNode(' '));
+    });
     return $$('.ch', curtainT);
   }
   var cuSt = $('.cu-status > span', curtain);
