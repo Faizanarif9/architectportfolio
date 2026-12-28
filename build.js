@@ -338,12 +338,36 @@ function home() {
   </div>
 </div></section>
 
-<section class="mn-projects" id="work">
+<section class="mn-projects" id="work" data-sp>
   <div class="container" data-filters>
-    <div class="mn-bar"><p class="mn-label reveal">Selected projects</p><a class="mn-link reveal" href="projects.html" data-tr="Projects">All projects <span aria-hidden="true">&rarr;</span></a></div>
-    ${mnFilters()}
-    <div class="mn-grid mn-tall">${projects.map((p, i) => mnCard('', p, i)).join('')}</div>
-    <p class="empty" data-empty hidden>No projects match this filter.</p>
+    <div class="mn-bar"><p class="mn-label reveal">Selected projects</p>
+      <div class="sp-ctrl reveal">
+        <a class="mn-link" href="projects.html" data-tr="Projects">All projects <span aria-hidden="true">&rarr;</span></a>
+        <div class="sp-tabs" role="tablist" aria-label="Project layout">
+          <button type="button" role="tab" id="sp-t1" aria-controls="sp-v1" aria-selected="true" data-sp-tab="1" aria-label="Layout 1: columns">1</button>
+          <button type="button" role="tab" id="sp-t2" aria-controls="sp-v2" aria-selected="false" tabindex="-1" data-sp-tab="2" aria-label="Layout 2: index">2</button>
+        </div>
+      </div>
+    </div>
+    <div class="sp-view" id="sp-v1" role="tabpanel" aria-labelledby="sp-t1" data-sp-view="1">
+      ${mnFilters()}
+      <div class="mn-grid mn-tall">${projects.map((p, i) => mnCard('', p, i)).join('')}</div>
+      <p class="empty" data-empty hidden>No projects match this filter.</p>
+    </div>
+    <div class="sp-view" id="sp-v2" role="tabpanel" aria-labelledby="sp-t2" data-sp-view="2" hidden>
+      <div class="sp-ix">
+        <a class="sp-ix__stage" href="projects/${projects[0].slug}.html" data-tr="${esc(projects[0].title)}" data-cursor="View" data-sp-stage aria-label="Open the selected project">
+          <span class="sp-ix__frame">${projects.map((p, i) => `<span class="sp-ix__img${i === 0 ? ' is-on' : ''}" data-i="${i}">${img('', p.slug, heroOf(p), { alt: '', sizes: '(min-width: 900px) 40vw, 0px' })}</span>`).join('')}</span>
+          <span class="sp-ix__cap"><span><b data-sp-n>01</b> / ${pad2(projects.length)}</span><span data-sp-c>${esc(projects[0].categoryLabel)}</span></span>
+        </a>
+        <ol class="sp-ix__list">${projects.map((p, i) => `<li><a class="sp-ix__row${i === 0 ? ' is-on' : ''}" href="projects/${p.slug}.html" data-tr="${esc(p.title)}" data-cursor="View" data-i="${i}" data-c="${esc(p.categoryLabel)}">
+          <span class="sp-ix__n">${p.number}</span>
+          <span class="sp-ix__th">${img('', p.slug, heroOf(p), { alt: '', sizes: '88px' })}</span>
+          <span class="sp-ix__t">${esc(p.title)}</span>
+          <span class="sp-ix__m"><span>${esc(p.city)}</span><span>${esc(p.year)}</span></span>
+          <span class="sp-ix__go" aria-hidden="true">&rarr;</span></a></li>`).join('')}</ol>
+      </div>
+    </div>
   </div>
 </section>
 

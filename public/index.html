@@ -10,9 +10,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/poppins-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=my70vt7m">
-<link rel="stylesheet" href="css/minimal.css?v=my70vt7m">
-<script src="js/boot.js?v=my70vt7m"></script>
+<link rel="stylesheet" href="css/style.css?v=my713bhu">
+<link rel="stylesheet" href="css/minimal.css?v=my713bhu">
+<script src="js/boot.js?v=my713bhu"></script>
 </head>
 <body class="is-home">
 <a class="skip" href="#main">Skip to content</a>
@@ -113,11 +113,20 @@
   </div>
 </div></section>
 
-<section class="mn-projects" id="work">
+<section class="mn-projects" id="work" data-sp>
   <div class="container" data-filters>
-    <div class="mn-bar"><p class="mn-label reveal">Selected projects</p><a class="mn-link reveal" href="projects.html" data-tr="Projects">All projects <span aria-hidden="true">&rarr;</span></a></div>
-    <div class="mn-filter reveal" role="group" aria-label="Filter by category"><button type="button" data-cat="all" aria-pressed="true">All (06)</button><button type="button" data-cat="sports" aria-pressed="false">Sports &amp; Public</button><button type="button" data-cat="residential" aria-pressed="false">Residential</button><button type="button" data-cat="pavilion" aria-pressed="false">Pavilion &amp; Structures</button><button type="button" data-cat="commercial" aria-pressed="false">Commercial</button><button type="button" data-cat="technical" aria-pressed="false">Technical</button></div>
-    <div class="mn-grid mn-tall"><a class="mn-card pj-thumb reveal" data-zig="0" href="projects/tennis-academy.html" data-tr="Tennis Academy" data-cursor="View" data-card data-row data-category="sports" data-years="2022">
+    <div class="mn-bar"><p class="mn-label reveal">Selected projects</p>
+      <div class="sp-ctrl reveal">
+        <a class="mn-link" href="projects.html" data-tr="Projects">All projects <span aria-hidden="true">&rarr;</span></a>
+        <div class="sp-tabs" role="tablist" aria-label="Project layout">
+          <button type="button" role="tab" id="sp-t1" aria-controls="sp-v1" aria-selected="true" data-sp-tab="1" aria-label="Layout 1: columns">1</button>
+          <button type="button" role="tab" id="sp-t2" aria-controls="sp-v2" aria-selected="false" tabindex="-1" data-sp-tab="2" aria-label="Layout 2: index">2</button>
+        </div>
+      </div>
+    </div>
+    <div class="sp-view" id="sp-v1" role="tabpanel" aria-labelledby="sp-t1" data-sp-view="1">
+      <div class="mn-filter reveal" role="group" aria-label="Filter by category"><button type="button" data-cat="all" aria-pressed="true">All (06)</button><button type="button" data-cat="sports" aria-pressed="false">Sports &amp; Public</button><button type="button" data-cat="residential" aria-pressed="false">Residential</button><button type="button" data-cat="pavilion" aria-pressed="false">Pavilion &amp; Structures</button><button type="button" data-cat="commercial" aria-pressed="false">Commercial</button><button type="button" data-cat="technical" aria-pressed="false">Technical</button></div>
+      <div class="mn-grid mn-tall"><a class="mn-card pj-thumb reveal" data-zig="0" href="projects/tennis-academy.html" data-tr="Tennis Academy" data-cursor="View" data-card data-row data-category="sports" data-years="2022">
   <span class="pj-thumb__img"><img src="img/tennis-academy/01-1600.webp" srcset="img/tennis-academy/01-800.webp 800w, img/tennis-academy/01-1600.webp 1600w, img/tennis-academy/01-2400.webp 2400w" sizes="(min-width: 1100px) 56vw, 100vw" width="3840" height="2160" alt="Ground-level view across the tennis courts towards the covered stands" loading="lazy" decoding="async"></span>
   <span class="mn-card__cap"><span class="mn-card__n">01.</span><span class="mn-card__t">Tennis Academy</span><span class="mn-card__m">Noida &middot; 2022</span></span>
 </a><a class="mn-card pj-thumb reveal" data-zig="1" href="projects/chang-ghar.html" data-tr="Chang Ghar" data-cursor="View" data-card data-row data-category="residential" data-years="2023">
@@ -136,7 +145,47 @@
   <span class="pj-thumb__img"><img src="img/working-drawings/d03-1800.webp" srcset="img/working-drawings/d03-900.webp 900w, img/working-drawings/d03-1800.webp 1800w, img/working-drawings/d03-2400.webp 2400w" sizes="(min-width: 1100px) 56vw, 100vw" width="2420" height="1670" alt="Working Drawings: BHUTANI Infra mixed-use staircase details, Noida: stair section" loading="lazy" decoding="async"></span>
   <span class="mn-card__cap"><span class="mn-card__n">06.</span><span class="mn-card__t">Working Drawings</span><span class="mn-card__m">Noida, Tingkhong, Nagaon &middot; 2020–2023</span></span>
 </a></div>
-    <p class="empty" data-empty hidden>No projects match this filter.</p>
+      <p class="empty" data-empty hidden>No projects match this filter.</p>
+    </div>
+    <div class="sp-view" id="sp-v2" role="tabpanel" aria-labelledby="sp-t2" data-sp-view="2" hidden>
+      <div class="sp-ix">
+        <a class="sp-ix__stage" href="projects/tennis-academy.html" data-tr="Tennis Academy" data-cursor="View" data-sp-stage aria-label="Open the selected project">
+          <span class="sp-ix__frame"><span class="sp-ix__img is-on" data-i="0"><img src="img/tennis-academy/01-1600.webp" srcset="img/tennis-academy/01-800.webp 800w, img/tennis-academy/01-1600.webp 1600w, img/tennis-academy/01-2400.webp 2400w" sizes="(min-width: 900px) 40vw, 0px" width="3840" height="2160" alt="" loading="lazy" decoding="async"></span><span class="sp-ix__img" data-i="1"><img src="img/chang-ghar/01-1600.webp" srcset="img/chang-ghar/01-800.webp 800w, img/chang-ghar/01-1600.webp 1600w, img/chang-ghar/01-2400.webp 2400w" sizes="(min-width: 900px) 40vw, 0px" width="3840" height="2160" alt="" loading="lazy" decoding="async"></span><span class="sp-ix__img" data-i="2"><img src="img/tensile-fabric/01-1600.webp" srcset="img/tensile-fabric/01-800.webp 800w, img/tensile-fabric/01-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 0px" width="1920" height="1080" alt="" loading="lazy" decoding="async"></span><span class="sp-ix__img" data-i="3"><img src="img/hatigaon-residence/01-1600.webp" srcset="img/hatigaon-residence/01-800.webp 800w, img/hatigaon-residence/01-1600.webp 1600w, img/hatigaon-residence/01-2400.webp 2400w" sizes="(min-width: 900px) 40vw, 0px" width="2505" height="1313" alt="" loading="lazy" decoding="async"></span><span class="sp-ix__img" data-i="4"><img src="img/house-of-cigarettes/01-1600.webp" srcset="img/house-of-cigarettes/01-800.webp 800w, img/house-of-cigarettes/01-1600.webp 1600w, img/house-of-cigarettes/01-2400.webp 2400w" sizes="(min-width: 900px) 40vw, 0px" width="4661" height="2622" alt="" loading="lazy" decoding="async"></span><span class="sp-ix__img" data-i="5"><img src="img/working-drawings/d03-1800.webp" srcset="img/working-drawings/d03-900.webp 900w, img/working-drawings/d03-1800.webp 1800w, img/working-drawings/d03-2400.webp 2400w" sizes="(min-width: 900px) 40vw, 0px" width="2420" height="1670" alt="" loading="lazy" decoding="async"></span></span>
+          <span class="sp-ix__cap"><span><b data-sp-n>01</b> / 06</span><span data-sp-c>Sports &amp; Public</span></span>
+        </a>
+        <ol class="sp-ix__list"><li><a class="sp-ix__row is-on" href="projects/tennis-academy.html" data-tr="Tennis Academy" data-cursor="View" data-i="0" data-c="Sports &amp; Public">
+          <span class="sp-ix__n">01</span>
+          <span class="sp-ix__th"><img src="img/tennis-academy/01-1600.webp" srcset="img/tennis-academy/01-800.webp 800w, img/tennis-academy/01-1600.webp 1600w, img/tennis-academy/01-2400.webp 2400w" sizes="88px" width="3840" height="2160" alt="" loading="lazy" decoding="async"></span>
+          <span class="sp-ix__t">Tennis Academy</span>
+          <span class="sp-ix__m"><span>Noida</span><span>2022</span></span>
+          <span class="sp-ix__go" aria-hidden="true">&rarr;</span></a></li><li><a class="sp-ix__row" href="projects/chang-ghar.html" data-tr="Chang Ghar" data-cursor="View" data-i="1" data-c="Residential">
+          <span class="sp-ix__n">02</span>
+          <span class="sp-ix__th"><img src="img/chang-ghar/01-1600.webp" srcset="img/chang-ghar/01-800.webp 800w, img/chang-ghar/01-1600.webp 1600w, img/chang-ghar/01-2400.webp 2400w" sizes="88px" width="3840" height="2160" alt="" loading="lazy" decoding="async"></span>
+          <span class="sp-ix__t">Chang Ghar</span>
+          <span class="sp-ix__m"><span>Assam</span><span>2023</span></span>
+          <span class="sp-ix__go" aria-hidden="true">&rarr;</span></a></li><li><a class="sp-ix__row" href="projects/tensile-fabric.html" data-tr="Tensile Fabric Pavilion" data-cursor="View" data-i="2" data-c="Pavilion &amp; Structures">
+          <span class="sp-ix__n">03</span>
+          <span class="sp-ix__th"><img src="img/tensile-fabric/01-1600.webp" srcset="img/tensile-fabric/01-800.webp 800w, img/tensile-fabric/01-1600.webp 1600w" sizes="88px" width="1920" height="1080" alt="" loading="lazy" decoding="async"></span>
+          <span class="sp-ix__t">Tensile Fabric Pavilion</span>
+          <span class="sp-ix__m"><span>Greater Noida</span><span>2020</span></span>
+          <span class="sp-ix__go" aria-hidden="true">&rarr;</span></a></li><li><a class="sp-ix__row" href="projects/hatigaon-residence.html" data-tr="Hatigaon Residence" data-cursor="View" data-i="3" data-c="Residential">
+          <span class="sp-ix__n">04</span>
+          <span class="sp-ix__th"><img src="img/hatigaon-residence/01-1600.webp" srcset="img/hatigaon-residence/01-800.webp 800w, img/hatigaon-residence/01-1600.webp 1600w, img/hatigaon-residence/01-2400.webp 2400w" sizes="88px" width="2505" height="1313" alt="" loading="lazy" decoding="async"></span>
+          <span class="sp-ix__t">Hatigaon Residence</span>
+          <span class="sp-ix__m"><span>Guwahati</span><span>2023</span></span>
+          <span class="sp-ix__go" aria-hidden="true">&rarr;</span></a></li><li><a class="sp-ix__row" href="projects/house-of-cigarettes.html" data-tr="House of Cigarettes" data-cursor="View" data-i="4" data-c="Commercial">
+          <span class="sp-ix__n">05</span>
+          <span class="sp-ix__th"><img src="img/house-of-cigarettes/01-1600.webp" srcset="img/house-of-cigarettes/01-800.webp 800w, img/house-of-cigarettes/01-1600.webp 1600w, img/house-of-cigarettes/01-2400.webp 2400w" sizes="88px" width="4661" height="2622" alt="" loading="lazy" decoding="async"></span>
+          <span class="sp-ix__t">House of Cigarettes</span>
+          <span class="sp-ix__m"><span>Imphal</span><span>2023</span></span>
+          <span class="sp-ix__go" aria-hidden="true">&rarr;</span></a></li><li><a class="sp-ix__row" href="projects/working-drawings.html" data-tr="Working Drawings" data-cursor="View" data-i="5" data-c="Technical">
+          <span class="sp-ix__n">06</span>
+          <span class="sp-ix__th"><img src="img/working-drawings/d03-1800.webp" srcset="img/working-drawings/d03-900.webp 900w, img/working-drawings/d03-1800.webp 1800w, img/working-drawings/d03-2400.webp 2400w" sizes="88px" width="2420" height="1670" alt="" loading="lazy" decoding="async"></span>
+          <span class="sp-ix__t">Working Drawings</span>
+          <span class="sp-ix__m"><span>Noida, Tingkhong, Nagaon</span><span>2020–2023</span></span>
+          <span class="sp-ix__go" aria-hidden="true">&rarr;</span></a></li></ol>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -190,7 +239,7 @@
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/gl.js?v=my70vt7m" defer></script>
-<script src="js/main.js?v=my70vt7m" defer></script>
+<script src="js/gl.js?v=my713bhu" defer></script>
+<script src="js/main.js?v=my713bhu" defer></script>
 </body>
 </html>
