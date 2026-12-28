@@ -573,3 +573,6 @@ main:has(.p-head) > section > .container::before, main:has(.p-head) > section.co
 
 /* services counter: a little air between the two digits */
 .mn-count__d + .mn-count__d { margin-left: .06em; }
+
+/* services counter: clip only vertically (for the rolling digits), never at the sides */
+.mn-count__d { overflow: visible; contain: none; clip-path: inset(0 -.6em 0 -.6em); }
