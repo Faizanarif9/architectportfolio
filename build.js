@@ -95,8 +95,8 @@ function page({ file, base = '', title, description, active = '', body, home = f
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
-<link rel="preload" href="${base}fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${base}fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${base}fonts/poppins-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${base}fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}css/style.css?v=${BUILD_V}">
 <link rel="stylesheet" href="${base}css/minimal.css?v=${BUILD_V}">
 <script src="${base}js/boot.js?v=${BUILD_V}"></script>

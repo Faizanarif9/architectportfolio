@@ -30,6 +30,7 @@
   "devDependencies": {
     "@fontsource/instrument-serif": "^5.3.1",
     "@fontsource/inter": "^5.3.1",
+    "@fontsource/poppins": "^6.0.0",
     "esbuild": "^0.28.2"
   },
   "private": true,
