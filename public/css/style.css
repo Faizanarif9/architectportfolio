@@ -1223,3 +1223,6 @@ body { font-size: var(--fs-md); line-height: 1.75; }
 .curtain__t { font-family: var(--serif); font-weight: 400; letter-spacing: -.02em; line-height: 1.02; font-size: 1em; }
 .cu-mark { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
 @media (max-width: 760px) { .cu-ring { width: 96px; height: 96px; margin: -48px 0 0 -48px; } .cu-eye { bottom: calc(var(--pad) * 1.5 + 56px + 30px); } }
+
+/* no ring around the loader logo */
+.cu-ring { display: none !important; }
