@@ -32,8 +32,8 @@ $type  = $clean($b['projectType'] ?? '', 40);
 $msg   = $clean($b['message'] ?? '', 4000);
 
 if (mb_strlen($name) < 2) out(400, ['error' => 'Please enter your name.']);
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) out(400, ['error' => 'Please enter a valid email address.']);
-if ($phone !== '' && !preg_match('/^[0-9+()\-.\s]{6,30}$/', $phone)) out(400, ['error' => 'Please enter a valid phone number.']);
+if (!filter_var($email, FILTER_VALIDATE_EMAIL) || !preg_match('/\.[A-Za-z]{2,}$/', $email)) out(400, ['error' => 'Please enter a valid email address.']);
+if ($phone !== '' && (!preg_match('/^\+?[0-9()\-.\s]+$/', $phone) || strlen(preg_replace('/\D/', '', $phone)) < 7 || strlen(preg_replace('/\D/', '', $phone)) > 15)) out(400, ['error' => 'Please enter a valid phone number.']);
 if ($type !== '' && !in_array($type, TYPES, true)) out(400, ['error' => 'Please choose a project type from the list.']);
 if (mb_strlen($msg) < 10) out(400, ['error' => 'Please tell us a little about your project.']);
 

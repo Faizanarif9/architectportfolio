@@ -235,7 +235,16 @@
     var submit = $('button[type="submit"]', form);
     var rules = {
       name: function (v) { return v.trim().length >= 2 ? '' : 'Please enter your name.'; },
-      email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Please enter a valid email address.'; },
+      email: function (v) {
+        v = v.trim();
+        return /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}$/.test(v) && v.indexOf('..') < 0 && v.length <= 120 ? '' : 'Please enter a valid email address, like name@example.com.';
+      },
+      phone: function (v) {
+        v = v.trim();
+        if (!v) return '';
+        var digits = v.replace(/\D/g, '').length;
+        return /^\+?[0-9()\-.\s]+$/.test(v) && digits >= 7 && digits <= 15 ? '' : 'Please enter a valid phone number (7 to 15 digits, for example +91 98765 43210).';
+      },
       message: function (v) { return v.trim().length >= 10 ? '' : 'Please tell us a little about your project (at least 10 characters).'; }
     };
     var check = function (name) {
@@ -247,6 +256,12 @@
       return !msg;
     };
     Object.keys(rules).forEach(function (n) { form.elements[n].addEventListener('blur', function () { check(n); }); });
+    form.elements.phone.addEventListener('input', function () {
+      var c = this.value.replace(/[^0-9+()\-.\s]/g, '');
+      if (c !== this.value) this.value = c;
+      if (this.closest('.field').classList.contains('has-error')) check('phone');
+    });
+    form.elements.email.addEventListener('input', function () { if (this.closest('.field').classList.contains('has-error')) check('email'); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       status.className = 'form-status'; status.textContent = '';

@@ -10,9 +10,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/poppins-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=my6zqjsn">
-<link rel="stylesheet" href="css/minimal.css?v=my6zqjsn">
-<script src="js/boot.js?v=my6zqjsn"></script>
+<link rel="stylesheet" href="css/style.css?v=my70575m">
+<link rel="stylesheet" href="css/minimal.css?v=my70575m">
+<script src="js/boot.js?v=my70575m"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -70,10 +70,10 @@
   <form class="contact-form reveal" id="contact-form" data-api="" data-mailto="ar.rahulkalita98@gmail.com" data-w3f="cb2ce2f6-ea69-4c22-a941-5a17d5c08684" novalidate>
     <div class="two">
       <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required><p class="err" role="alert"></p></div>
-      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required><p class="err" role="alert"></p></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required><p class="err" role="alert"></p></div>
     </div>
     <div class="two">
-      <div class="field"><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+91 98765 43210"><p class="err" role="alert"></p></div>
       <div class="field"><label for="f-type">Project type</label><select id="f-type" name="projectType">
         <option>Residential</option><option>Commercial</option><option>Sports and public</option><option>Pavilion or structure</option><option>Working drawings</option><option>Other</option></select></div>
     </div>
@@ -111,6 +111,6 @@
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/main.js?v=my6zqjsn" defer></script>
+<script src="js/main.js?v=my70575m" defer></script>
 </body>
 </html>
