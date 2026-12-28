@@ -461,3 +461,8 @@ main > section.section.container:not(.hero)::before { margin-bottom: clamp(20px,
 .map--card.is-live .map__grid { visibility: hidden; }
 .map--card iframe { filter: grayscale(1) contrast(1.08) brightness(1.04); }
 @media (max-width: 760px) { .map--card iframe { grid-column: auto; } }
+
+/* contact map: tighter spacing, no rule above */
+.contact-grid { padding-bottom: clamp(16px, 2vw, 28px); }
+.map--card { margin-top: 0; border-top: 0; }
+.map__info { padding-top: 0; }
