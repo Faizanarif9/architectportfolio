@@ -984,6 +984,9 @@
   var rows = [].slice.call(root.querySelectorAll('.sp-ix__row'));
   var stage = root.querySelector('[data-sp-stage]');
   var nEl = root.querySelector('[data-sp-n]'), cEl = root.querySelector('[data-sp-c]');
+  var frame = root.querySelector('.sp-ix__frame');
+  var hdr = document.querySelector('.site-header');
+  var small = window.matchMedia('(max-width: 900px)'), tick = false;
   var cur = 0, shown = '1';
 
   function activate(i) {
@@ -991,6 +994,7 @@
     cur = i;
     imgs.forEach(function (im, k) { im.classList.toggle('is-on', k === i); });
     rows.forEach(function (r, k) { r.classList.toggle('is-on', k === i); });
+    if (frame) frame.style.setProperty('--p', ((i + 1) / rows.length).toFixed(4));
     if (nEl) nEl.textContent = String(i + 1).padStart(2, '0');
     if (cEl) cEl.textContent = rows[i].getAttribute('data-c') || '';
     if (stage) { stage.setAttribute('href', rows[i].getAttribute('href')); stage.setAttribute('data-tr', rows[i].getAttribute('data-tr')); }
@@ -999,6 +1003,25 @@
     r.addEventListener('mouseenter', function () { activate(i); });
     r.addEventListener('focus', function () { activate(i); });
   });
+
+  /* phones: the row crossing a band under the sticky picture becomes the active one */
+  function spy() {
+    tick = false;
+    if (!small.matches || shown !== '2' || !stage) return;
+    var top = Math.round(Math.max(0, hdr ? hdr.getBoundingClientRect().bottom : 0)) + 8;
+    stage.parentNode.style.setProperty('--sp-top', top + 'px');
+    var st = stage.getBoundingClientRect();
+    if (st.top > top + 2) { activate(0); return; }
+    var vh = window.innerHeight, target = st.bottom + (vh - st.bottom) * .28, best = 0, bd = 1e9;
+    rows.forEach(function (r, k) {
+      var b = r.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - target);
+      if (d < bd) { bd = d; best = k; }
+    });
+    activate(best);
+  }
+  function req() { if (!tick) { tick = true; requestAnimationFrame(spy); } clearTimeout(req.t); req.t = setTimeout(function () { tick = true; requestAnimationFrame(spy); }, 800); }
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req);
 
   function show(which, instant) {
     if (which === shown) return;
@@ -1016,6 +1039,7 @@
       g.fromTo(items, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: .9, stagger: .06, ease: 'expo.out', clearProps: 'opacity,transform' });
     }
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    req();
   }
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { show(t.getAttribute('data-sp-tab')); });
