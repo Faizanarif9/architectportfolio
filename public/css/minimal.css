@@ -491,3 +491,7 @@ main:has(.p-head) > section > .container::before, main:has(.p-head) > section.co
   .site-footer { padding-top: 40px; }
   .footer-base { margin-top: 32px; }
 }
+
+/* services counter: digit window wider than the glyph so tight letter-spacing never clips the right edge */
+.mn-count__d { padding: .06em .09em .06em 0; margin: -.06em -.09em -.06em 0; height: calc(1em + .12em); }
+.mn-count__d i { height: 1em; }
