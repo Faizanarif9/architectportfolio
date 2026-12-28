@@ -456,3 +456,8 @@ main > section.section.container:not(.hero)::before { margin-bottom: clamp(20px,
 .wide-img { width: 100%; max-width: 100%; }
 
 .hero__bar, .hero__bar * { white-space: nowrap; }
+
+/* contact: live map shown by default, grey */
+.map--card.is-live .map__grid { visibility: hidden; }
+.map--card iframe { filter: grayscale(1) contrast(1.08) brightness(1.04); }
+@media (max-width: 760px) { .map--card iframe { grid-column: auto; } }

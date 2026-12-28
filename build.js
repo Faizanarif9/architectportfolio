@@ -568,10 +568,11 @@ ${mnHead('Contact', 'Get in touch', 'Tell us about your site, your brief and you
     <section class="reveal"><h2>Email</h2><p><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p></section>
   </aside>
 </div></section>
-<div class="container"><div class="map map--card reveal" data-map="${map}">
+<div class="container"><div class="map map--card is-live reveal" data-map="${map}">
   <div class="map__grid" aria-hidden="true"><span class="map__pin"></span></div>
+  <iframe class="map__frame" title="Map showing the studio location in Guwahati" src="${map}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
   <div class="map__info"><p class="mn-k">Studio</p><p class="map__addr">${site.address.map(esc).join('<br>')}</p>
-    <div class="map__act"><a class="mn-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}" target="_blank" rel="noopener">Open in Maps <span aria-hidden="true">&rarr;</span></a><button class="mn-link map__load" type="button">Show map</button></div></div>
+    <div class="map__act"><a class="mn-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}" target="_blank" rel="noopener">Open in Maps <span aria-hidden="true">&rarr;</span></a></div></div>
 </div></div>
 <div class="spacer"></div>`;
   page({
