@@ -791,6 +791,41 @@
       .to('.pl-center, .pl-tick, .pl-meta, .pl-count, .pl-bar, .pl-grid', { opacity: 0, y: -26, duration: .7, ease: 'power3.in', stagger: .03 }, 2.85)
       .to(cols, { yPercent: -101, duration: 1.15, stagger: { each: .09, from: 'start' }, ease: 'expo.inOut' }, 3.3)
       .add(playIntro, 3.75);
+  } else if (root.classList.contains('arrive') && root.classList.contains('ld-draft') && $('.dl')) {
+    /* Loader v4: drafting sheet. A pavilion elevation draws itself on the horizon, the horizon opens, the sheet parts. */
+    try { sessionStorage.setItem('rk-pre', '1'); } catch (er) {}
+    var dl = $('.dl'), dlT = $('.dl__bg--t', dl), dlB = $('.dl__bg--b', dl), dlHz = $('.dl__hz', dl);
+    var dlArt = $$('.dl-d path, .dl-d circle', dl), dlDim = $$('.dl-m path', dl), dlTxt = $$('.dl-m text', dl);
+    var dlMeta = $$('.dl__meta', dl), dlCnt = $('.dl__count b', dl), dlCntW = $('.dl__count', dl), dlSt = $('.dl__status', dl), dlStS = $('.dl__status > span', dl), dlName = $('.dl__name', dl);
+    dlName.textContent = '';
+    'RKAAYStudio'.split('').forEach(function (c) { var q = doc.createElement('span'); q.className = 'ch'; q.textContent = c; dlName.appendChild(q); });
+    var dlCh = $$('.ch', dlName), od = { v: 0 }, dst = { i: -1 };
+    var dlWords = ['Site', 'Plan', 'Section', 'Elevation', 'Welcome'];
+    function dlWord(v) {
+      var i = Math.min(dlWords.length - 1, Math.floor(v / 21));
+      if (i === dst.i) return; dst.i = i;
+      G.timeline().to(dlStS, { yPercent: -110, opacity: 0, duration: .2, ease: 'power2.in', onComplete: function () { dlStS.textContent = dlWords[i]; } })
+        .fromTo(dlStS, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .4, ease: 'expo.out' });
+    }
+    G.set(dlHz, { scaleX: 0 });
+    G.set(dlCh, { yPercent: 120 });
+    G.set([dlMeta, dlCntW, dlSt], { opacity: 0, y: 12 });
+    lenis.stop();
+    G.timeline({ onComplete: function () { root.classList.remove('tr-in', 'arrive', 'ld-draft'); G.set(dl, { display: 'none' }); lenis.start(); } })
+      .to(dlHz, { scaleX: 1, duration: 1.1, ease: 'expo.inOut' }, 0)
+      .to(dlMeta, { opacity: 1, y: 0, duration: .6, stagger: .08, ease: 'power2.out' }, .35)
+      .to([dlCntW, dlSt], { opacity: 1, y: 0, duration: .6, stagger: .08, ease: 'power2.out' }, .4)
+      .to(dlArt, { strokeDashoffset: 0, duration: 1.3, stagger: { each: .07, from: 'start' }, ease: 'power2.inOut' }, .55)
+      .to(dlDim, { strokeDashoffset: 0, duration: .9, stagger: .12, ease: 'power2.inOut' }, 2.0)
+      .to(dlTxt, { opacity: 1, duration: .6, stagger: .08, ease: 'power2.out' }, 2.35)
+      .to(dlCh, { yPercent: 0, duration: .95, stagger: .045, ease: 'expo.out' }, 1.6)
+      .to(od, { v: 100, duration: 3.0, ease: 'power2.inOut', onUpdate: function () { dlCnt.textContent = String(Math.round(od.v)).padStart(3, '0'); dlWord(od.v); } }, .4)
+      .to([dlMeta, dlCntW, dlSt, dlName], { opacity: 0, y: -16, duration: .5, ease: 'power2.in', stagger: .03 }, 3.55)
+      .to('.dl__art', { opacity: 0, duration: .5, ease: 'power2.in' }, 3.6)
+      .to(dlHz, { scaleX: 0, duration: .55, ease: 'expo.in' }, 3.95)
+      .to(dlT, { yPercent: -101, duration: 1.1, ease: 'expo.inOut' }, 4.1)
+      .to(dlB, { yPercent: 101, duration: 1.1, ease: 'expo.inOut' }, 4.1)
+      .add(playIntro, 4.5);
   } else if (root.classList.contains('arrive') && curtain) {
     try { sessionStorage.setItem('rk-pre', '1'); } catch (er) {}
     var oa = { v: 0 }, ast = { i: -1 };

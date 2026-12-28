@@ -1169,3 +1169,28 @@ body { font-size: 15.5px; line-height: 1.75; }
 .curtain__t .ch { display: inline-block; white-space: pre; will-change: transform; }
 .cu-cols i { border-right: 1px solid rgba(255,255,255,.06); }
 @media (prefers-reduced-motion: reduce) { .arrive .cu-glow { animation: none; } }
+
+/* ---- loader v4: drafting sheet (light). Remove "ld-draft" in boot.js to use the dark curtain loader instead ---- */
+.dl { position: fixed; inset: 0; z-index: 395; pointer-events: none; visibility: hidden; color: #111; font-family: var(--sans); }
+.ld-draft .dl { visibility: visible; }
+.tr-in.ld-draft .curtain { visibility: hidden; }
+.dl__bg { position: absolute; left: 0; right: 0; background-color: #fff; background-image: linear-gradient(rgba(0,0,0,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.055) 1px, transparent 1px); background-size: 72px 72px; }
+.dl__bg--t { top: 0; bottom: 50%; background-position: 0 100%; }
+.dl__bg--b { top: 50%; bottom: 0; background-position: 0 0; }
+.dl__hz { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #111; transform: scaleX(0); transform-origin: 50% 50%; }
+.dl__art { position: absolute; left: 50%; top: 50%; width: min(86vw, 980px, calc((50vh - 100px) * 2.274)); aspect-ratio: 664 / 316; height: auto; transform: translate(-50%, -92.41%); overflow: visible; }
+.dl__art path, .dl__art circle { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.dl-m text { font-family: var(--sans); font-size: 9px; letter-spacing: .16em; fill: #111; stroke: none; opacity: 0; }
+.dl-m path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.dl__meta { position: absolute; top: calc(var(--pad) * .8); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; opacity: 0; color: #111; }
+.dl__meta em { font-style: normal; color: #8a8a8a; margin-left: 1.1em; }
+.dl__meta--l { left: var(--pad); } .dl__meta--r { right: var(--pad); color: #8a8a8a; }
+.dl__name { position: absolute; left: 0; right: 0; top: calc(50% + clamp(28px, 5vh, 56px)); display: flex; justify-content: center; overflow: hidden; padding: .1em 0 .22em; font-size: clamp(15px, 1.7vw, 24px); letter-spacing: .6em; text-transform: uppercase; font-weight: 400; }
+.dl__name .ch { display: inline-block; white-space: pre; margin-right: -.6em; }
+.dl__status { position: absolute; right: var(--pad); bottom: calc(var(--pad) * .8 + 4px); height: 1.5em; overflow: hidden; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: #8a8a8a; text-align: right; opacity: 0; }
+.dl__status > span { display: block; line-height: 1.5em; }
+.dl__count { position: absolute; left: var(--pad); bottom: calc(var(--pad) * .5); font-size: clamp(64px, 12vw, 190px); font-weight: 300; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; opacity: 0; }
+.dl__count b { font-weight: 300; }
+.arrive.ld-draft .dl { animation: dlFail 0s 10s forwards; }
+@keyframes dlFail { to { visibility: hidden; } }
+@media (max-width: 760px) { .dl__meta--r, .dl__meta em { display: none; } .dl__art { width: 94vw; } .dl__name { letter-spacing: .4em; } .dl__name .ch { margin-right: -.4em; } }

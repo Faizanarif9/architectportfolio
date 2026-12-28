@@ -20,6 +20,32 @@ const pad2 = (n) => String(n).padStart(2, '0');
 
 /* ---------- logo mark, inlined so it can follow currentColor ---------- */
 const markPaths = [...fs.readFileSync(path.join(PUB, 'img/mark.svg'), 'utf8').matchAll(/<path[^>]*d="([^"]+)"/g)].map((m) => m[1]);
+const draftLoader = `<div class="dl" aria-hidden="true"><i class="dl__bg dl__bg--t"></i><i class="dl__bg dl__bg--b"></i><i class="dl__hz"></i><svg class="dl__art" viewBox="0 0 664 316" preserveAspectRatio="xMidYMax meet" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="miter" stroke-linecap="butt">
+<g class="dl-d">
+<path pathLength="1" d="M40 92H600V104H40Z"/>
+<path pathLength="1" d="M170 60H430V72H170Z"/>
+<path pathLength="1" d="M200 72V92M400 72V92"/>
+<path pathLength="1" d="M120 104V292M300 104V292"/>
+<path pathLength="1" d="M160 292V190H230V292"/>
+<path pathLength="1" d="M140 104V292M180 104V150M210 104V150" opacity=".45"/>
+<path pathLength="1" d="M300 104H520V292H300"/>
+<path pathLength="1" d="M355 104V292M410 104V292M465 104V292"/>
+<path pathLength="1" d="M300 160H520M300 226H520" opacity=".6"/>
+<path pathLength="1" d="M540 104V292M570 104V292"/>
+<path pathLength="1" d="M92 292V284H120M92 284V276H120" opacity=".7"/>
+<circle pathLength="1" cx="24" cy="234" r="22"/>
+<path pathLength="1" d="M24 256V292"/>
+<path pathLength="1" d="M604 292V262M604 262l-6 8M604 262l6 8M598 292l6-30 6 30" opacity=".7"/>
+</g>
+<g class="dl-m" stroke-width=".8">
+<path pathLength="1" d="M40 20H600M40 13V27M600 13V27"/>
+<path pathLength="1" d="M628 92V292M621 92H635M621 292H635"/>
+<text x="320" y="16" text-anchor="middle">36 000</text>
+<text x="640" y="196" transform="rotate(90 640 196)" text-anchor="middle">6 400</text>
+<text x="2" y="308">&plusmn;0.00</text>
+<text x="548" y="86">+6.40</text>
+</g>
+</svg><span class="dl__meta dl__meta--l">RKAAYStudio<em>Architecture Studio</em></span><span class="dl__meta dl__meta--r">26.1445&deg; N &nbsp; 91.7362&deg; E</span><span class="dl__name"></span><span class="dl__status"><span></span></span><span class="dl__count"><b>000</b></span></div>`;
 function markSvg(cls, mode) {
   const p = markPaths.map((d, i) => {
     if (mode === 'line') return `<path d="${d}"/>`;
@@ -95,7 +121,7 @@ ${home ? `<div class="preloader" aria-hidden="true">
   <span class="pl-meta pl-m3">Loading portfolio</span>
   <div class="pl-bar"><i></i></div>
 </div>` : ''}
-<div class="curtain" aria-hidden="true"><div class="cu-cols"><i></i><i></i><i></i><i></i><i></i></div><span class="cu-meta cu-meta--l">RKAAYStudio</span><span class="cu-meta cu-meta--r">26.1445&deg; N &nbsp; 91.7362&deg; E</span><i class="cu-glow"></i><div class="cu-mark">${markSvg('', 'solid')}</div><span class="cu-status"><span></span></span><span class="cu-clip"><span class="curtain__t"></span></span><span class="cu-count"><b>100</b></span><span class="cu-line"><i></i></span></div>
+<div class="curtain" aria-hidden="true"><div class="cu-cols"><i></i><i></i><i></i><i></i><i></i></div><span class="cu-meta cu-meta--l">RKAAYStudio</span><span class="cu-meta cu-meta--r">26.1445&deg; N &nbsp; 91.7362&deg; E</span><i class="cu-glow"></i><div class="cu-mark">${markSvg('', 'solid')}</div><span class="cu-status"><span></span></span><span class="cu-clip"><span class="curtain__t"></span></span><span class="cu-count"><b>100</b></span><span class="cu-line"><i></i></span></div>${draftLoader}
 <canvas class="cursor-trail" aria-hidden="true"></canvas><div class="cursor is-hide" aria-hidden="true"><span class="cursor__ring"></span></div><div class="cursor-halo is-hide" aria-hidden="true"></div><div class="cursor-dot is-hide" aria-hidden="true"></div><div class="cursor-label is-hide" aria-hidden="true"><span>View</span></div>
 ${progress ? '<div class="scrollbar" aria-hidden="true"></div>' : ''}
 <header class="site-header">
