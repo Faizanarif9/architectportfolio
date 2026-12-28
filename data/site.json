@@ -1,6 +1,9 @@
 {
   "name": "RKAAYStudio",
-  "wordmark": ["RKAAY", "Studio"],
+  "wordmark": [
+    "RKAAY",
+    "Studio"
+  ],
   "descriptor": "Architecture and Planning",
   "city": "Guwahati, Assam",
   "address": [
@@ -41,19 +44,66 @@
     }
   ],
   "experience": [
-    ["2022 – 2023", "ACPL Design Ltd, New Delhi", "Executed design projects while collaborating with multi-functional teams."],
-    ["2021", "Rajkhowa's Architect, Assam", "Prepared and delivered AutoCAD layouts including plans, sections and elevations."],
-    ["2018", "NEEV, Assam", "Reviewed building byelaw documents to revise CAD drawings for residential projects."]
+    [
+      "2022 – 2023",
+      "ACPL Design Ltd, New Delhi",
+      "Executed design projects while collaborating with multi-functional teams."
+    ],
+    [
+      "2021",
+      "Rajkhowa's Architect, Assam",
+      "Prepared and delivered AutoCAD layouts including plans, sections and elevations."
+    ],
+    [
+      "2018",
+      "NEEV, Assam",
+      "Reviewed building byelaw documents to revise CAD drawings for residential projects."
+    ]
   ],
   "education": [
-    ["2023 – 2024", "MSc Urban Planning", "UWE Bristol, 2:1 Merit"],
-    ["2017 – 2022", "Bachelor of Architecture", "Sharda University, 1st Division"]
+    [
+      "2023 – 2024",
+      "MSc Urban Planning",
+      "UWE Bristol, 2:1 Merit"
+    ],
+    [
+      "2017 – 2022",
+      "Bachelor of Architecture",
+      "Sharda University, 1st Division"
+    ]
   ],
   "recognition": [
-    ["2023", "Council of Architecture", "Registered Architect, CA/2023/158343"],
-    ["2017 – 2022", "INTACH Heritage Studio", "Building use mapping and photo documentation of Pondicherry"],
-    ["2017 – 2022", "Auroyali", "Bamboo reinforced ferrocement with wattle and daub and CSEB construction"]
+    [
+      "2023",
+      "Council of Architecture",
+      "Registered Architect, CA/2023/158343"
+    ],
+    [
+      "2017 – 2022",
+      "INTACH Heritage Studio",
+      "Building use mapping and photo documentation of Pondicherry"
+    ],
+    [
+      "2017 – 2022",
+      "Auroyali",
+      "Bamboo reinforced ferrocement with wattle and daub and CSEB construction"
+    ]
   ],
-  "software": ["AutoCAD", "SketchUp", "Rhinoceros", "Twinmotion", "Lumion", "Photoshop", "Illustrator", "InDesign", "Microsoft Office"],
-  "languages": ["English", "Hindi", "Assamese"]
+  "software": [
+    "AutoCAD",
+    "SketchUp",
+    "Rhinoceros",
+    "Twinmotion",
+    "Lumion",
+    "Photoshop",
+    "Illustrator",
+    "InDesign",
+    "Microsoft Office"
+  ],
+  "languages": [
+    "English",
+    "Hindi",
+    "Assamese"
+  ],
+  "web3formsKey": "cb2ce2f6-ea69-4c22-a941-5a17d5c08684"
 }

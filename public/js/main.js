@@ -273,21 +273,41 @@
       var label = $('span', submit), original = label.textContent;
       label.textContent = 'Sending';
       var post = function (url) { return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); };
-      // Node backend first; static hosting without it answers 404/405, so fall back to the PHP endpoint.
+      var thanks = function (delivered) {
+        status.className = 'form-status ok';
+        status.textContent = delivered === false
+          ? 'Thank you. Your message has been received and we will get back to you shortly.'
+          : 'Thank you. Your message has been sent and we will get back to you shortly.';
+        form.reset();
+      };
+      // Web3Forms (public access key): used when our own mail route is not configured or not reachable.
+      var w3fKey = form.getAttribute('data-w3f') || '';
+      var viaWeb3 = function () {
+        if (!w3fKey || payload.website) return Promise.resolve(false);
+        return fetch('https://api.web3forms.com/submit', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: w3fKey, subject: 'Website enquiry: ' + (payload.projectType || 'General'), from_name: 'RKAAYStudio website',
+            name: payload.name, email: payload.email, phone: payload.phone || '-', project_type: payload.projectType || '-', message: payload.message
+          })
+        }).then(function (r) { return r.json(); }).then(function (j) { return !!(j && j.success); }).catch(function () { return false; });
+      };
+      // 1) our own backend (Node, then the PHP endpoint); 2) Web3Forms; 3) the visitor's mail app.
       post(endpoint).then(function (r) { return (r.status === 404 || r.status === 405) ? post(endpoint + '.php') : r; })
         .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { return { status: r.status, ok: r.ok, body: j }; }); })
+        .catch(function () { return { status: 0, ok: false, body: null }; })
         .then(function (res) {
-          if (res.ok && res.body && res.body.ok) {
-            status.className = 'form-status ok';
-            status.textContent = res.body.delivered === false
-              ? 'Thank you. Your message has been received and we will get back to you shortly.'
-              : 'Thank you. Your message has been sent and we will get back to you shortly.';
-            form.reset();
-          } else if (res.body && res.body.error && res.status !== 404 && res.status !== 405) {
-            status.className = 'form-status bad'; status.textContent = res.body.error;
-          } else { showMail('The contact service is not available on this site.'); }
+          if (res.ok && res.body && res.body.ok && res.body.delivered !== false) { thanks(true); return; }
+          if (res.status === 422 || (res.body && res.body.error && res.status === 400)) {
+            status.className = 'form-status bad'; status.textContent = res.body.error; return;
+          }
+          return viaWeb3().then(function (sent) {
+            if (sent) { thanks(true); }
+            else if (res.ok && res.body && res.body.ok) { thanks(false); }
+            else if (res.body && res.body.error && res.status !== 404 && res.status !== 405) { status.className = 'form-status bad'; status.textContent = res.body.error; }
+            else { showMail(res.status ? 'The contact service is not available on this site.' : 'We could not reach the server.'); }
+          });
         })
-        .catch(function () { showMail('We could not reach the server.'); })
         .then(function () { submit.disabled = false; label.textContent = original; });
     });
   }

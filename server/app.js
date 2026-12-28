@@ -35,7 +35,7 @@ function createApp(opts = {}) {
         'style-src': ["'self'"],
         'img-src': ["'self'", 'data:'].concat(ga ? ['https://www.google-analytics.com', 'https://www.googletagmanager.com'] : []),
         'font-src': ["'self'"],
-        'connect-src': ["'self'"].concat(api, ga ? ['https://www.google-analytics.com', 'https://*.analytics.google.com', 'https://www.googletagmanager.com'] : []),
+        'connect-src': ["'self'", 'https://api.web3forms.com'].concat(api, ga ? ['https://www.google-analytics.com', 'https://*.analytics.google.com', 'https://www.googletagmanager.com'] : []),
         'frame-src': ['https://www.google.com'],
         'object-src': ["'none'"],
         'upgrade-insecure-requests': cfg.prod ? [] : null
