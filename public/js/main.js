@@ -234,7 +234,7 @@
     var status = doc.getElementById('form-status'), formLoaded = Date.now();
     var submit = $('button[type="submit"]', form);
     var rules = {
-      name: function (v) { return v.trim().length >= 2 ? '' : 'Please enter your name.'; },
+      name: function (v) { v = v.trim(); if (v.length < 2) return 'Please enter your name.'; return /(https?:|www\.|@|[<>]|\.[a-z]{2,}\/)/i.test(v) ? 'Please enter your name only, without links or email addresses.' : ''; },
       email: function (v) {
         v = v.trim();
         return /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}$/.test(v) && v.indexOf('..') < 0 && v.length <= 120 ? '' : 'Please enter a valid email address, like name@example.com.';

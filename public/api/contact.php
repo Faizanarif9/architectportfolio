@@ -32,6 +32,7 @@ $type  = $clean($b['projectType'] ?? '', 40);
 $msg   = $clean($b['message'] ?? '', 4000);
 
 if (mb_strlen($name) < 2) out(400, ['error' => 'Please enter your name.']);
+if (preg_match('/(https?:|www\.|@|[<>]|\.[a-z]{2,}\/)/i', $name)) out(400, ['error' => 'Please enter your name only, without links or email addresses.']);
 if (!filter_var($email, FILTER_VALIDATE_EMAIL) || !preg_match('/\.[A-Za-z]{2,}$/', $email)) out(400, ['error' => 'Please enter a valid email address.']);
 if ($phone !== '' && (!preg_match('/^[0-9\s-]+$/', $phone) || strlen(preg_replace('/\D/', '', $phone)) !== 10)) out(400, ['error' => 'Please enter a 10-digit phone number.']);
 if ($type !== '' && !in_array($type, TYPES, true)) out(400, ['error' => 'Please choose a project type from the list.']);
@@ -56,7 +57,7 @@ $body = "New enquiry from the " . STUDIO . " website\r\n\r\n"
       . "Name: $name\r\nEmail: $email\r\nPhone: " . ($phone ?: '-') . "\r\nProject type: " . ($type ?: '-') . "\r\n\r\n"
       . "Message:\r\n" . str_replace("\n", "\r\n", $msg) . "\r\n";
 $headers = "From: " . STUDIO . " <$from>\r\n"
-         . "Reply-To: " . $nl($name) . " <$email>\r\n"
+         . "Reply-To: " . trim(preg_replace('/[<>\",;:\\\\()\[\]]/', '', $nl($name))) . " <$email>\r\n"
          . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n";
 
 $sent = @mail(MAIL_TO, $subject, $body, $headers, '-f' . $from);

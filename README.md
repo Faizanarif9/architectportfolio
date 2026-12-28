@@ -49,3 +49,13 @@ Dockerfile, docker-compose.yml, render.yaml   deployment
 public/         generated site, css, js, fonts, images
 data/           content
 ```
+
+## Security notes
+
+- **Headers:** helmet sends a strict Content-Security-Policy (no inline scripts or styles), HSTS, `nosniff`, frame and referrer protection. For plain Apache/LiteSpeed hosting the same headers are in `public/.htaccess`.
+- **Contact form:** validated on the page and again on the server (Node and PHP): name without links, email, 10-digit phone, project type from a fixed list, message length. Honeypot field, minimum fill time, and a per-IP limit (`RATE_LIMIT`, default 5 per 15 minutes). Line breaks are stripped from every mail header value, and all text in HTML mail is escaped.
+- **Auto-reply:** sent to the address the visitor typed, so it never repeats their message, and is limited to 2 per recipient per day.
+- **Secrets:** SMTP details live only in environment variables (`.env` is git-ignored; `.env.example` holds placeholders). The Web3Forms access key is public by design.
+- **Data:** enquiries are written to `storage/enquiries.jsonl` (mode 600, outside the public folder). It holds personal details, so keep that folder private and clear it when it is no longer needed.
+- **Server files:** only `public/` is served; `/api/contact.php`, source files and dotfiles return 404 on the Node server.
+- **Dependencies:** `npm audit` reports 0 known vulnerabilities. Re-run it before each release.

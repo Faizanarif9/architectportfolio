@@ -4,7 +4,7 @@ const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
 const compression = require('compression');
-const rateLimit = require('express-rate-limit');
+const { rateLimit } = require('express-rate-limit');
 const { body, validationResult } = require('express-validator');
 const { load } = require('./config');
 const { createMailer } = require('./mailer');
@@ -48,7 +48,7 @@ function createApp(opts = {}) {
   app.use('/api', express.json({ limit: '20kb' }));
 
   /* ---------- health ---------- */
-  const health = (req, res) => res.json({ ok: true, mail: !!mailer.enabled, log: !!store.enabled, uptime: Math.round(process.uptime()) });
+  const health = (req, res) => res.json({ ok: true, mail: !!mailer.enabled });
   app.get(['/api/health', '/healthz'], health);
 
   /* ---------- contact ---------- */
@@ -60,8 +60,18 @@ function createApp(opts = {}) {
     message: { error: 'Too many enquiries from this connection. Please try again later.' }
   });
 
+  // The auto-reply goes to an address the visitor typed, so cap it per recipient (stops the form being used to pester someone).
+  const acked = new Map();
+  const ackAllowed = (email) => {
+    const k = String(email).toLowerCase(), now = Date.now(), list = (acked.get(k) || []).filter((t) => t > now - 864e5);
+    if (list.length >= 2) { acked.set(k, list); return false; }
+    list.push(now); acked.set(k, list);
+    if (acked.size > 5000) acked.delete(acked.keys().next().value);
+    return true;
+  };
+
   const rules = [
-    body('name').isString().trim().isLength({ min: 2, max: 100 }).withMessage('Please enter your name.'),
+    body('name').isString().trim().isLength({ min: 2, max: 100 }).withMessage('Please enter your name.').bail().custom((v) => !/(https?:|www\.|@|[<>]|\.[a-z]{2,}\/)/i.test(v)).withMessage('Please enter your name only, without links or email addresses.'),
     body('email').isString().trim().isEmail().withMessage('Please enter a valid email address.').bail().isLength({ max: 160 }).withMessage('Please enter a valid email address.'),
     body('phone').optional({ values: 'falsy' }).isString().trim().custom((v) => /^[0-9\s-]+$/.test(v) && v.replace(/\D/g, '').length === 10).withMessage('Please enter a 10-digit phone number.'),
     body('projectType').optional({ values: 'falsy' }).isString().trim().isIn(TYPES).withMessage('Please choose a project type from the list.'),
@@ -86,7 +96,7 @@ function createApp(opts = {}) {
     if (mailer.enabled) {
       try { await mailer.sendEnquiry(enquiry); mailed = true; }   // 2. notify the studio
       catch (err) { console.error('Contact form mail error:', err.message); }
-      if (mailed && cfg.autoReply) mailer.sendAck(enquiry).catch((err) => console.error('Auto-reply error:', err.message)); // 3. acknowledge the sender
+      if (mailed && cfg.autoReply && ackAllowed(enquiry.email)) mailer.sendAck(enquiry).catch((err) => console.error('Auto-reply error:', err.message)); // 3. acknowledge the sender
     } else if (!cfg.prod) {
       console.log('\n[dev] Enquiry received (SMTP not configured):\n' + JSON.stringify(enquiry, null, 2) + '\n');
     }
@@ -106,6 +116,7 @@ function createApp(opts = {}) {
 
   app.use((err, req, res, next) => { // eslint-disable-line no-unused-vars
     if (err && err.type === 'entity.parse.failed') return res.status(400).json({ error: 'Invalid request.' });
+    if (err && err.type === 'entity.too.large') return res.status(413).json({ error: 'Invalid request.' });
     console.error(err);
     res.status(500).json({ error: 'Something went wrong.' });
   });

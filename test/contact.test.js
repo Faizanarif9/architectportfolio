@@ -56,7 +56,7 @@ test('fails honestly when nothing could be mailed or stored', async () => {
 
 test('validation rejects bad input', async () => {
   await run(createApp({ config: cfg(), mailer: fakeMailer(), store: { enabled: false, save: async () => null } }), async (b) => {
-    for (const bad of [{ ...good, name: '' }, { ...good, email: 'nope' }, { ...good, message: 'short' }, { ...good, phone: 'abc' }, { ...good, phone: '12345' }, { ...good, phone: '+91 98765 43210' }, { ...good, phone: '987654321012' }, { ...good, projectType: 'Spaceship' }]) {
+    for (const bad of [{ ...good, name: '' }, { ...good, email: 'nope' }, { ...good, message: 'short' }, { ...good, phone: 'abc' }, { ...good, name: 'Visit http://spam.example now' }, { ...good, name: 'a@b.com' }, { ...good, phone: '12345' }, { ...good, phone: '+91 98765 43210' }, { ...good, phone: '987654321012' }, { ...good, projectType: 'Spaceship' }]) {
       assert.equal((await post(b, bad)).status, 400, JSON.stringify(bad));
     }
   });
@@ -83,5 +83,25 @@ test('site pages and 404 are served', async () => {
     for (const p of ['/', '/projects', '/about', '/services', '/contact', '/projects/chang-ghar']) assert.equal((await fetch(b + p)).status, 200, p);
     assert.equal((await fetch(b + '/nope')).status, 404);
     assert.equal((await fetch(b + '/api/nope')).status, 404);
+  });
+});
+
+test('auto-reply is limited per recipient and never repeats the visitor message', async () => {
+  const m = fakeMailer();
+  await run(createApp({ config: cfg(), mailer: m, store: { enabled: false, save: async () => null } }), async (b) => {
+    for (let i = 0; i < 4; i++) assert.equal((await post(b, good)).status, 200);
+  });
+  await new Promise((r) => setTimeout(r, 30));
+  assert.equal(m.sent.filter((s) => s[0] === 'ack').length, 2);
+  const { ackMail } = require('../server/mailer');
+  const ack = ackMail(cfg(), { ...good, name: 'Asha <b>x</b> Das' });
+  assert.ok(!ack.text.includes(good.message) && !ack.html.includes(good.message));
+  assert.ok(!ack.html.includes('<b>'));
+});
+
+test('health endpoint exposes no uptime or file details', async () => {
+  await run(createApp({ config: cfg(), mailer: { enabled: false }, store: { enabled: true, save: async () => null } }), async (b) => {
+    const j = await (await fetch(b + '/api/health')).json();
+    assert.deepEqual(Object.keys(j).sort(), ['mail', 'ok']);
   });
 });
