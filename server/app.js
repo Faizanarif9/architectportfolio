@@ -63,7 +63,7 @@ function createApp(opts = {}) {
   const rules = [
     body('name').isString().trim().isLength({ min: 2, max: 100 }).withMessage('Please enter your name.'),
     body('email').isString().trim().isEmail().withMessage('Please enter a valid email address.').bail().isLength({ max: 160 }).withMessage('Please enter a valid email address.'),
-    body('phone').optional({ values: 'falsy' }).isString().trim().custom((v) => { const d = v.replace(/\D/g, '').length; return /^\+?[0-9()\-.\s]+$/.test(v) && d >= 7 && d <= 15; }).withMessage('Please enter a valid phone number.'),
+    body('phone').optional({ values: 'falsy' }).isString().trim().custom((v) => /^[0-9\s-]+$/.test(v) && v.replace(/\D/g, '').length === 10).withMessage('Please enter a 10-digit phone number.'),
     body('projectType').optional({ values: 'falsy' }).isString().trim().isIn(TYPES).withMessage('Please choose a project type from the list.'),
     body('message').isString().trim().isLength({ min: 10, max: 4000 }).withMessage('Please tell us a little about your project.')
   ];

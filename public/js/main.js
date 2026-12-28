@@ -242,8 +242,7 @@
       phone: function (v) {
         v = v.trim();
         if (!v) return '';
-        var digits = v.replace(/\D/g, '').length;
-        return /^\+?[0-9()\-.\s]+$/.test(v) && digits >= 7 && digits <= 15 ? '' : 'Please enter a valid phone number (7 to 15 digits, for example +91 98765 43210).';
+        return /^[0-9\s\-]+$/.test(v) && v.replace(/\D/g, '').length === 10 ? '' : 'Please enter a 10-digit mobile number, for example 98765 43210.';
       },
       message: function (v) { return v.trim().length >= 10 ? '' : 'Please tell us a little about your project (at least 10 characters).'; }
     };
@@ -257,7 +256,7 @@
     };
     Object.keys(rules).forEach(function (n) { form.elements[n].addEventListener('blur', function () { check(n); }); });
     form.elements.phone.addEventListener('input', function () {
-      var c = this.value.replace(/[^0-9+()\-.\s]/g, '');
+      var c = this.value.replace(/[^0-9\s\-]/g, '');
       if (c !== this.value) this.value = c;
       if (this.closest('.field').classList.contains('has-error')) check('phone');
     });

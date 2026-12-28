@@ -553,7 +553,7 @@ ${mnHead('Contact', 'Get in touch', 'Tell us about your site, your brief and you
       <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required><p class="err" role="alert"></p></div>
     </div>
     <div class="two">
-      <div class="field"><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+91 98765 43210"><p class="err" role="alert"></p></div>
+      <div class="field"><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="14" placeholder="98765 43210"><p class="err" role="alert"></p></div>
       <div class="field"><label for="f-type">Project type</label><select id="f-type" name="projectType">
         <option>Residential</option><option>Commercial</option><option>Sports and public</option><option>Pavilion or structure</option><option>Working drawings</option><option>Other</option></select></div>
     </div>
