@@ -1234,3 +1234,7 @@ body { font-size: var(--fs-md); line-height: 1.75; }
 }
 .curtain__t .cw { display: inline-block; white-space: nowrap; }
 .curtain__t .ch { white-space: normal; }
+
+/* cursor bubble label: small, upright, medium weight */
+.cursor-label span { font-family: var(--sans); font-style: normal; font-weight: 500; font-size: var(--fs-xs); letter-spacing: .08em; width: 76px; height: 76px; left: -38px; top: -38px; }
+.cursor-label text { font-weight: 500; }
