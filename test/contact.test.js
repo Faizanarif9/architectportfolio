@@ -8,7 +8,7 @@ const { createApp } = require('../server/app');
 const { load } = require('../server/config');
 
 const cfg = (extra = {}) => ({ ...load({ NODE_ENV: 'test', RATE_LIMIT: '100' }), ...extra });
-const good = { name: 'Asha Das', email: 'asha@example.com', phone: '+91 98765 43210', projectType: 'Residential', message: 'We would like a bamboo house on a flood-prone plot.' };
+const good = { name: 'Asha Das', email: 'asha@example.com', phone: '98765 43210', projectType: 'Residential', message: 'We would like a bamboo house on a flood-prone plot.' };
 
 async function run(app, fn) {
   const srv = app.listen(0);
@@ -56,7 +56,7 @@ test('fails honestly when nothing could be mailed or stored', async () => {
 
 test('validation rejects bad input', async () => {
   await run(createApp({ config: cfg(), mailer: fakeMailer(), store: { enabled: false, save: async () => null } }), async (b) => {
-    for (const bad of [{ ...good, name: '' }, { ...good, email: 'nope' }, { ...good, message: 'short' }, { ...good, phone: 'abc' }, { ...good, projectType: 'Spaceship' }]) {
+    for (const bad of [{ ...good, name: '' }, { ...good, email: 'nope' }, { ...good, message: 'short' }, { ...good, phone: 'abc' }, { ...good, phone: '12345' }, { ...good, phone: '+91 98765 43210' }, { ...good, phone: '987654321012' }, { ...good, projectType: 'Spaceship' }]) {
       assert.equal((await post(b, bad)).status, 400, JSON.stringify(bad));
     }
   });
